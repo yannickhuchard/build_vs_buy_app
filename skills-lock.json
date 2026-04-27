@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "skills": {
+    "build-vs-buy-decision": {
+      "source": "yannickhuchard/build_vs_buy",
+      "sourceType": "github",
+      "computedHash": "b53dcbbc3e040991e74420e681137837fdb1a01fdadd7cfecd8fdfd8e1d4102f"
+    },
+    "hyperframes": {
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "computedHash": "c645593e6a6c4b5b6f3ca10de351cb9625aca3c113167ff8976ac3e76f8a6354"
+    }
+  }
+}
