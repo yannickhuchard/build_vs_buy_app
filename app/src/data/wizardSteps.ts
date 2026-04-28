@@ -38,7 +38,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'More strategic',
         details: {
           explanation: 'Evaluates whether the technology directly powers the primary value proposition of the company. It distinguishes between commodity capabilities and highly strategic capabilities.',
-          dimension: 'Strategic Value Score (SVS)',
+          dimension: 'Strategic Value Score',
           whyItMatters: 'According to the model, the more strategic a capability is, the more heavily it favors a Build or Partner strategy. Core strategic capabilities require tight control and unique development to maintain competitive advantage.',
           example: 'For an e-commerce company, a custom recommendation engine is highly strategic, whereas a standard HR payroll system is a non-core commodity.',
           minExplanation: 'Score 1 (Low): Pure commodity. Does not differentiate the business at all (e.g., standard email client).',
@@ -52,7 +52,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'More differentiating',
         details: {
           explanation: 'Assesses whether the feature or product helps the company stand out against competitors in the market. It focuses on the specific uniqueness the capability brings.',
-          dimension: 'Strategic Value Score (SVS)',
+          dimension: 'Strategic Value Score',
           whyItMatters: 'The stronger the differentiation, the less appropriate a standard Buy becomes. Buying off-the-shelf software implies competitors can buy the exact same capabilities, eliminating the differentiation.',
           example: 'A proprietary algorithmic trading model for a hedge fund provides massive differentiation. A standard accounting ledger does not.',
           minExplanation: 'Score 1 (Low): Standardized process. Provides no unique edge over competitors.',
@@ -66,7 +66,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'More innovative',
         details: {
           explanation: 'Estimates the likelihood that this capability will enable fundamentally new business models, radically new use cases, or disrupt an existing market.',
-          dimension: 'Strategic Value Score (SVS)',
+          dimension: 'Strategic Value Score',
           whyItMatters: 'The higher this score, the more likely Build is chosen. High disruption potential often means the exact solution does not yet exist on the market or requires massive customization.',
           example: 'Building the first generative AI video creation tool had massive disruption potential compared to building a standard video player.',
           minExplanation: 'Score 1 (Low): Mature, well-understood area with little to no room for disruption.',
@@ -80,7 +80,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'More strategic learning',
         details: {
           explanation: 'Determines whether internalizing the development or operation of this technology generates valuable intellectual property, organizational learning, or critical skills for the future.',
-          dimension: 'Strategic Value Score (SVS)',
+          dimension: 'Strategic Value Score',
           whyItMatters: 'The higher this score, the more value internalizing (Build) creates over time, offsetting initial costs through the acquisition of strategic IP and talent.',
           example: 'An automaker building its own EV battery management system gains critical long-term IP, rather than outsourcing it and learning nothing.',
           minExplanation: 'Score 1 (Low): Little to no strategic value in understanding how it works; we just need the outcome.',
@@ -101,7 +101,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'Higher internal capability',
         details: {
           explanation: 'Measures the current, factual ability of your internal engineering teams to architect and code the required solution from scratch.',
-          dimension: 'Internal Capability Score (ICS)',
+          dimension: 'Internal Capability Score',
           whyItMatters: 'A higher score makes Build much more feasible. Without engineering expertise, attempting to Build introduces catastrophic execution risk.',
           example: 'If your team consists solely of junior frontend developers, the engineering expertise for building a complex distributed database is very low.',
           minExplanation: 'Score 1 (Low): Team has zero technical experience in this specific technological domain.',
@@ -115,7 +115,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'Better domain mastery',
         details: {
           explanation: 'Assesses whether internal teams deeply understand the specific business logic, user workflows, and industry nuances required to design a successful product.',
-          dimension: 'Internal Capability Score (ICS)',
+          dimension: 'Internal Capability Score',
           whyItMatters: 'A higher score makes custom Build more credible. Even with great engineers, a lack of domain knowledge leads to building the wrong product.',
           example: 'Building a healthcare compliance tool requires deep knowledge of HIPAA and local health regulations. Without it, domain expertise is low.',
           minExplanation: 'Score 1 (Low): The team does not understand the business problem or industry context at all.',
@@ -129,7 +129,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'Better execution',
         details: {
           explanation: 'Evaluates the organization\'s track record and maturity in project management, agile delivery, QA, and successful product launches.',
-          dimension: 'Internal Capability Score (ICS)',
+          dimension: 'Internal Capability Score',
           whyItMatters: 'Favors Build. Poor delivery maturity means internal projects consistently run over budget and past deadlines, making Buy or Rent safer bets.',
           example: 'An organization that frequently abandons half-finished internal tools has low delivery maturity.',
           minExplanation: 'Score 1 (Low): Chaotic delivery, consistent severe delays, and lack of quality assurance.',
@@ -143,7 +143,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'More bandwidth',
         details: {
           explanation: 'A reality check on whether the required personnel actually have the time to dedicate to this project, regardless of their skill level.',
-          dimension: 'Internal Capability Score (ICS)',
+          dimension: 'Internal Capability Score',
           whyItMatters: 'A low score heavily penalizes Build. Even the best teams cannot build effectively if they are already operating at 100% capacity on other critical initiatives.',
           example: 'The team is highly skilled but is completely locked into a major migration project for the next 12 months. Bandwidth is low.',
           minExplanation: 'Score 1 (Low): Zero available capacity; taking this on requires dropping other critical projects.',
@@ -157,7 +157,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'Mastered operations',
         details: {
           explanation: 'Measures the capability to monitor, scale, patch, secure, and provide 24/7 support for the system once it is live in production.',
-          dimension: 'Internal Capability Score (ICS)',
+          dimension: 'Internal Capability Score',
           whyItMatters: 'A higher score makes Build or Partner sustainable. If you can build it but cannot run it securely, you are better off Buying a managed SaaS (Rent).',
           example: 'Building a custom Kafka cluster is useless if there is no internal Site Reliability Engineering (SRE) team to keep it running at 3 AM.',
           minExplanation: 'Score 1 (Low): No dedicated operations, monitoring, or on-call capabilities.',
@@ -178,7 +178,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'Better purchasing capability',
         details: {
           explanation: 'Evaluates how well the organization can articulate its needs, run a Request for Proposal (RFP), and objectively evaluate external vendors.',
-          dimension: 'Procurement & Externalization Capability Score (PECS)',
+          dimension: 'Procurement & Externalization Capability Score',
           whyItMatters: 'Favors Buy, Rent, or Partner. If you cannot effectively benchmark the market, you risk buying the wrong tool or getting trapped in a bad deal.',
           example: 'A team that buys software based on a flashy demo without a formal requirements matrix has low RFP maturity.',
           minExplanation: 'Score 1 (Low): Ad-hoc purchasing based on relationships or superficial demos; no formal requirement gathering.',
@@ -192,7 +192,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'Better contractual protection',
         details: {
           explanation: 'Assesses the legal and procurement team\'s ability to negotiate favorable terms, pricing, intellectual property rights, and liability clauses.',
-          dimension: 'Procurement & Externalization Capability Score (PECS)',
+          dimension: 'Procurement & Externalization Capability Score',
           whyItMatters: 'Favors externalization. Weak contracting leads to severe lock-in, unexpected price hikes, and legal vulnerability.',
           example: 'Accepting a standard SaaS click-wrap agreement for a core banking system shows very poor contracting capability for enterprise needs.',
           minExplanation: 'Score 1 (Low): Always accepts vendor standard terms without review; no legal negotiation leverage.',
@@ -206,7 +206,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'Better governance',
         details: {
           explanation: 'Measures the organizational maturity in holding regular strategic reviews, managing the vendor relationship, and influencing the vendor roadmap.',
-          dimension: 'Procurement & Externalization Capability Score (PECS)',
+          dimension: 'Procurement & Externalization Capability Score',
           whyItMatters: 'Favors externalization. Without governance, external relationships degrade, costs spiral, and alignment is lost over time.',
           example: 'Having a dedicated Vendor Management Office (VMO) that runs quarterly business reviews indicates high governance.',
           minExplanation: 'Score 1 (Low): Vendor is completely unmanaged post-signature; contact only happens when things break.',
@@ -220,7 +220,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'External operational mastery',
         details: {
           explanation: 'The ability to quantitatively track vendor uptime, performance metrics, and enforce financial penalties for breached Service Level Agreements (SLAs).',
-          dimension: 'Procurement & Externalization Capability Score (PECS)',
+          dimension: 'Procurement & Externalization Capability Score',
           whyItMatters: 'Favors Rent and Buy. If you cannot hold vendors accountable for their uptime, relying on them for critical operations is highly risky.',
           example: 'Automatically tracking API response times from a vendor and applying automated billing credits for breaches.',
           minExplanation: 'Score 1 (Low): No tracking of vendor performance; taking the vendor\'s word for their uptime.',
@@ -234,7 +234,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'Better integration',
         details: {
           explanation: 'The architectural and engineering capability to connect external tools into the internal IT landscape securely and reliably via APIs or middleware.',
-          dimension: 'Procurement & Externalization Capability Score (PECS)',
+          dimension: 'Procurement & Externalization Capability Score',
           whyItMatters: 'Favors Buy/Rent. An off-the-shelf product is useless if your organization cannot integrate it with existing legacy systems.',
           example: 'Having a mature enterprise service bus or API gateway that makes plugging in new SaaS tools trivial.',
           minExplanation: 'Score 1 (Low): Integrations are done via manual CSV exports or fragile point-to-point scripts.',
@@ -248,7 +248,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'Better reversibility',
         details: {
           explanation: 'The ability to plan, contractually mandate, and technically execute a departure from a vendor, ensuring data extraction and minimal business disruption.',
-          dimension: 'Procurement & Externalization Capability Score (PECS)',
+          dimension: 'Procurement & Externalization Capability Score',
           whyItMatters: 'Reduces lock-in risk. High exit management makes Renting much less dangerous because the exit cost is controlled.',
           example: 'Contractually requiring a vendor to provide a full SQL dump of your data within 48 hours of termination notice in a standard format.',
           minExplanation: 'Score 1 (Low): No exit plan exists; migrating away from the vendor would cause catastrophic data loss.',
@@ -269,7 +269,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'More mature',
         details: {
           explanation: 'Evaluates whether the technology relies on open, widely accepted industry standards or proprietary, closed protocols.',
-          dimension: 'Technology Maturity & Accessibility Score (TMAS)',
+          dimension: 'Technology Maturity & Accessibility Score',
           whyItMatters: 'Higher score makes Buy/Rent more viable. Mature standards prevent lock-in and ensure interoperability.',
           example: 'SQL databases use highly mature standards. A brand new proprietary graph query language does not.',
           minExplanation: 'Score 1 (Low): Completely proprietary, fragmented, and unstable protocols.',
@@ -283,7 +283,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'Better industrialization',
         details: {
           explanation: 'The availability of IDE support, CI/CD pipelines, testing frameworks, and deployment automation for this technology.',
-          dimension: 'Technology Maturity & Accessibility Score (TMAS)',
+          dimension: 'Technology Maturity & Accessibility Score',
           whyItMatters: 'Favors externalization or highly efficient Build. Poor tooling makes Building expensive and prone to failure.',
           example: 'The React.js ecosystem has immense tooling maturity. A niche, newly released programming language does not.',
           minExplanation: 'Score 1 (Low): No debugging tools, no test frameworks; everything must be built from scratch.',
@@ -297,7 +297,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'Easier access',
         details: {
           explanation: 'How easy it is to hire developers, architects, or operators who already know this technology.',
-          dimension: 'Technology Maturity & Accessibility Score (TMAS)',
+          dimension: 'Technology Maturity & Accessibility Score',
           whyItMatters: 'Favors all options, particularly Build. If you cannot hire people to build or maintain it, you are forced to rely on niche external consultants.',
           example: 'Finding Python developers is easy (High). Finding COBOL or specialized Rust developers is much harder (Low).',
           minExplanation: 'Score 1 (Low): Extremely rare skills; heavily reliant on a few expensive specialists.',
@@ -311,7 +311,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'More stable ecosystem',
         details: {
           explanation: 'The presence of established enterprise vendors, system integrators, and active open-source communities backing the technology.',
-          dimension: 'Technology Maturity & Accessibility Score (TMAS)',
+          dimension: 'Technology Maturity & Accessibility Score',
           whyItMatters: 'Favors Buy/Rent/Partner. A mature ecosystem means you are not taking a massive risk on an unproven startup or abandoned open-source project.',
           example: 'The ERP market (SAP, Oracle) has a massive, mature ecosystem of integrators. A new AI startup has an immature ecosystem.',
           minExplanation: 'Score 1 (Low): Only supported by a single unproven startup or a tiny inactive community.',
@@ -325,7 +325,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'High tech accessibility',
         details: {
           explanation: 'How easy it is to actually start using the technology without massive upfront hardware purchases, licenses, or gatekeeping.',
-          dimension: 'Technology Maturity & Accessibility Score (TMAS)',
+          dimension: 'Technology Maturity & Accessibility Score',
           whyItMatters: 'Higher score reduces exploratory build risk. If you can spin it up in the cloud in 5 minutes, prototyping is safe and cheap.',
           example: 'Cloud-based AI APIs are highly accessible. Proprietary quantum computing hardware is highly inaccessible.',
           minExplanation: 'Score 1 (Low): Requires massive capital expenditure, custom hardware, or exclusive vendor partnerships to even try.',
@@ -346,7 +346,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'More attractive',
         details: {
           explanation: 'Evaluates the financial burden required to start the project (CapEx, initial licensing, setup fees, initial build cost).',
-          dimension: 'Economic Attractiveness Score (EAS)',
+          dimension: 'Economic Attractiveness Score',
           whyItMatters: 'Favors the most accessible short-term option. High initial costs can kill a project before it starts, often pushing companies toward Renting (SaaS).',
           example: 'SaaS has a very attractive (low) initial cost compared to building a custom on-premise data center.',
           minExplanation: 'Score 1 (Low): Massive upfront capital required to begin.',
@@ -360,7 +360,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'Better economic profile',
         details: {
           explanation: 'The projected cumulative cost over 3 years, including licensing, cloud compute, maintenance, operations, and support.',
-          dimension: 'Economic Attractiveness Score (EAS)',
+          dimension: 'Economic Attractiveness Score',
           whyItMatters: 'Structuring variable. Often, Renting is cheap in year 1 but vastly more expensive by year 3 compared to Building.',
           example: 'A SaaS product charging per-user becomes prohibitively expensive as your workforce grows to 10,000 employees over 3 years.',
           minExplanation: 'Score 1 (Low): Horrendous TCO; the solution becomes financially unsustainable over time.',
@@ -374,7 +374,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'Scalable solution with controlled costs',
         details: {
           explanation: 'How much it will cost to add new features, expand capacity, or customize the solution in the future.',
-          dimension: 'Economic Attractiveness Score (EAS)',
+          dimension: 'Economic Attractiveness Score',
           whyItMatters: 'Essential for arbitrating Build vs Buy. Buying a rigid product might mean future customizations require expensive professional services.',
           example: 'Customizing a rigid legacy ERP requires millions in consultant fees (Low attractiveness). Expanding a custom microservice is relatively cheap (High attractiveness).',
           minExplanation: 'Score 1 (Low): Any change or custom feature request requires extortionate vendor fees.',
@@ -388,7 +388,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'Faster ROI',
         details: {
           explanation: 'How quickly the business can start using the capability and generating revenue or savings from it.',
-          dimension: 'Economic Attractiveness Score (EAS)',
+          dimension: 'Economic Attractiveness Score',
           whyItMatters: 'Generally favors Buy/Rent. If the business needs a solution next month to seize a market opportunity, a 2-year Build is disqualified.',
           example: 'Deploying Salesforce takes months (Moderate), building a CRM takes years (Low), using a lightweight SaaS CRM takes days (High).',
           minExplanation: 'Score 1 (Low): Will take years before any business value is realized.',
@@ -409,7 +409,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'Increased need for control',
         details: {
           explanation: 'The level of confidentiality and criticality of the data the system will process (e.g., PII, PHI, trade secrets).',
-          dimension: 'Control, Compliance & Sovereignty Score (CCSS)',
+          dimension: 'Control, Compliance & Sovereignty Score',
           whyItMatters: 'Favors Build or highly controlled Buy. Highly sensitive data often precludes using multi-tenant public SaaS (Rent) due to leakage risks.',
           example: 'Top-secret defense schematics require extreme control. Public marketing blog posts require very little control.',
           minExplanation: 'Score 1 (Low): Public or completely anonymized data; no risk if leaked.',
@@ -423,7 +423,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'Heavy constraint',
         details: {
           explanation: 'The volume and strictness of legal frameworks governing this capability (e.g., GDPR, HIPAA, PCI-DSS, local banking laws).',
-          dimension: 'Control, Compliance & Sovereignty Score (CCSS)',
+          dimension: 'Control, Compliance & Sovereignty Score',
           whyItMatters: 'Reduces latitude for public Rent. High regulatory burden demands strict audit trails and data residency guarantees that many SaaS providers cannot offer.',
           example: 'A core banking ledger is subject to extreme regulatory audits and data residency laws.',
           minExplanation: 'Score 1 (Low): Unregulated environment with no compliance requirements.',
@@ -437,7 +437,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'Need for control',
         details: {
           explanation: 'How important it is for your organization to dictate exactly what features are built next and when they are released.',
-          dimension: 'Control, Compliance & Sovereignty Score (CCSS)',
+          dimension: 'Control, Compliance & Sovereignty Score',
           whyItMatters: 'Favors Build. If you Buy/Rent, you are at the mercy of the vendor\'s roadmap. If the feature is critical, you must control the roadmap.',
           example: 'If your entire strategy relies on launching a specific AI feature by Q3, relying on a vendor who "might" release it in Q4 is unacceptable.',
           minExplanation: 'Score 1 (Low): Happy to accept whatever features the vendor releases, whenever they release them.',
@@ -451,7 +451,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'More internalization',
         details: {
           explanation: 'The requirement to control the actual running infrastructure, deployment schedules, maintenance windows, and security patching.',
-          dimension: 'Control, Compliance & Sovereignty Score (CCSS)',
+          dimension: 'Control, Compliance & Sovereignty Score',
           whyItMatters: 'Favors Build or self-hosted Buy. Multi-tenant SaaS forces you into the vendor\'s maintenance windows, which might conflict with your peak business hours.',
           example: 'A hospital emergency system cannot afford a vendor\'s forced Sunday night maintenance downtime.',
           minExplanation: 'Score 1 (Low): Completely fine with the vendor managing all operations and maintenance schedules.',
@@ -465,7 +465,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'High requirement',
         details: {
           explanation: 'The need to ensure the technology is not subject to foreign extraterritorial laws (like the US CLOUD Act) and relies on sovereign infrastructure.',
-          dimension: 'Control, Compliance & Sovereignty Score (CCSS)',
+          dimension: 'Control, Compliance & Sovereignty Score',
           whyItMatters: 'Unfavorable to foreign Rent/Buy. High sovereignty requirements force the use of local players or complete internal Build.',
           example: 'European government agencies often require data to be hosted by European companies immune to foreign subpoenas.',
           minExplanation: 'Score 1 (Low): No geographical or jurisdictional constraints.',
@@ -486,7 +486,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'Higher risk',
         details: {
           explanation: 'The likelihood that the external vendor might go bankrupt, pivot, or be acquired and shut down the product.',
-          dimension: 'Risk Exposure Score (RES)',
+          dimension: 'Risk Exposure Score',
           whyItMatters: 'Penalizes Buy/Rent. Relying on an early-stage startup for a critical system introduces massive existential risk to your business.',
           example: 'A 5-person startup offering a great API carries high fragility risk compared to an established giant like Microsoft.',
           minExplanation: 'Score 1 (Low): Established, highly profitable vendor with decades of stability.',
@@ -500,7 +500,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'Higher risk',
         details: {
           explanation: 'The risk that international trade wars, sanctions, or diplomatic conflicts could cut off access to the technology.',
-          dimension: 'Risk Exposure Score (RES)',
+          dimension: 'Risk Exposure Score',
           whyItMatters: 'Penalizes externalization to foreign entities. High geopolitical tension can literally shut off access to critical rented software overnight.',
           example: 'Using software from a vendor located in a country facing imminent international tech sanctions.',
           minExplanation: 'Score 1 (Low): Technology and vendor are fully domestic and insulated from geopolitics.',
@@ -514,7 +514,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'Higher risk',
         details: {
           explanation: 'The susceptibility of the specific technology or vendor to cyberattacks, breaches, or supply chain compromises.',
-          dimension: 'Risk Exposure Score (RES)',
+          dimension: 'Risk Exposure Score',
           whyItMatters: 'Penalizes the concerned option. If a vendor has a history of breaches, Renting from them is extremely dangerous.',
           example: 'A vendor that recently suffered a massive ransomware attack and data leak presents a high security risk.',
           minExplanation: 'Score 1 (Low): Impeccable security track record with military-grade certifications.',
@@ -528,7 +528,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'Higher risk',
         details: {
           explanation: 'The risk of lawsuits, fines, or IP infringement resulting from using the technology or vendor.',
-          dimension: 'Risk Exposure Score (RES)',
+          dimension: 'Risk Exposure Score',
           whyItMatters: 'Penalizes uncontrolled externalization. Using AI models trained on copyrighted data without indemnification carries high legal risk.',
           example: 'A vendor refusing to sign a Data Processing Agreement (DPA) introduces massive GDPR compliance risk.',
           minExplanation: 'Score 1 (Low): Bulletproof legal indemnification and full compliance certifications.',
@@ -542,7 +542,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'Higher risk',
         details: {
           explanation: 'The danger of becoming so intertwined with a single vendor\'s ecosystem that you lose all negotiating leverage.',
-          dimension: 'Risk Exposure Score (RES)',
+          dimension: 'Risk Exposure Score',
           whyItMatters: 'Penalizes Buy/Rent. Deep dependency leads to massive price hikes at renewal time because the vendor knows you cannot leave.',
           example: 'Building your entire application architecture on proprietary AWS services (like DynamoDB and Lambda) creates high dependency risk.',
           minExplanation: 'Score 1 (Low): Completely agnostic; can swap vendors out over the weekend.',
@@ -556,7 +556,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'Higher risk',
         details: {
           explanation: 'The risk that the technology is too new, contains hidden bugs, or will fundamentally change its architecture and break your systems.',
-          dimension: 'Risk Exposure Score (RES)',
+          dimension: 'Risk Exposure Score',
           whyItMatters: 'Penalizes immature options. Building on top of an alpha-stage open-source framework can lead to catastrophic rework.',
           example: 'Adopting a frontend framework released two weeks ago presents massive immaturity risk.',
           minExplanation: 'Score 1 (Low): Battle-tested technology running in production for decades.',
@@ -577,7 +577,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'Better reversibility',
         details: {
           explanation: 'How technically and operationally feasible it is to abandon the solution and migrate to an alternative without business disruption.',
-          dimension: 'Flexibility & Reversibility Score (FRS)',
+          dimension: 'Flexibility & Reversibility Score',
           whyItMatters: 'Favors well-designed Rent/Partner. If exit is easy, the risk of externalization drops significantly.',
           example: 'A CRM that allows one-click export of all data to a standard CSV format has high ease of exit.',
           minExplanation: 'Score 1 (Low): Exiting is nearly impossible and guarantees massive data or operational loss.',
@@ -591,7 +591,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'More portable',
         details: {
           explanation: 'The ability to take the workload or data and run it in a completely different environment (e.g., moving from AWS to Azure, or Cloud to On-Prem).',
-          dimension: 'Flexibility & Reversibility Score (FRS)',
+          dimension: 'Flexibility & Reversibility Score',
           whyItMatters: 'Reduces lock-in. Highly portable solutions allow you to leverage market competition to drive down infrastructure costs.',
           example: 'A stateless application packaged in a standard Docker container is highly portable. A proprietary cloud lambda function is not.',
           minExplanation: 'Score 1 (Low): Hardcoded to a specific proprietary environment or hardware.',
@@ -605,7 +605,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'More flexible',
         details: {
           explanation: 'Whether the solution is built as a monolith (all-or-nothing) or as interchangeable modules (microservices, composable architecture).',
-          dimension: 'Flexibility & Reversibility Score (FRS)',
+          dimension: 'Flexibility & Reversibility Score',
           whyItMatters: 'Favors Compose, Partner, or modular Build. Modularity allows you to swap out failing components without replacing the whole system.',
           example: 'A headless e-commerce setup where the payment gateway can be swapped independently of the storefront is highly modular.',
           minExplanation: 'Score 1 (Low): Massive monolith; replacing one part requires replacing everything.',
@@ -620,7 +620,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'Low switching cost',
         details: {
           explanation: 'The financial, temporal, and human effort cost required to switch from this solution to a competitor.',
-          dimension: 'Flexibility & Reversibility Score (FRS)',
+          dimension: 'Flexibility & Reversibility Score',
           whyItMatters: 'Favors reversible options. High switching costs (a low score here) give the vendor pricing power over you.',
           example: 'Switching a video conferencing tool (Zoom to Teams) has a low switching cost. Switching a core ERP has a massive switching cost.',
           minExplanation: 'Score 1 (High switching cost): Migration would cost millions and disrupt the business for years.',
@@ -634,7 +634,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'Better load flexibility',
         details: {
           explanation: 'The system\'s ability to automatically and instantly scale up to handle traffic spikes, and scale down to save costs.',
-          dimension: 'Flexibility & Reversibility Score (FRS)',
+          dimension: 'Flexibility & Reversibility Score',
           whyItMatters: 'Favors Rent (Cloud SaaS). True elasticity is incredibly difficult to Build and maintain on-premise.',
           example: 'Serverless databases that automatically scale from 0 to 100,000 queries per second have perfect elasticity.',
           minExplanation: 'Score 1 (Low): Fixed capacity; scaling requires physically racking new hardware.',
@@ -648,7 +648,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'Rapid innovation',
         details: {
           explanation: 'How fast you can consume new features, security patches, and innovations applied to the underlying technology.',
-          dimension: 'Flexibility & Reversibility Score (FRS)',
+          dimension: 'Flexibility & Reversibility Score',
           whyItMatters: 'Favors Rent (SaaS). In a pure SaaS model, updates are instant and invisible. In Build or On-Prem Buy, updates require expensive manual upgrade projects.',
           example: 'SaaS users get a new AI feature overnight. On-premise users have to wait 12 months for the next major release upgrade.',
           minExplanation: 'Score 1 (Low): Updates require massive, risky, and slow manual migration projects.',
@@ -669,7 +669,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'More uncertainty',
         details: {
           explanation: 'How unclear the future of this specific technological domain is. Are there competing standards? Will AI make it obsolete next year?',
-          dimension: 'Option Value Score (OVS)',
+          dimension: 'Option Value Score',
           whyItMatters: 'Increases flexibility value. If technology is highly uncertain, committing to a massive 3-year Build is foolish; Renting allows you to pivot when the market settles.',
           example: 'The generative AI landscape is highly uncertain; locking into a massive custom build today is risky.',
           minExplanation: 'Score 1 (Low): Technology is fully stabilized and will not change fundamentally for a decade.',
@@ -683,7 +683,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'More uncertainty',
         details: {
           explanation: 'How unsure you are about whether customers will actually use this feature, or how much traffic it will receive.',
-          dimension: 'Option Value Score (OVS)',
+          dimension: 'Option Value Score',
           whyItMatters: 'Favors Rent. If demand is uncertain, it is better to Rent a pay-as-you-go SaaS to test the waters rather than Building expensive infrastructure for a product nobody uses.',
           example: 'Launching a brand new experimental product has high demand uncertainty.',
           minExplanation: 'Score 1 (Low): Demand is highly predictable, steady, and guaranteed.',
@@ -697,7 +697,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'Fast moving',
         details: {
           explanation: 'The pace at which competitors and the market are releasing new features and raising the baseline expectations in this domain.',
-          dimension: 'Option Value Score (OVS)',
+          dimension: 'Option Value Score',
           whyItMatters: 'Favors Rent. If the market is moving at lightspeed, internal Build teams usually cannot keep up with dedicated SaaS companies whose only job is to innovate in that niche.',
           example: 'The CRM space innovates very fast. Building your own CRM means you will perpetually be 5 years behind Salesforce.',
           minExplanation: 'Score 1 (Low): Market is stagnant; the definition of a "good" product hasn\'t changed in years.',
@@ -711,7 +711,7 @@ export const steps: StepDefinition[] = [
         maxLabel: 'Strong option value',
         details: {
           explanation: 'The actual business value of preserving the option to change your mind, switch providers, or kill the project entirely without massive sunk costs.',
-          dimension: 'Option Value Score (OVS)',
+          dimension: 'Option Value Score',
           whyItMatters: 'Favors Rent/Partner. High option value mathematically justifies paying a premium for SaaS flexibility over the rigid sunk costs of Building.',
           example: 'In a highly volatile startup environment, the ability to kill a failing product line with zero penalty has immense strategic value.',
           minExplanation: 'Score 1 (Low): We are 100% committed to this forever; pivoting is not an option.',

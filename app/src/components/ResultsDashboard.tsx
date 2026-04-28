@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useDecisionStore } from '../store/useDecisionStore';
 import {
   Chart as ChartJS,
@@ -31,6 +32,7 @@ export const ResultsDashboard: React.FC<{ onReset: () => void, onGoHome: () => v
   const { result, saveDecision } = useDecisionStore();
   const [projectName, setProjectName] = useState('');
   const [saved, setSaved] = useState(false);
+  const { t } = useTranslation();
 
   const handleSave = () => {
     if (projectName.trim()) {
@@ -42,15 +44,15 @@ export const ResultsDashboard: React.FC<{ onReset: () => void, onGoHome: () => v
 
   const radarData = {
     labels: [
-      'Strategic Value', 
-      'Internal Capability', 
-      'Procurement', 
-      'Tech Maturity', 
-      'Economic Appeal', 
-      'Control & Sovereignty', 
-      'Risk Exposure', 
-      'Flexibility', 
-      'Option Value'
+      t('diagram.SVS.title', 'Strategic Value Score'), 
+      t('diagram.ICS.title', 'Internal Capability Score'), 
+      t('diagram.PECS.title', 'Procurement & Externalization Capability Score'), 
+      t('diagram.TMAS.title', 'Technology Maturity & Accessibility Score'), 
+      t('diagram.EAS.title', 'Economic Attractiveness Score'), 
+      t('diagram.CCSS.title', 'Control, Compliance & Sovereignty Score'), 
+      t('diagram.RES.title', 'Risk Exposure Score'), 
+      t('diagram.FRS.title', 'Flexibility & Reversibility Score'), 
+      t('diagram.OVS.title', 'Option Value Score')
     ],
     datasets: [
       {

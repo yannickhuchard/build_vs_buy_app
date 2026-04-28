@@ -17,91 +17,91 @@ interface DimensionInfo {
 
 export const DIMENSION_DETAILS: Record<string, DimensionInfo> = {
   SVS: {
-    title: "Strategic Value Score (SVS)",
+    title: "Strategic Value Score",
     definition: "Measures to what extent the capability is core to the business model, differentiation, and innovation.",
     whyItMatters: "The more strategic the capability, the more Build or Partner is favored to maintain competitive advantage.",
     example: "Custom algorithms for a core business function like dynamic pricing."
   },
   ICS: {
-    title: "Internal Capability Score (ICS)",
+    title: "Internal Capability Score",
     definition: "Actual level of technical building expertise, domain mastery, and delivery maturity within the organization.",
     whyItMatters: "Higher internal capability makes Build more feasible and credible, reducing execution risk.",
     example: "Having an experienced internal engineering team with a track record of successful deliveries."
   },
   PECS: {
-    title: "Procurement & Externalization Capability Score (PECS)",
+    title: "Procurement & Externalization Capability Score",
     definition: "Ability to specify requirements, contract, govern vendors, and seamlessly integrate external solutions.",
     whyItMatters: "Higher purchasing and governance capability favors Buy, Rent, or Partner models.",
     example: "A strong Vendor Management Office (VMO) capable of managing strict SLAs."
   },
   TMAS: {
-    title: "Technology Maturity & Accessibility Score (TMAS)",
+    title: "Technology Maturity & Accessibility Score",
     definition: "Existence of stable standards, mature tooling, ecosystem stability, and available skills in the market.",
     whyItMatters: "Higher maturity makes Buy and Rent more viable, as custom solutions become harder to justify against proven COTS.",
     example: "Established CRM solutions like Salesforce, where building from scratch is highly inefficient."
   },
   CX: {
-    title: "Context Rules (CX)",
+    title: "Context Rules",
     definition: "Absolute constraints (Mandatory Sovereignty, Time Criticality, Reuse Availability) acting as guardrails for the model.",
     whyItMatters: "Context rules filter out unrealistic options before the scoring engine calculates utility.",
     example: "If 'Disposable' lifecycle is selected, a heavy 'Build' option is heavily discouraged."
   },
   EAS: {
-    title: "Economic Attractiveness Score (EAS)",
+    title: "Economic Attractiveness Score",
     definition: "Attractiveness of the upfront cost, TCO over 3 years, cost of evolution, and Time-to-Value.",
     whyItMatters: "Favors the most accessible and cost-effective option over the defined business timeframe.",
     example: "Using an existing SaaS to avoid massive upfront CapEx for a non-core function."
   },
   CCSS: {
-    title: "Control, Compliance & Sovereignty Score (CCSS)",
+    title: "Control, Compliance & Sovereignty Score",
     definition: "Need for data control, regulatory constraints, roadmap control, and legal sovereignty.",
     whyItMatters: "Higher need for control favors Build and restricts public Rent or multi-tenant SaaS options.",
     example: "Managing highly sensitive healthcare (HIPAA) or military-grade data."
   },
   RES: {
-    title: "Risk Exposure Score (RES)",
+    title: "Risk Exposure Score",
     definition: "Vendor fragility, geopolitical risk, security risk, legal risk, dependency risk, and tech immaturity.",
     whyItMatters: "Higher risk penalizes externalization (Buy/Rent) or relying on immature technology options.",
     example: "Relying on a small, unproven startup for critical banking operations."
   },
   FRS: {
-    title: "Flexibility & Reversibility Score (FRS)",
+    title: "Flexibility & Reversibility Score",
     definition: "Ease of exit, portability, modularity, and switching cost attractiveness.",
     whyItMatters: "Higher flexibility requirement favors Rent, Partner, or highly modular Build architectures to avoid lock-in.",
     example: "Needing the ability to switch cloud infrastructure providers rapidly without major rewrites."
   },
   OVS: {
-    title: "Option Value Score (OVS)",
+    title: "Option Value Score",
     definition: "Uncertainty regarding tech evolution, demand, innovation velocity, and exit value.",
     whyItMatters: "Higher option value favors Rent to avoid locking into a heavy investment when the market is shifting.",
     example: "Exploring a new generative AI technology where the market and models are rapidly evolving."
   },
   Build: {
-    title: "Build (Custom Development)",
+    title: "Build",
     definition: "Constructing a unique solution entirely in-house using custom engineering and architecture.",
     whyItMatters: "Best suited for high strategic value and differentiation where IP ownership is critical.",
     example: "Developing a proprietary trading engine for a hedge fund."
   },
   Buy: {
-    title: "Buy (SaaS / COTS)",
+    title: "Buy",
     definition: "Procuring a commercially available off-the-shelf software product or SaaS solution.",
     whyItMatters: "Best suited for mature technology spaces and standard business processes where differentiation is low.",
     example: "Purchasing a standard HR or Payroll system."
   },
   Rent: {
-    title: "Rent (Managed Services)",
+    title: "Rent",
     definition: "Engaging a third party to host or run infrastructure/services (e.g., PaaS/IaaS or specialized managed services).",
     whyItMatters: "Best suited for high flexibility and scalability needs with low upfront investment.",
     example: "Using AWS or Azure for scalable cloud hosting rather than building a data center."
   },
   Partner: {
-    title: "Partner (Joint Venture)",
+    title: "Partner",
     definition: "Co-developing a solution with a strategic vendor or partner, sharing Intellectual Property and risk.",
     whyItMatters: "Best suited for high strategic value combined with low internal capacity or missing niche expertise.",
     example: "An automaker partnering with a tech firm to build an autonomous driving OS."
   },
   UtilityFunction: {
-    title: "Scoring Engine (Utility Function)",
+    title: "Scoring Engine",
     definition: "The mathematical core evaluating scores against constraints to output relative utility values.",
     whyItMatters: "Translates subjective strategic inputs into an objective, data-driven recommendation.",
     example: "U_Build = 0.24*SVS + 0.22*ICS + ..."
@@ -270,21 +270,21 @@ export const DecisionDiagram: React.FC = () => {
 
         {/* Nodes */}
         {/* Layer 1 Inputs */}
-        <Node icon={TrendingUp} title={t('diagram.nodes.SVS.title', 'Strategic Value')} subtitle={t('diagram.nodes.SVS.subtitle', 'SVS')} x={30} y={40} delay={0.1} glowColor="rose" width={140} isClickable onClick={() => handleNodeClick('SVS')} />
-        <Node icon={Activity} title={t('diagram.nodes.ICS.title', 'Internal Cap.')} subtitle={t('diagram.nodes.ICS.subtitle', 'ICS')} x={30} y={190} delay={0.2} glowColor="indigo" width={140} isClickable onClick={() => handleNodeClick('ICS')} />
-        <Node icon={Briefcase} title={t('diagram.nodes.PECS.title', 'Procurement')} subtitle={t('diagram.nodes.PECS.subtitle', 'PECS')} x={30} y={340} delay={0.3} glowColor="blue" width={140} isClickable onClick={() => handleNodeClick('PECS')} />
-        <Node icon={Layers} title={t('diagram.nodes.TMAS.title', 'Tech Maturity')} subtitle={t('diagram.nodes.TMAS.subtitle', 'TMAS')} x={30} y={490} delay={0.4} glowColor="teal" width={140} isClickable onClick={() => handleNodeClick('TMAS')} />
-        <Node icon={Sliders} title={t('diagram.nodes.CX.title', 'Context Rules')} subtitle={t('diagram.nodes.CX.subtitle', 'CX')} x={30} y={640} delay={0.5} glowColor="slate" width={140} isClickable onClick={() => handleNodeClick('CX')} />
+        <Node icon={TrendingUp} title={t('diagram.SVS.title', 'Strategic Value Score')} subtitle={t('diagram.SVS.subtitle', 'SVS')} x={30} y={40} delay={0.1} glowColor="rose" width={140} isClickable onClick={() => handleNodeClick('SVS')} />
+        <Node icon={Activity} title={t('diagram.ICS.title', 'Internal Capability Score')} subtitle={t('diagram.ICS.subtitle', 'ICS')} x={30} y={190} delay={0.2} glowColor="indigo" width={140} isClickable onClick={() => handleNodeClick('ICS')} />
+        <Node icon={Briefcase} title={t('diagram.PECS.title', 'Procurement & Externalization Capability Score')} subtitle={t('diagram.PECS.subtitle', 'PECS')} x={30} y={340} delay={0.3} glowColor="blue" width={140} isClickable onClick={() => handleNodeClick('PECS')} />
+        <Node icon={Layers} title={t('diagram.TMAS.title', 'Technology Maturity & Accessibility Score')} subtitle={t('diagram.TMAS.subtitle', 'TMAS')} x={30} y={490} delay={0.4} glowColor="teal" width={140} isClickable onClick={() => handleNodeClick('TMAS')} />
+        <Node icon={Sliders} title={t('diagram.CX.title', 'Context Rules')} subtitle={t('diagram.CX.subtitle', 'CX')} x={30} y={640} delay={0.5} glowColor="slate" width={140} isClickable onClick={() => handleNodeClick('CX')} />
 
         {/* Layer 2 Inputs */}
-        <Node icon={DollarSign} title={t('diagram.nodes.EAS.title', 'Economic Appeal')} subtitle={t('diagram.nodes.EAS.subtitle', 'EAS')} x={230} y={115} delay={0.2} glowColor="emerald" width={140} isClickable onClick={() => handleNodeClick('EAS')} />
-        <Node icon={Lock} title={t('diagram.nodes.CCSS.title', 'Control & Sov.')} subtitle={t('diagram.nodes.CCSS.subtitle', 'CCSS')} x={230} y={265} delay={0.3} glowColor="amber" width={140} isClickable onClick={() => handleNodeClick('CCSS')} />
-        <Node icon={AlertTriangle} title={t('diagram.nodes.RES.title', 'Risk Exposure')} subtitle={t('diagram.nodes.RES.subtitle', 'RES')} x={230} y={415} delay={0.4} glowColor="orange" width={140} isClickable onClick={() => handleNodeClick('RES')} />
-        <Node icon={RefreshCw} title={t('diagram.nodes.FRS.title', 'Flexibility')} subtitle={t('diagram.nodes.FRS.subtitle', 'FRS')} x={230} y={565} delay={0.5} glowColor="cyan" width={140} isClickable onClick={() => handleNodeClick('FRS')} />
-        <Node icon={Lightbulb} title={t('diagram.nodes.OVS.title', 'Option Value')} subtitle={t('diagram.nodes.OVS.subtitle', 'OVS')} x={230} y={715} delay={0.6} glowColor="purple" width={140} isClickable onClick={() => handleNodeClick('OVS')} />
+        <Node icon={DollarSign} title={t('diagram.EAS.title', 'Economic Attractiveness Score')} subtitle={t('diagram.EAS.subtitle', 'EAS')} x={230} y={115} delay={0.2} glowColor="emerald" width={140} isClickable onClick={() => handleNodeClick('EAS')} />
+        <Node icon={Lock} title={t('diagram.CCSS.title', 'Control, Compliance & Sovereignty Score')} subtitle={t('diagram.CCSS.subtitle', 'CCSS')} x={230} y={265} delay={0.3} glowColor="amber" width={140} isClickable onClick={() => handleNodeClick('CCSS')} />
+        <Node icon={AlertTriangle} title={t('diagram.RES.title', 'Risk Exposure Score')} subtitle={t('diagram.RES.subtitle', 'RES')} x={230} y={415} delay={0.4} glowColor="orange" width={140} isClickable onClick={() => handleNodeClick('RES')} />
+        <Node icon={RefreshCw} title={t('diagram.FRS.title', 'Flexibility & Reversibility Score')} subtitle={t('diagram.FRS.subtitle', 'FRS')} x={230} y={565} delay={0.5} glowColor="cyan" width={140} isClickable onClick={() => handleNodeClick('FRS')} />
+        <Node icon={Lightbulb} title={t('diagram.OVS.title', 'Option Value Score')} subtitle={t('diagram.OVS.subtitle', 'OVS')} x={230} y={715} delay={0.6} glowColor="purple" width={140} isClickable onClick={() => handleNodeClick('OVS')} />
 
         {/* Engine Layer */}
-        <Node icon={Cpu} title={t('diagram.nodes.UtilityFunction.title', 'Scoring Engine')} subtitle={t('diagram.nodes.UtilityFunction.subtitle', 'Utility Function')} x={500} y={340} delay={1.0} glowColor="indigo" width={160} isClickable onClick={() => handleNodeClick('UtilityFunction')} />
+        <Node icon={Cpu} title={t('diagram.UtilityFunction.title', 'Scoring Engine')} subtitle={t('diagram.UtilityFunction.subtitle', 'Utility Function')} x={500} y={340} delay={1.0} glowColor="indigo" width={160} isClickable onClick={() => handleNodeClick('UtilityFunction')} />
 
         {/* Guardrails Layer */}
         <motion.button
@@ -298,14 +298,14 @@ export const DecisionDiagram: React.FC = () => {
           style={{ left: 750, top: 340, width: 120, height: 100 }}
         >
           <ShieldAlert className="w-6 h-6 text-amber-500 mb-2" />
-          <h3 className="text-white font-bold text-xs text-center leading-tight uppercase tracking-wider">{t('diagram.nodes.Guardrails.title', 'Guardrails')}</h3>
+          <span className="text-xs font-semibold text-gray-200 uppercase tracking-wider">{t('diagram.Guardrails.title', 'Guardrails')}</span>
         </motion.button>
 
         {/* Outcomes Layer */}
-        <Node icon={Code} title={t('diagram.nodes.Build.title', 'Build')} subtitle={t('diagram.nodes.Build.subtitle', 'Custom Dev')} x={980} y={165} delay={3.0} glowColor="rose" width={140} isClickable onClick={() => handleNodeClick('Build')} />
-        <Node icon={ShoppingCart} title={t('diagram.nodes.Buy.title', 'Buy')} subtitle={t('diagram.nodes.Buy.subtitle', 'SaaS / COTS')} x={980} y={315} delay={3.2} glowColor="blue" width={140} isClickable onClick={() => handleNodeClick('Buy')} />
-        <Node icon={Cloud} title={t('diagram.nodes.Rent.title', 'Rent')} subtitle={t('diagram.nodes.Rent.subtitle', 'Managed Svcs')} x={980} y={465} delay={3.4} glowColor="emerald" width={140} isClickable onClick={() => handleNodeClick('Rent')} />
-        <Node icon={Handshake} title={t('diagram.nodes.Partner.title', 'Partner')} subtitle={t('diagram.nodes.Partner.subtitle', 'Joint Venture')} x={980} y={615} delay={3.6} glowColor="amber" width={140} isClickable onClick={() => handleNodeClick('Partner')} />
+        <Node icon={Code} title={t('diagram.Build.title', 'Build')} subtitle={t('diagram.Build.subtitle', 'Custom Development')} x={980} y={165} delay={3.0} glowColor="rose" width={140} isClickable onClick={() => handleNodeClick('Build')} />
+        <Node icon={ShoppingCart} title={t('diagram.Buy.title', 'Buy')} subtitle={t('diagram.Buy.subtitle', 'SaaS / COTS')} x={980} y={315} delay={3.2} glowColor="blue" width={140} isClickable onClick={() => handleNodeClick('Buy')} />
+        <Node icon={Cloud} title={t('diagram.Rent.title', 'Rent')} subtitle={t('diagram.Rent.subtitle', 'Managed Services')} x={980} y={465} delay={3.4} glowColor="emerald" width={140} isClickable onClick={() => handleNodeClick('Rent')} />
+        <Node icon={Handshake} title={t('diagram.Partner.title', 'Partner')} subtitle={t('diagram.Partner.subtitle', 'Joint Venture')} x={980} y={615} delay={3.6} glowColor="amber" width={140} isClickable onClick={() => handleNodeClick('Partner')} />
       </div>
 
       {/* Modal Overlay */}
