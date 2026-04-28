@@ -41,7 +41,17 @@ export const ResultsDashboard: React.FC<{ onReset: () => void, onGoHome: () => v
   };
 
   const radarData = {
-    labels: ['SVS', 'ICS', 'PECS', 'TMAS', 'EAS', 'CCSS', 'RES', 'FRS', 'OVS'],
+    labels: [
+      'Strategic Value', 
+      'Internal Capability', 
+      'Procurement', 
+      'Tech Maturity', 
+      'Economic Appeal', 
+      'Control & Sovereignty', 
+      'Risk Exposure', 
+      'Flexibility', 
+      'Option Value'
+    ],
     datasets: [
       {
         label: 'Dimension Scores',
@@ -139,9 +149,30 @@ export const ResultsDashboard: React.FC<{ onReset: () => void, onGoHome: () => v
         </div>
         <div style={{ display: 'flex', justifyContent: 'center', gap: '2rem', marginTop: '1rem', color: 'var(--text-muted)' }}>
           <div>Secondary: <strong style={{color: 'white'}}>{result.secondaryRecommendation}</strong></div>
-          <div>Confidence: <strong style={{color: 'white'}}>{result.confidence.toFixed(1)} pts</strong></div>
+          <div className="group relative cursor-help">
+            Confidence: <strong style={{color: 'white'}}>{result.confidence.toFixed(1)} / 100</strong>
+            <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-64 p-3 bg-gray-800 text-xs text-gray-300 rounded shadow-xl opacity-0 group-hover:opacity-100 transition-opacity z-50 pointer-events-none border border-gray-700">
+              Confidence score (0-100) indicates the relative margin between the primary and secondary recommendations. A higher score means a more definitive decision.
+            </div>
+          </div>
         </div>
       </div>
+
+      {result.primaryDrivers && result.primaryDrivers.length > 0 && (
+        <div className="glass-panel" style={{ padding: '1.5rem', marginBottom: '2rem', borderLeft: '4px solid #6366f1' }}>
+          <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem', color: '#818cf8', fontWeight: 'bold' }}>
+            Key Decision Drivers for {result.primaryRecommendation}
+          </h3>
+          <ul style={{ paddingLeft: '1.5rem', color: 'var(--text-muted)', listStyleType: 'disc' }}>
+            {result.primaryDrivers.map((driver, idx) => (
+              <li key={idx} style={{ marginBottom: '0.5rem' }}>
+                <strong className="text-gray-200">{driver.name}</strong> 
+                <span className="text-gray-500 ml-2">(Contribution: {driver.contribution.toFixed(1)} pts)</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       {result.eliminations.reasons.length > 0 && (
         <div className="glass-panel" style={{ padding: '1.5rem', marginBottom: '2rem', borderLeft: '4px solid #ff4444' }}>

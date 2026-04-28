@@ -13,6 +13,7 @@ By evaluating over 40 distinct strategic, technical, and operational criteria, t
 - **Dynamic Utility Scoring**: Real-time calculation of candidate scores (Build vs Buy vs Rent vs Partner).
 - **Persistent State**: Decisions are saved locally, allowing you to review past evaluations on the dashboard.
 - **Premium Monochrome UI**: A sleek, dark-mode focused interface with subtle blue accents and custom grid designs.
+- **Multilingual Support (i18n)**: Fully translated UI and metrics in 7 languages (English, French, Spanish, German, Dutch, Italian, Luxembourgish) via `i18next`.
 
 ### 2. Cinematic Executive Presentation
 - **Jaw-Dropping Aesthetics**: A fully programmatic presentation built with HTML5, CSS3, and GSAP.

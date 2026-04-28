@@ -1,0 +1,885 @@
+{
+  "home": {
+    "badge": "Decision Intelligence-platform",
+    "title": "Strategische technologie-investeringsmotor",
+    "subtitle": "Evalueer uw technologische mogelijkheden aan de hand van meer dan 40 strategische statistieken om tot een datagestuurde <1>Build vs Buy vs Rent vs Partner</1>-beslissing te komen met institutionele vangrails.",
+    "startBtn": "Nieuwe evaluatie starten",
+    "architecture": "Beslissingsarchitectuur",
+    "history": "Beslissingsgeschiedenis",
+    "noProjects": "Geen actieve projecten",
+    "noProjectsDesc": "Uw evaluatiegeschiedenis verschijnt hier. Start een nieuwe evaluatie om uitgebreide projectaanbevelingen te genereren.",
+    "table": {
+      "projectName": "Projectnaam",
+      "date": "Evaluatiedatum",
+      "recommendation": "Aanbeveling",
+      "confidence": "Vertrouwensscore",
+      "manage": "Beheren"
+    }
+  },
+  "wizard": {
+    "stepOf": "Stap {{current}} van {{total}}",
+    "start": "Evaluatie starten",
+    "back": "Rug",
+    "next": "Volgende",
+    "complete": "Volledige evaluatie",
+    "context": {
+      "title": "Projectcontext",
+      "subtitle": "Geef een naam en een korte context voor deze evaluatie op.",
+      "nameLabel": "Projectnaam",
+      "namePlaceholder": "bijvoorbeeld vervanging van kernbanken",
+      "descLabel": "Strategische context",
+      "descPlaceholder": "Waarom evalueren we dit? Wat is het primaire doel?",
+      "cancel": "Annuleren"
+    }
+  },
+  "results": {
+    "title": "Resultaat van de beslissingsmatrix",
+    "confidence": "Algemeen vertrouwen",
+    "recommendation": "Strategische aanbeveling",
+    "analysisDetails": "Analysedetails voor {{projectName}}",
+    "whyTitle": "Waarom deze aanbeveling?",
+    "scoreBreakdown": "Score-uitsplitsing",
+    "riskProfile": "Risico- en complexiteitsprofiel",
+    "warnings": "Waarschuwing: koopbeperkingen overschreden",
+    "dimensions": {
+      "Strategic Value": "Strategische waarde",
+      "Internal Capability": "Intern vermogen",
+      "Process Excellence": "Procesuitmuntendheid",
+      "Time to Market": "Tijd voor de markt",
+      "Ecosystem Alignment": "Afstemming van ecosystemen",
+      "Cost & Complexity": "Kosten en complexiteit",
+      "Regulatory & ESG": "Regelgeving en ESG",
+      "Future Readiness": "Toekomstige gereedheid",
+      "Operational Viability": "Operationele levensvatbaarheid",
+      "Partner Dynamics": "Partnerdynamiek"
+    }
+  },
+  "components": {
+    "metricSlider": {
+      "showDetails": "Details tonen",
+      "hideDetails": "Details verbergen",
+      "whyItMatters": "Waarom het ertoe doet",
+      "example": "Voorbeeld",
+      "dimension": "Dimensie"
+    }
+  },
+  "diagram": {
+    "SVS": {
+      "title": "Strategische Waardescore (SVS)",
+      "definition": "Meet in welke mate het vermogen de kern vormt van het bedrijfsmodel, differentiatie en innovatie.",
+      "whyItMatters": "Hoe strategischer de capaciteit, des te meer wordt de voorkeur gegeven aan Build of Partner om concurrentievoordeel te behouden.",
+      "example": "Aangepaste algoritmen voor een kernactiviteit zoals dynamische prijzen."
+    },
+    "ICS": {
+      "title": "Interne capaciteitsscore (ICS)",
+      "definition": "Actueel niveau van technische bouwexpertise, domeinbeheersing en volwassenheid op het gebied van levering binnen de organisatie.",
+      "whyItMatters": "Een hoger intern vermogen maakt Build haalbaarder en geloofwaardiger, waardoor het uitvoeringsrisico wordt verminderd.",
+      "example": "Beschikken over een ervaren intern engineeringteam met een trackrecord van succesvolle leveringen."
+    },
+    "PECS": {
+      "title": "Inkoop- en externaliseringscapaciteitsscore (PECS)",
+      "definition": "Mogelijkheid om vereisten te specificeren, contracten te sluiten, leveranciers te besturen en externe oplossingen naadloos te integreren.",
+      "whyItMatters": "Hogere inkoop- en beheermogelijkheden zijn in het voordeel van koop-, huur- of partnermodellen.",
+      "example": "Een sterk Vendor Management Office (VMO) dat in staat is om strikte SLA’s te beheren."
+    },
+    "TMAS": {
+      "title": "Technologie volwassenheid en toegankelijkheidsscore (TMAS)",
+      "definition": "Het bestaan ​​van stabiele standaarden, volwassen tools, ecosysteemstabiliteit en beschikbare vaardigheden op de markt.",
+      "whyItMatters": "Een hogere volwassenheid maakt koop en huur haalbaarder, omdat maatwerkoplossingen moeilijker te rechtvaardigen zijn tegen bewezen COTS.",
+      "example": "Gevestigde CRM-oplossingen zoals Salesforce, waarbij vanaf het begin opbouwen zeer inefficiënt is."
+    },
+    "CX": {
+      "title": "Contextregels (CX)",
+      "definition": "Absolute beperkingen (verplichte soevereiniteit, tijdkriticiteit, beschikbaarheid van hergebruik) fungeren als vangrails voor het model.",
+      "whyItMatters": "Contextregels filteren onrealistische opties weg voordat de score-engine het nut berekent.",
+      "example": "Als de 'Disposable'-levenscyclus wordt geselecteerd, wordt een zware 'Build'-optie sterk afgeraden."
+    },
+    "EAS": {
+      "title": "Economische aantrekkelijkheidsscore (EAS)",
+      "definition": "Aantrekkelijkheid van de initiële kosten, TCO over 3 jaar, evolutiekosten en Time-to-Value.",
+      "whyItMatters": "Geeft de voorkeur aan de meest toegankelijke en kosteneffectieve optie gedurende het gedefinieerde zakelijke tijdsbestek.",
+      "example": "Een bestaande SaaS gebruiken om enorme investeringen vooraf voor een niet-kernfunctie te vermijden."
+    },
+    "CCSS": {
+      "title": "Controle-, nalevings- en soevereiniteitsscore (CCSS)",
+      "definition": "Behoefte aan datacontrole, wettelijke beperkingen, routekaartcontrole en juridische soevereiniteit.",
+      "whyItMatters": "Een grotere behoefte aan controle is voorstander van het bouwen en beperken van openbare huur- of SaaS-opties met meerdere tenants.",
+      "example": "Beheer van zeer gevoelige gezondheidszorggegevens (HIPAA) of gegevens van militaire kwaliteit."
+    },
+    "RES": {
+      "title": "Risicoblootstellingsscore (RES)",
+      "definition": "Kwetsbaarheid van leveranciers, geopolitieke risico's, veiligheidsrisico's, juridische risico's, afhankelijkheidsrisico's en technologische onvolwassenheid.",
+      "whyItMatters": "Een hoger risico bestraft externalisering (koop/huur) of het vertrouwen op onvolwassen technologie-opties.",
+      "example": "Vertrouwend op een kleine, onbewezen startup voor cruciale bankactiviteiten."
+    },
+    "FRS": {
+      "title": "Flexibiliteits- en omkeerbaarheidsscore (FRS)",
+      "definition": "Uitstapgemak, draagbaarheid, modulariteit en aantrekkelijkheid tegen overstapkosten.",
+      "whyItMatters": "Een hogere flexibiliteitsvereiste is in het voordeel van huur-, partner- of zeer modulaire build-architecturen om lock-in te voorkomen.",
+      "example": "De mogelijkheid nodig hebben om snel van provider van cloudinfrastructuur te wisselen zonder grote herschrijvingen."
+    },
+    "OVS": {
+      "title": "Optiewaardescore (OVS)",
+      "definition": "Onzekerheid over de technologische evolutie, de vraag, de innovatiesnelheid en de exitwaarde.",
+      "whyItMatters": "Een hogere optiewaarde is in het voordeel van huur om te voorkomen dat u vastloopt in een zware investering wanneer de markt aan het verschuiven is.",
+      "example": "Het verkennen van een nieuwe generatieve AI-technologie waarbij de markt en modellen snel evolueren."
+    },
+    "Build": {
+      "title": "Bouwen (aangepaste ontwikkeling)",
+      "definition": "Volledig in eigen beheer een unieke oplossing bouwen met behulp van maatwerk engineering en architectuur.",
+      "whyItMatters": "Meest geschikt voor hoge strategische waarde en differentiatie waarbij IP-eigendom van cruciaal belang is.",
+      "example": "Het ontwikkelen van een eigen handelsmotor voor een hedgefonds."
+    },
+    "Buy": {
+      "title": "Kopen (SaaS / COTS)",
+      "definition": "Het aanschaffen van een in de handel verkrijgbaar kant-en-klaar softwareproduct of SaaS-oplossing.",
+      "whyItMatters": "Meest geschikt voor volwassen technologieruimtes en standaard bedrijfsprocessen waar de differentiatie laag is.",
+      "example": "Aanschaf van een standaard HR- of Payroll-systeem."
+    },
+    "Rent": {
+      "title": "Huur (beheerde services)",
+      "definition": "Het inschakelen van een derde partij om infrastructuur/diensten te hosten of uit te voeren (bijvoorbeeld PaaS/IaaS of gespecialiseerde beheerde services).",
+      "whyItMatters": "Meest geschikt voor hoge flexibiliteits- en schaalbaarheidsbehoeften met lage investeringen vooraf.",
+      "example": "AWS of Azure gebruiken voor schaalbare cloudhosting in plaats van een datacenter te bouwen."
+    },
+    "Partner": {
+      "title": "Partner (joint venture)",
+      "definition": "Samen met een strategische leverancier of partner een oplossing ontwikkelen, waarbij intellectueel eigendom en risico worden gedeeld.",
+      "whyItMatters": "Meest geschikt voor hoge strategische waarde gecombineerd met lage interne capaciteit of ontbrekende niche-expertise.",
+      "example": "Een autofabrikant werkt samen met een technologiebedrijf om een ​​besturingssysteem voor autonoom rijden te bouwen."
+    },
+    "UtilityFunction": {
+      "title": "Score-engine (hulpfunctie)",
+      "definition": "De wiskundige kern die scores evalueert op basis van beperkingen om relatieve nutswaarden uit te voeren.",
+      "whyItMatters": "Vertaalt subjectieve strategische input naar een objectieve, datagedreven aanbeveling.",
+      "example": "U_Build = 0,24*SVS + 0,22*ICS + ..."
+    },
+    "Guardrails": {
+      "title": "Vangrails",
+      "definition": "Harde eliminatieregels die de standaardscores terzijde schuiven.",
+      "whyItMatters": "Voorkomt dat het model wiskundig verantwoorde maar praktisch onmogelijke scenario's aanbeveelt.",
+      "example": "Als Soevereiniteitsbeperking = WAAR, diskwalificeer dan openbare cloudhuur."
+    },
+    "nodes": {
+      "SVS": {
+        "title": "Strategische waarde",
+        "subtitle": "SVS"
+      },
+      "ICS": {
+        "title": "Interne dop.",
+        "subtitle": "ICS"
+      },
+      "PECS": {
+        "title": "Inkoop",
+        "subtitle": "PECS"
+      },
+      "TMAS": {
+        "title": "Technische volwassenheid",
+        "subtitle": "TMAS"
+      },
+      "CX": {
+        "title": "Contextregels",
+        "subtitle": "CX"
+      },
+      "EAS": {
+        "title": "Economische aantrekkingskracht",
+        "subtitle": "EAS"
+      },
+      "CCSS": {
+        "title": "Controle & Sov.",
+        "subtitle": "CCSS"
+      },
+      "RES": {
+        "title": "Blootstelling aan risico's",
+        "subtitle": "RES"
+      },
+      "FRS": {
+        "title": "Flexibiliteit",
+        "subtitle": "FRS"
+      },
+      "OVS": {
+        "title": "Optie Waarde",
+        "subtitle": "OVS"
+      },
+      "UtilityFunction": {
+        "title": "Scoremachine",
+        "subtitle": "Nutsfunctie"
+      },
+      "Guardrails": {
+        "title": "Vangrails",
+        "subtitle": "Vangrails"
+      },
+      "Build": {
+        "title": "Bouwen",
+        "subtitle": "Aangepaste ontwikkelaar"
+      },
+      "Buy": {
+        "title": "Kopen",
+        "subtitle": "SaaS / COTS"
+      },
+      "Rent": {
+        "title": "Huur",
+        "subtitle": "Beheerde Svc's"
+      },
+      "Partner": {
+        "title": "Partner",
+        "subtitle": "Joint Venture"
+      }
+    },
+    "modal": {
+      "definition": "Definitie",
+      "whyItMatters": "Waarom het ertoe doet",
+      "exampleScenario": "Voorbeeldscenario"
+    }
+  },
+  "steps": {
+    "svs": {
+      "title": "Strategische waarde",
+      "subtitle": "Evalueer hoe belangrijk deze mogelijkheid is voor uw bedrijfsmodel.",
+      "metrics": {
+        "sv1": {
+          "label": "Kern strategische relevantie",
+          "description": "Meet in hoeverre de capaciteit de kern is van het bedrijfsmodel.",
+          "minLabel": "Laag",
+          "maxLabel": "Meer strategisch",
+          "explanation": "Evalueert of de technologie rechtstreeks de primaire waardepropositie van het bedrijf aanstuurt. Er wordt onderscheid gemaakt tussen basiscapaciteiten en zeer strategische capaciteiten.",
+          "dimension": "Strategische Waardescore (SVS)",
+          "whyItMatters": "Volgens het model geldt dat hoe strategischer een capaciteit is, hoe sterker deze de voorkeur geeft aan een Build- of Partner-strategie. Strategische kerncapaciteiten vereisen strakke controle en unieke ontwikkeling om concurrentievoordeel te behouden.",
+          "example": "Voor een e-commercebedrijf is een aangepaste aanbevelingsengine zeer strategisch, terwijl een standaard HR-salarissysteem geen kernproduct is.",
+          "minExplanation": "Score 1 (laag): Pure grondstof. Maakt helemaal geen onderscheid tussen het bedrijf (bijvoorbeeld een standaard e-mailclient).",
+          "maxExplanation": "Score 7 (hoog): Kerndifferentiator. Direct verantwoordelijk voor het primaire concurrentievoordeel van het bedrijf."
+        },
+        "sv2": {
+          "label": "Differentiatiebijdrage",
+          "description": "Meet de bijdrage aan concurrentiedifferentiatie.",
+          "minLabel": "Laag",
+          "maxLabel": "Meer differentiërend",
+          "explanation": "Beoordeelt of de functie of het product het bedrijf helpt zich te onderscheiden van concurrenten op de markt. Het richt zich op het specifieke unieke karakter dat de vaardigheid met zich meebrengt.",
+          "dimension": "Strategische Waardescore (SVS)",
+          "whyItMatters": "Hoe sterker de differentiatie, hoe minder passend een standaardaankoop wordt. Het kopen van kant-en-klare software houdt in dat concurrenten exact dezelfde mogelijkheden kunnen kopen, waardoor differentiatie wordt geëlimineerd.",
+          "example": "Een eigen algoritmisch handelsmodel voor een hedgefonds zorgt voor enorme differentiatie. Een standaardboekhouding doet dat niet.",
+          "minExplanation": "Score 1 (laag): gestandaardiseerd proces. Biedt geen unieke voorsprong op concurrenten.",
+          "maxExplanation": "Score 7 (Hoog): Zeer uniek. Een belangrijke reden waarom klanten uw bedrijf verkiezen boven anderen."
+        },
+        "sv3": {
+          "label": "Innovatie/disruptiepotentieel",
+          "description": "Meet het potentieel om nieuwe gebruiksscenario's, markten of verstoringen te creëren.",
+          "minLabel": "Laag",
+          "maxLabel": "Innovatiever",
+          "explanation": "Schat de waarschijnlijkheid in dat deze mogelijkheid fundamenteel nieuwe bedrijfsmodellen en radicaal nieuwe gebruiksscenario's mogelijk zal maken of een bestaande markt zal ontwrichten.",
+          "dimension": "Strategische Waardescore (SVS)",
+          "whyItMatters": "Hoe hoger deze score, hoe waarschijnlijker het is dat voor Build wordt gekozen. Een groot verstoringspotentieel betekent vaak dat de exacte oplossing nog niet op de markt bestaat of dat er grootschalig maatwerk nodig is.",
+          "example": "Het bouwen van de eerste generatieve AI-tool voor het maken van video's had een enorm disruptiepotentieel vergeleken met het bouwen van een standaard videospeler.",
+          "minExplanation": "Score 1 (laag): volwassen, goed begrepen gebied met weinig tot geen ruimte voor verstoring.",
+          "maxExplanation": "Score 7 (hoog): Grensverleggende technologie met een enorm potentieel om de industrie opnieuw vorm te geven."
+        },
+        "sv4": {
+          "label": "Waarde van kennisaccumulatie",
+          "description": "Meet het strategische belang van leren door het vermogen op te bouwen of te exploiteren.",
+          "minLabel": "Laag",
+          "maxLabel": "Meer strategisch leren",
+          "explanation": "Bepaalt of het internaliseren van de ontwikkeling of werking van deze technologie waardevol intellectueel eigendom, organisatorisch leren of kritische vaardigheden voor de toekomst genereert.",
+          "dimension": "Strategische Waardescore (SVS)",
+          "whyItMatters": "Hoe hoger deze score, hoe meer waarde het internaliseren (Build) in de loop van de tijd creëert, waardoor de initiële kosten worden gecompenseerd door de verwerving van strategische IP en talent.",
+          "example": "Een autofabrikant die zijn eigen EV-batterijbeheersysteem bouwt, verkrijgt cruciale IP op de lange termijn, in plaats van dit uit te besteden en niets te leren.",
+          "minExplanation": "Score 1 (laag): Weinig tot geen strategische waarde bij het begrijpen hoe het werkt; we hebben alleen de uitkomst nodig.",
+          "maxExplanation": "Score 7 (Hoog): Het leren en beheersen van de onderliggende logica is een strategische noodzaak voor de toekomst van het bedrijf."
+        }
+      }
+    },
+    "ics": {
+      "title": "Intern vermogen",
+      "subtitle": "Beoordeel de technische en operationele expertise van uw interne team.",
+      "metrics": {
+        "ic1": {
+          "label": "Technische expertise",
+          "description": "Actueel niveau van bouwtechnische kennis.",
+          "minLabel": "Laag",
+          "maxLabel": "Hoger intern vermogen",
+          "explanation": "Meet het huidige, feitelijke vermogen van uw interne engineeringteams om de vereiste oplossing helemaal opnieuw te ontwerpen en te coderen.",
+          "dimension": "Interne capaciteitsscore (ICS)",
+          "whyItMatters": "Een hogere score maakt Build veel haalbaarder. Zonder technische expertise brengt een poging tot bouwen een catastrofaal uitvoeringsrisico met zich mee.",
+          "example": "Als uw team uitsluitend uit junior frontend-ontwikkelaars bestaat, is de technische expertise voor het bouwen van een complexe gedistribueerde database erg laag.",
+          "minExplanation": "Score 1 (laag): Team heeft geen technische ervaring in dit specifieke technologische domein.",
+          "maxExplanation": "Score 7 (Hoog): Team is van wereldklasse en heeft eerder met succes soortgelijke complexe systemen gebouwd."
+        },
+        "ic2": {
+          "label": "Domeinexpertise",
+          "description": "Zakelijk inzicht nodig om de oplossing te ontwerpen.",
+          "minLabel": "Laag",
+          "maxLabel": "Beter domeinbeheersing",
+          "explanation": "Beoordeelt of interne teams een diepgaand inzicht hebben in de specifieke bedrijfslogica, gebruikersworkflows en branchenuances die nodig zijn om een ​​succesvol product te ontwerpen.",
+          "dimension": "Interne capaciteitsscore (ICS)",
+          "whyItMatters": "Een hogere score maakt custom Build geloofwaardiger. Zelfs bij geweldige ingenieurs leidt een gebrek aan domeinkennis tot het bouwen van het verkeerde product.",
+          "example": "Het bouwen van een compliance-instrument voor de gezondheidszorg vereist diepgaande kennis van HIPAA en lokale gezondheidsvoorschriften. Zonder dit is de domeinexpertise laag.",
+          "minExplanation": "Score 1 (laag): Het team begrijpt het bedrijfsprobleem of de sectorcontext helemaal niet.",
+          "maxExplanation": "Score 7 (Hoog): Het team bestaat uit vooraanstaande experts op dit specifieke domein."
+        },
+        "ic3": {
+          "label": "Leveringsrijpheid",
+          "description": "Vermogen om op tijd te leveren, met kwaliteit en goed bestuur.",
+          "minLabel": "Laag",
+          "maxLabel": "Betere uitvoering",
+          "explanation": "Evalueert het trackrecord en de volwassenheid van de organisatie op het gebied van projectmanagement, agile levering, kwaliteitscontrole en succesvolle productlanceringen.",
+          "dimension": "Interne capaciteitsscore (ICS)",
+          "whyItMatters": "Gunsten bouwen. Een slechte opleveringsvolwassenheid betekent dat interne projecten consequent het budget en de deadlines overschrijden, waardoor kopen of huren veiliger wordt.",
+          "example": "Een organisatie die regelmatig halfafgemaakte interne tools achterwege laat, heeft een lage mate van volwassenheid.",
+          "minExplanation": "Score 1 (laag): Chaotische levering, aanhoudende ernstige vertragingen en gebrek aan kwaliteitsborging.",
+          "maxExplanation": "Score 7 (hoog): Zeer volwassen, agile machine die consistent betrouwbare software op tijd levert."
+        },
+        "ic4": {
+          "label": "Menselijke bandbreedte",
+          "description": "Daadwerkelijke beschikbaarheid van teams.",
+          "minLabel": "Laag",
+          "maxLabel": "Meer bandbreedte",
+          "explanation": "Een reality check of het benodigde personeel daadwerkelijk de tijd heeft om zich aan dit project te wijden, ongeacht hun vaardigheidsniveau.",
+          "dimension": "Interne capaciteitsscore (ICS)",
+          "whyItMatters": "Een lage score bestraft Build zwaar. Zelfs de beste teams kunnen niet effectief bouwen als ze al met 100% capaciteit aan andere cruciale initiatieven werken.",
+          "example": "Het team is zeer bekwaam, maar zit de komende twaalf maanden volledig vast aan een groot migratieproject. De bandbreedte is laag.",
+          "minExplanation": "Score 1 (laag): nul beschikbare capaciteit; Om dit op zich te nemen, moeten andere cruciale projecten worden stopgezet.",
+          "maxExplanation": "Score 7 (Hoog): Overvloedige beschikbare capaciteit; teams staan ​​klaar om nieuw werk aan te nemen."
+        },
+        "ic5": {
+          "label": "Mogelijkheid om te rennen/bedienen",
+          "description": "Mogelijkheid om de oplossing in productie te gebruiken.",
+          "minLabel": "Laag",
+          "maxLabel": "Beheerste operaties",
+          "explanation": "Meet de mogelijkheid om het systeem te monitoren, schalen, patchen, beveiligen en 24/7 ondersteuning te bieden zodra het live in productie is.",
+          "dimension": "Interne capaciteitsscore (ICS)",
+          "whyItMatters": "Een hogere score maakt Build of Partner duurzaam. Als u het kunt bouwen, maar het niet veilig kunt uitvoeren, kunt u beter een beheerde SaaS (huur) kopen.",
+          "example": "Het bouwen van een aangepast Kafka-cluster is nutteloos als er geen intern Site Reliability Engineering (SRE)-team is om het om 3 uur 's nachts draaiende te houden.",
+          "minExplanation": "Score 1 (laag): Geen speciale bewerkingen, monitoring of oproepmogelijkheden.",
+          "maxExplanation": "Score 7 (hoog): Volwassen DevOps/SRE-cultuur met bewezen 24/7 incidentrespons en geautomatiseerde schaling."
+        }
+      }
+    },
+    "pecs": {
+      "title": "Inkoop en externalisering",
+      "subtitle": "Evalueer uw vermogen om externe leveranciers te kopen en te beheren.",
+      "metrics": {
+        "pe1": {
+          "label": "RFP-rijpheid",
+          "description": "Mogelijkheid om vereisten te specificeren, de markt te raadplegen en te benchmarken.",
+          "minLabel": "Laag",
+          "maxLabel": "Betere inkoopmogelijkheden",
+          "explanation": "Evalueert hoe goed de organisatie haar behoeften kan verwoorden, een Request for Proposal (RFP) kan uitvoeren en externe leveranciers objectief kan evalueren.",
+          "dimension": "Inkoop- en externaliseringscapaciteitsscore (PECS)",
+          "whyItMatters": "Gunsten kopen, huren of partner. Als u de markt niet effectief kunt benchmarken, loopt u het risico de verkeerde tool te kopen of verstrikt te raken in een slechte deal.",
+          "example": "Een team dat software koopt op basis van een flitsende demo zonder een formele eisenmatrix heeft een lage RFP-volwassenheid.",
+          "minExplanation": "Score 1 (laag): Ad-hocaankopen op basis van relaties of oppervlakkige demo's; geen formele vereistenverzameling.",
+          "maxExplanation": "Score 7 (Hoog): Geïnstitutionaliseerde, objectieve en rigoureuze leveranciersevaluatie- en benchmarkingprocessen."
+        },
+        "pe2": {
+          "label": "Contractvermogen",
+          "description": "Mogelijkheid om robuuste contracten te structureren.",
+          "minLabel": "Laag",
+          "maxLabel": "Betere contractuele bescherming",
+          "explanation": "Beoordeelt het vermogen van het juridische en inkoopteam om te onderhandelen over gunstige voorwaarden, prijzen, intellectuele eigendomsrechten en aansprakelijkheidsclausules.",
+          "dimension": "Inkoop- en externaliseringscapaciteitsscore (PECS)",
+          "whyItMatters": "Is voorstander van externalisering. Zwakke contracten leiden tot ernstige lock-in, onverwachte prijsstijgingen en juridische kwetsbaarheid.",
+          "example": "Het accepteren van een standaard SaaS-click-wrap-overeenkomst voor een kernbanksysteem getuigt van zeer slechte contractmogelijkheden voor zakelijke behoeften.",
+          "minExplanation": "Score 1 (laag): accepteert altijd standaardvoorwaarden van leveranciers zonder beoordeling; geen juridische onderhandelingspositie.",
+          "maxExplanation": "Score 7 (Hoog): Sterk juridisch team dat in staat is om op maat gemaakte ondernemingsvoorwaarden en beschermende clausules af te dwingen."
+        },
+        "pe3": {
+          "label": "Leveranciersbeheer",
+          "description": "Mogelijkheid om de leverancier te beheren en te sturen.",
+          "minLabel": "Laag",
+          "maxLabel": "Beter bestuur",
+          "explanation": "Meet de volwassenheid van de organisatie bij het houden van regelmatige strategische beoordelingen, het beheren van de leveranciersrelatie en het beïnvloeden van de leveranciersroutekaart.",
+          "dimension": "Inkoop- en externaliseringscapaciteitsscore (PECS)",
+          "whyItMatters": "Is voorstander van externalisering. Zonder governance verslechteren externe relaties, stijgen de kosten en gaat de afstemming in de loop van de tijd verloren.",
+          "example": "Het hebben van een speciaal Vendor Management Office (VMO) dat elk kwartaal bedrijfsbeoordelingen uitvoert, duidt op een hoog bestuur.",
+          "minExplanation": "Score 1 (laag): leverancier is volledig onbeheerd na ondertekening; contact vindt alleen plaats als er iets kapot gaat.",
+          "maxExplanation": "Score 7 (Hoog): Proactief, strategisch leveranciersmanagement met gestructureerde reviews en wederzijdse KPI's."
+        },
+        "pe4": {
+          "label": "SLA-beheer",
+          "description": "Mogelijkheid om de kwaliteit van de dienstverlening te beheren.",
+          "minLabel": "Laag",
+          "maxLabel": "Extern operationeel meesterschap",
+          "explanation": "De mogelijkheid om de uptime van leveranciers en prestatiestatistieken kwantitatief bij te houden en financiële boetes op te leggen voor het schenden van Service Level Agreements (SLA's).",
+          "dimension": "Inkoop- en externaliseringscapaciteitsscore (PECS)",
+          "whyItMatters": "Gunst huur en koop. Als u leveranciers niet verantwoordelijk kunt houden voor hun uptime, is het zeer riskant om op hen te vertrouwen voor kritieke activiteiten.",
+          "example": "Automatisch volgen van API-responstijden van een leverancier en automatisch factureringskredieten toepassen voor inbreuken.",
+          "minExplanation": "Score 1 (laag): Geen tracking van leveranciersprestaties; het woord van de leverancier geloven voor hun uptime.",
+          "maxExplanation": "Score 7 (hoog): Rigoureuze, geautomatiseerde SLA-tracking en -handhaving met gekoppelde financiële boetes."
+        },
+        "pe5": {
+          "label": "Integratie volwassenheid",
+          "description": "Mogelijkheid om een ​​gekochte/gehuurde oplossing netjes te integreren.",
+          "minLabel": "Laag",
+          "maxLabel": "Betere integratie",
+          "explanation": "De architectonische en technische mogelijkheden om externe tools veilig en betrouwbaar te verbinden met het interne IT-landschap via API's of middleware.",
+          "dimension": "Inkoop- en externaliseringscapaciteitsscore (PECS)",
+          "whyItMatters": "Gunsten kopen/huren. Een kant-en-klaar product is nutteloos als uw organisatie het niet kan integreren met bestaande legacy-systemen.",
+          "example": "Het hebben van een volwassen enterprise service bus of API-gateway die het aansluiten van nieuwe SaaS-tools triviaal maakt.",
+          "minExplanation": "Score 1 (laag): Integraties worden uitgevoerd via handmatige CSV-exports of kwetsbare point-to-point-scripts.",
+          "maxExplanation": "Score 7 (hoog): Volwassen API-first architectuur die veilige externe integraties naadloos maakt."
+        },
+        "pe6": {
+          "label": "Exitbeheermogelijkheden",
+          "description": "Mogelijkheid om een ​​exit-strategie voor leveranciers voor te bereiden en af ​​te dwingen.",
+          "minLabel": "Laag",
+          "maxLabel": "Betere omkeerbaarheid",
+          "explanation": "De mogelijkheid om een ​​vertrek van een leverancier te plannen, contractueel verplicht te stellen en technisch uit te voeren, waardoor gegevensextractie en minimale verstoring van de bedrijfsvoering worden gegarandeerd.",
+          "dimension": "Inkoop- en externaliseringscapaciteitsscore (PECS)",
+          "whyItMatters": "Vermindert het lock-in risico. Een hoog exitmanagement maakt huren veel minder gevaarlijk omdat de exitkosten onder controle zijn.",
+          "example": "Contractueel eisen dat een leverancier binnen 48 uur na de beëindigingsopzegging een volledige SQL-dump van uw gegevens levert in een standaardformaat.",
+          "minExplanation": "Score 1 (laag): Er bestaat geen exitplan; Migreren bij de leverancier zou catastrofaal gegevensverlies veroorzaken.",
+          "maxExplanation": "Score 7 (Hoog): De omkeerbaarheid wordt regelmatig getest en contractueel en technisch volledig gegarandeerd."
+        }
+      }
+    },
+    "tmas": {
+      "title": "Technologie volwassenheid",
+      "subtitle": "Beoordeel de volwassenheid van externe markten, standaarden en ecosystemen.",
+      "metrics": {
+        "tm1": {
+          "label": "Normen Volwassenheid",
+          "description": "Het bestaan ​​van stabiele en wijdverbreide standaarden.",
+          "minLabel": "Laag",
+          "maxLabel": "Volwassener",
+          "explanation": "Evalueert of de technologie afhankelijk is van open, algemeen aanvaarde industriestandaarden of eigen, gesloten protocollen.",
+          "dimension": "Technologie volwassenheid en toegankelijkheidsscore (TMAS)",
+          "whyItMatters": "Een hogere score maakt kopen/huren haalbaarder. Volwassen standaarden voorkomen lock-in en zorgen voor interoperabiliteit.",
+          "example": "SQL-databases gebruiken zeer volwassen standaarden. Een gloednieuwe eigen grafiekquerytaal doet dat niet.",
+          "minExplanation": "Score 1 (laag): volledig bedrijfseigen, gefragmenteerde en onstabiele protocollen.",
+          "maxExplanation": "Score 7 (Hoog): Wereldwijd geaccepteerde, gestandaardiseerde open protocollen (bijv. REST, OAuth2)."
+        },
+        "tm2": {
+          "label": "Gereedschap volwassenheid",
+          "description": "Kwaliteit en volwassenheid van de tooling-ecosystemen.",
+          "minLabel": "Laag",
+          "maxLabel": "Betere industrialisatie",
+          "explanation": "De beschikbaarheid van IDE-ondersteuning, CI/CD-pijplijnen, testframeworks en implementatieautomatisering voor deze technologie.",
+          "dimension": "Technologie volwassenheid en toegankelijkheidsscore (TMAS)",
+          "whyItMatters": "Geeft de voorkeur aan externalisering of zeer efficiënte bouw. Slecht gereedschap maakt bouwen duur en vatbaar voor mislukkingen.",
+          "example": "Het React.js-ecosysteem heeft een enorme volwassenheid op het gebied van tools. Een niche, nieuw uitgebrachte programmeertaal doet dat niet.",
+          "minExplanation": "Score 1 (laag): geen foutopsporingstools, geen testframeworks; alles moet vanaf nul opgebouwd worden.",
+          "maxExplanation": "Score 7 (hoog): enorm ecosysteem van ontwikkelings- en implementatietools op bedrijfsniveau."
+        },
+        "tm3": {
+          "label": "Beschikbaarheid van talent",
+          "description": "Beschikbaarheid van vaardigheden op de markt.",
+          "minLabel": "Laag",
+          "maxLabel": "Gemakkelijkere toegang",
+          "explanation": "Hoe gemakkelijk is het om ontwikkelaars, architecten of operators in te huren die deze technologie al kennen.",
+          "dimension": "Technologie volwassenheid en toegankelijkheidsscore (TMAS)",
+          "whyItMatters": "Geeft de voorkeur aan alle opties, vooral Bouwen. Als je geen mensen kunt inhuren om het te bouwen of te onderhouden, ben je gedwongen een beroep te doen op externe nicheconsultants.",
+          "example": "Het vinden van Python-ontwikkelaars is eenvoudig (hoog). Het vinden van COBOL of gespecialiseerde Rust-ontwikkelaars is veel moeilijker (laag).",
+          "minExplanation": "Score 1 (laag): extreem zeldzame vaardigheden; sterk afhankelijk van enkele dure specialisten.",
+          "maxExplanation": "Score 7 (hoog): standaardvaardigheden; duizenden gekwalificeerde kandidaten wereldwijd beschikbaar."
+        },
+        "tm4": {
+          "label": "Volwassenheid van het ecosysteem",
+          "description": "Volwassenheid van leveranciers, integrators en gemeenschappen.",
+          "minLabel": "Laag",
+          "maxLabel": "Stabieler ecosysteem",
+          "explanation": "De aanwezigheid van gevestigde bedrijfsleveranciers, systeemintegrators en actieve open-sourcegemeenschappen die de technologie ondersteunen.",
+          "dimension": "Technologie volwassenheid en toegankelijkheidsscore (TMAS)",
+          "whyItMatters": "Gunsten Koop/Huur/Partner. Een volwassen ecosysteem betekent dat je geen enorm risico neemt met een onbewezen startup of verlaten open source-project.",
+          "example": "De ERP-markt (SAP, Oracle) beschikt over een enorm, volwassen ecosysteem van integrators. Een nieuwe AI-startup heeft een onvolwassen ecosysteem.",
+          "minExplanation": "Score 1 (laag): Alleen ondersteund door een enkele onbewezen startup of een kleine inactieve community.",
+          "maxExplanation": "Score 7 (Hoog): Ondersteund door technologiegiganten, enorme gemeenschappen en een wereldwijd netwerk van gecertificeerde integrators."
+        },
+        "tm5": {
+          "label": "Technologie Toegankelijkheid",
+          "description": "Echt gemakkelijke toegang tot de technologie.",
+          "minLabel": "Laag",
+          "maxLabel": "Hightech toegankelijkheid",
+          "explanation": "Hoe gemakkelijk is het om de technologie daadwerkelijk te gaan gebruiken zonder enorme hardwareaankopen, licenties of poortwachters vooraf.",
+          "dimension": "Technologie volwassenheid en toegankelijkheidsscore (TMAS)",
+          "whyItMatters": "Een hogere score vermindert het risico op verkennend bouwen. Als je het binnen vijf minuten in de cloud kunt draaien, is prototyping veilig en goedkoop.",
+          "example": "Cloudgebaseerde AI API’s zijn zeer toegankelijk. Eigen quantumcomputerhardware is zeer ontoegankelijk.",
+          "minExplanation": "Score 1 (laag): vereist enorme kapitaaluitgaven, aangepaste hardware of exclusieve partnerschappen met leveranciers om het zelfs maar te proberen.",
+          "maxExplanation": "Score 7 (hoog): Direct beschikbaar via pay-as-you-go API's of open-source downloads."
+        }
+      }
+    },
+    "eas": {
+      "title": "Economische aantrekkelijkheid",
+      "subtitle": "Evalueer de economische levensvatbaarheid en TCO.",
+      "metrics": {
+        "ea1": {
+          "label": "Aantrekkelijkheid van initiële kosten",
+          "description": "Aantrekkelijkheid van de initiële initiële kosten.",
+          "minLabel": "Laag",
+          "maxLabel": "Aantrekkelijker",
+          "explanation": "Evalueert de financiële lasten die nodig zijn om het project te starten (CapEx, initiële licenties, opstartkosten, initiële bouwkosten).",
+          "dimension": "Economische aantrekkelijkheidsscore (EAS)",
+          "whyItMatters": "Geeft de voorkeur aan de meest toegankelijke kortetermijnoptie. Hoge initiële kosten kunnen een project tot stilstand brengen voordat het van start gaat, waardoor bedrijven vaak in de richting van Renting (SaaS) worden geduwd.",
+          "example": "SaaS heeft zeer aantrekkelijke (lage) initiële kosten vergeleken met het bouwen van een op maat gemaakt datacenter op locatie.",
+          "minExplanation": "Score 1 (laag): Er is een enorm kapitaal vooraf vereist om te beginnen.",
+          "maxExplanation": "Score 7 (Hoog): Geen of verwaarloosbare initiële kosten."
+        },
+        "ea2": {
+          "label": "3-jarige TCO-aantrekkelijkheid",
+          "description": "Total Cost of Ownership aantrekkelijkheid over 3 jaar.",
+          "minLabel": "Laag",
+          "maxLabel": "Beter economisch profiel",
+          "explanation": "De verwachte cumulatieve kosten over een periode van drie jaar, inclusief licenties, cloudcomputing, onderhoud, bewerkingen en ondersteuning.",
+          "dimension": "Economische aantrekkelijkheidsscore (EAS)",
+          "whyItMatters": "Structurerende variabele. Huren is vaak goedkoop in jaar 1, maar veel duurder in jaar 3 vergeleken met bouwen.",
+          "example": "Een SaaS-product dat per gebruiker in rekening wordt gebracht, wordt onbetaalbaar naarmate uw personeelsbestand in drie jaar tijd groeit tot 10.000 werknemers.",
+          "minExplanation": "Score 1 (laag): verschrikkelijke TCO; de oplossing wordt na verloop van tijd financieel onhoudbaar.",
+          "maxExplanation": "Score 7 (Hoog): Uitstekende TCO; De kosten schalen perfect mee met de omzet en blijven zeer concurrerend."
+        },
+        "ea3": {
+          "label": "Kosten van evolutie Aantrekkelijkheid",
+          "description": "Verwachte kosten van toekomstige evoluties.",
+          "minLabel": "Laag",
+          "maxLabel": "Schaalbare oplossing met gecontroleerde kosten",
+          "explanation": "Hoeveel het gaat kosten om in de toekomst nieuwe functies toe te voegen, de capaciteit uit te breiden of de oplossing aan te passen.",
+          "dimension": "Economische aantrekkelijkheidsscore (EAS)",
+          "whyItMatters": "Essentieel voor de arbitrage tussen bouwen en kopen. Het kopen van een rigide product kan betekenen dat toekomstige aanpassingen dure professionele diensten vereisen.",
+          "example": "Voor het aanpassen van een rigide, verouderde ERP zijn miljoenen aan consultantkosten nodig (lage aantrekkelijkheid). Het uitbreiden van een aangepaste microservice is relatief goedkoop (hoge aantrekkelijkheid).",
+          "minExplanation": "Score 1 (laag): voor elke wijziging of aanvraag voor aangepaste functies zijn buitensporige leverancierskosten vereist.",
+          "maxExplanation": "Score 7 (Hoog): De architectuur maakt goedkope, snelle en voorspelbare toekomstige evoluties mogelijk."
+        },
+        "ea4": {
+          "label": "Time-to-Value-aantrekkelijkheid",
+          "description": "Snelheid waarmee waarde wordt vastgelegd.",
+          "minLabel": "Laag",
+          "maxLabel": "Snellere ROI",
+          "explanation": "Hoe snel het bedrijf de mogelijkheid kan gaan gebruiken en er inkomsten of besparingen uit kan genereren.",
+          "dimension": "Economische aantrekkelijkheidsscore (EAS)",
+          "whyItMatters": "Geeft over het algemeen de voorkeur aan kopen/huren. Als het bedrijf volgende maand een oplossing nodig heeft om een ​​marktkans te grijpen, wordt een tweejarige build gediskwalificeerd.",
+          "example": "Het implementeren van Salesforce duurt maanden (gemiddeld), het bouwen van een CRM duurt jaren (laag), het gebruik van een lichtgewicht SaaS CRM duurt dagen (hoog).",
+          "minExplanation": "Score 1 (laag): Het zal jaren duren voordat enige bedrijfswaarde wordt gerealiseerd.",
+          "maxExplanation": "Score 7 (hoog): Kan in dagen of weken tastbare bedrijfswaarde genereren."
+        }
+      }
+    },
+    "ccss": {
+      "title": "Controle en soevereiniteit",
+      "subtitle": "Evalueer de vereisten voor gegevens-, regelgevings- en routekaartcontrole.",
+      "metrics": {
+        "cc1": {
+          "label": "Gegevensgevoeligheid",
+          "description": "Gevoeligheid van verwerkte gegevens.",
+          "minLabel": "Laag",
+          "maxLabel": "Een grotere behoefte aan controle",
+          "explanation": "Het niveau van vertrouwelijkheid en kriticiteit van de gegevens die het systeem zal verwerken (bijvoorbeeld PII, PHI, bedrijfsgeheimen).",
+          "dimension": "Controle-, nalevings- en soevereiniteitsscore (CCSS)",
+          "whyItMatters": "Gunsten Bouwen of zeer gecontroleerd Kopen. Zeer gevoelige gegevens maken het gebruik van openbare SaaS (Rent) met meerdere tenants vaak onmogelijk vanwege lekkagerisico's.",
+          "example": "Topgeheime verdedigingsschema's vereisen extreme controle. Publieke marketingblogposts vereisen heel weinig controle.",
+          "minExplanation": "Score 1 (laag): Openbare of volledig geanonimiseerde gegevens; geen risico als het lekt.",
+          "maxExplanation": "Score 7 (Hoog): Extreem gevoelige, geheime of sterk gereguleerde persoonlijke gegevens."
+        },
+        "cc2": {
+          "label": "Regelgevingslast",
+          "description": "Niveau van wettelijke beperkingen.",
+          "minLabel": "Laag",
+          "maxLabel": "Zware beperking",
+          "explanation": "De omvang en striktheid van de wettelijke kaders die deze mogelijkheid beheersen (bijvoorbeeld AVG, HIPAA, PCI-DSS, lokale bankwetten).",
+          "dimension": "Controle-, nalevings- en soevereiniteitsscore (CCSS)",
+          "whyItMatters": "Vermindert de speelruimte voor openbare huur. De hoge regeldruk vereist strikte audittrails en garanties op datalocatie die veel SaaS-providers niet kunnen bieden.",
+          "example": "Een kernbankgrootboek is onderworpen aan extreme regelgevende audits en wetten op het gebied van gegevensresidentie.",
+          "minExplanation": "Score 1 (laag): Niet-gereguleerde omgeving zonder nalevingsvereisten.",
+          "maxExplanation": "Score 7 (Hoog): Sterk gereguleerde omgeving met enorme wettelijke boetes voor niet-naleving."
+        },
+        "cc3": {
+          "label": "Roadmap Controlebehoefte",
+          "description": "Noodzaak om productevoluties te beheersen.",
+          "minLabel": "Laag",
+          "maxLabel": "Behoefte aan controle",
+          "explanation": "Hoe belangrijk het voor uw organisatie is om precies te dicteren welke functies er vervolgens worden gebouwd en wanneer deze worden vrijgegeven.",
+          "dimension": "Controle-, nalevings- en soevereiniteitsscore (CCSS)",
+          "whyItMatters": "Gunsten bouwen. Als u koopt/huurt, bent u overgeleverd aan de routekaart van de verkoper. Als de functie van cruciaal belang is, moet u de routekaart beheren.",
+          "example": "Als uw hele strategie afhankelijk is van het lanceren van een specifieke AI-functie in het derde kwartaal, is het onaanvaardbaar om te vertrouwen op een leverancier die deze in het vierde kwartaal ‘zou kunnen uitbrengen’.",
+          "minExplanation": "Score 1 (laag): Accepteert graag alle functies die de leverancier vrijgeeft, wanneer ze deze ook vrijgeven.",
+          "maxExplanation": "Score 7 (Hoog): Absolute noodzaak om de exacte timing en aard van nieuwe functies te dicteren."
+        },
+        "cc4": {
+          "label": "Operationele controlebehoefte",
+          "description": "Behoefte aan operationele controle.",
+          "minLabel": "Laag",
+          "maxLabel": "Meer internalisering",
+          "explanation": "De vereiste om de feitelijke lopende infrastructuur, implementatieschema's, onderhoudsvensters en beveiligingspatches te controleren.",
+          "dimension": "Controle-, nalevings- en soevereiniteitsscore (CCSS)",
+          "whyItMatters": "Gunsten Bouwen of zelf-gehost Kopen. Multi-tenant SaaS dwingt u binnen de onderhoudsvensters van de leverancier, wat in conflict kan komen met uw piekuren.",
+          "example": "Een noodsysteem in een ziekenhuis kan zich de gedwongen stilstand van zondagavondonderhoud door een leverancier niet veroorloven.",
+          "minExplanation": "Score 1 (laag): Het gaat helemaal goed met de leverancier die alle bewerkingen en onderhoudsschema's beheert.",
+          "maxExplanation": "Score 7 (hoog): Vereist volledige controle over waar, hoe en wanneer de software precies draait."
+        },
+        "cc5": {
+          "label": "Soevereiniteitsvereiste",
+          "description": "Behoefte aan technologische/juridische soevereiniteit.",
+          "minLabel": "Laag",
+          "maxLabel": "Hoge eisen",
+          "explanation": "De noodzaak om ervoor te zorgen dat de technologie niet onderworpen is aan buitenlandse extraterritoriale wetten (zoals de Amerikaanse CLOUD Act) en afhankelijk is van soevereine infrastructuur.",
+          "dimension": "Controle-, nalevings- en soevereiniteitsscore (CCSS)",
+          "whyItMatters": "Ongunstig voor buitenlandse huur/koop. Hoge soevereiniteitsvereisten dwingen het gebruik van lokale spelers of volledige interne build af.",
+          "example": "Europese overheidsinstanties eisen vaak dat gegevens worden gehost door Europese bedrijven die immuun zijn voor buitenlandse dagvaardingen.",
+          "minExplanation": "Score 1 (laag): Geen geografische of jurisdictiebeperkingen.",
+          "maxExplanation": "Score 7 (Hoog): Absolute wettelijke vereiste voor binnenlandse gegevensresidentie en technologische onafhankelijkheid."
+        }
+      }
+    },
+    "res": {
+      "title": "Blootstelling aan risico's",
+      "subtitle": "Identificeer specifieke risico's met externe afhankelijkheden of onvolwassenheid.",
+      "metrics": {
+        "re1": {
+          "label": "Fragiliteitsrisico van leveranciers",
+          "description": "Risico op financiële/operationele kwetsbaarheid van leveranciers.",
+          "minLabel": "Laag",
+          "maxLabel": "Hoger risico",
+          "explanation": "De waarschijnlijkheid dat de externe leverancier failliet gaat, omslaat of wordt overgenomen en het product stopzet.",
+          "dimension": "Risicoblootstellingsscore (RES)",
+          "whyItMatters": "Bestraft kopen/huren. Als u voor een cruciaal systeem vertrouwt op een vroegtijdige opstart, brengt dit enorme existentiële risico's voor uw bedrijf met zich mee.",
+          "example": "Een startup van vijf personen die een geweldige API aanbiedt, brengt een hoog kwetsbaarheidsrisico met zich mee vergeleken met een gevestigde gigant als Microsoft.",
+          "minExplanation": "Score 1 (laag): Gevestigde, zeer winstgevende leverancier met tientallen jaren stabiliteit.",
+          "maxExplanation": "Score 7 (Hoog): Startup in de startfase die geld verbrandt met een hoog risico op faillissement."
+        },
+        "re2": {
+          "label": "Geopolitiek risico",
+          "description": "Geopolitieke/jurisdictionele blootstelling.",
+          "minLabel": "Laag",
+          "maxLabel": "Hoger risico",
+          "explanation": "Het risico dat internationale handelsoorlogen, sancties of diplomatieke conflicten de toegang tot de technologie zouden kunnen afsnijden.",
+          "dimension": "Risicoblootstellingsscore (RES)",
+          "whyItMatters": "Bestraft externalisering naar buitenlandse entiteiten. Hoge geopolitieke spanningen kunnen de toegang tot kritische gehuurde software letterlijk van de ene op de andere dag afsluiten.",
+          "example": "Software gebruiken van een leverancier in een land dat te maken heeft met dreigende internationale technische sancties.",
+          "minExplanation": "Score 1 (laag): Technologie en leveranciers zijn volledig binnenlands en geïsoleerd van geopolitiek.",
+          "maxExplanation": "Score 7 (Hoog): De leverancier bevindt zich in een zeer volatiele of gesanctioneerde regio."
+        },
+        "re3": {
+          "label": "Beveiligingsrisico",
+          "description": "Inherent cyber-/veiligheidsrisico.",
+          "minLabel": "Laag",
+          "maxLabel": "Hoger risico",
+          "explanation": "De gevoeligheid van de specifieke technologie of leverancier voor cyberaanvallen, inbreuken of compromissen in de toeleveringsketen.",
+          "dimension": "Risicoblootstellingsscore (RES)",
+          "whyItMatters": "Bestraft de betreffende optie. Als een verkoper een geschiedenis van inbreuken heeft, is het uiterst gevaarlijk om bij hem te huren.",
+          "example": "Een leverancier die onlangs te maken kreeg met een enorme ransomware-aanval en een datalek, brengt een hoog veiligheidsrisico met zich mee.",
+          "minExplanation": "Score 1 (laag): Onberispelijk trackrecord op het gebied van beveiliging met certificeringen op militair niveau.",
+          "maxExplanation": "Score 7 (Hoog): Slecht beveiligingsniveau, bekende kwetsbaarheden of eerdere ernstige inbreuken."
+        },
+        "re4": {
+          "label": "Juridisch/compliancerisico",
+          "description": "Juridisch en niet-nalevingsrisico.",
+          "minLabel": "Laag",
+          "maxLabel": "Hoger risico",
+          "explanation": "Het risico op rechtszaken, boetes of inbreuk op intellectuele eigendomsrechten als gevolg van het gebruik van de technologie of leverancier.",
+          "dimension": "Risicoblootstellingsscore (RES)",
+          "whyItMatters": "Bestraft ongecontroleerde externalisering. Het gebruik van AI-modellen die zijn getraind op auteursrechtelijk beschermde gegevens zonder schadeloosstelling brengt grote juridische risico's met zich mee.",
+          "example": "Een leverancier die weigert een Data Processing Agreement (DPA) te ondertekenen, brengt een enorm risico op naleving van de AVG met zich mee.",
+          "minExplanation": "Score 1 (laag): kogelvrije juridische schadeloosstelling en volledige nalevingscertificeringen.",
+          "maxExplanation": "Score 7 (Hoog): duistere IE-rechten, weigering om nalevingsovereenkomsten te ondertekenen, hoog risico op rechtszaken."
+        },
+        "re5": {
+          "label": "Afhankelijkheidsrisico",
+          "description": "Risico op overmatige afhankelijkheid.",
+          "minLabel": "Laag",
+          "maxLabel": "Hoger risico",
+          "explanation": "Het gevaar dat je zo verweven raakt met het ecosysteem van één enkele leverancier dat je alle onderhandelingspositie verliest.",
+          "dimension": "Risicoblootstellingsscore (RES)",
+          "whyItMatters": "Bestraft kopen/huren. Diepe afhankelijkheid leidt tot enorme prijsstijgingen bij verlenging, omdat de leverancier weet dat u niet weg kunt.",
+          "example": "Het bouwen van uw volledige applicatiearchitectuur op eigen AWS-services (zoals DynamoDB en Lambda) brengt een hoog afhankelijkheidsrisico met zich mee.",
+          "minExplanation": "Score 1 (laag): volledig agnostisch; kunnen tijdens het weekend van leverancier wisselen.",
+          "maxExplanation": "Score 7 (Hoog): Volledige leverancierslock-in; Het verlaten ervan zou een herschrijving van het hele systeem vereisen."
+        },
+        "re6": {
+          "label": "Onvolwassenheid/bètarisico",
+          "description": "Risico verbonden aan technologische nieuwigheid.",
+          "minLabel": "Laag",
+          "maxLabel": "Hoger risico",
+          "explanation": "Het risico dat de technologie te nieuw is, verborgen bugs bevat, of de architectuur fundamenteel zal veranderen en uw systemen kapot zal maken.",
+          "dimension": "Risicoblootstellingsscore (RES)",
+          "whyItMatters": "Bestraft onvolwassen opties. Het voortbouwen op een open source-framework in de alfafase kan tot catastrofaal herwerk leiden.",
+          "example": "Het adopteren van een frontend-framework dat twee weken geleden is uitgebracht, brengt een enorm risico op onvolwassenheid met zich mee.",
+          "minExplanation": "Score 1 (laag): beproefde technologie die al tientallen jaren in productie is.",
+          "maxExplanation": "Score 7 (hoog): Geavanceerde bètatechnologie zonder productie-trackrecord."
+        }
+      }
+    },
+    "frs": {
+      "title": "Flexibiliteit en omkeerbaarheid",
+      "subtitle": "Bepaal de benodigde flexibiliteit en exitgemak.",
+      "metrics": {
+        "fr1": {
+          "label": "Gemak van uitgang",
+          "description": "Gemakkelijk om de oplossing te verlaten.",
+          "minLabel": "Laag",
+          "maxLabel": "Betere omkeerbaarheid",
+          "explanation": "Hoe technisch en operationeel haalbaar is het om de oplossing achterwege te laten en naar een alternatief te migreren zonder verstoring van de bedrijfsvoering.",
+          "dimension": "Flexibiliteits- en omkeerbaarheidsscore (FRS)",
+          "whyItMatters": "Geeft de voorkeur aan goed ontworpen huur/partner. Als exit gemakkelijk is, neemt het risico op externalisering aanzienlijk af.",
+          "example": "Een CRM waarmee alle gegevens met één klik naar een standaard CSV-formaat kunnen worden geëxporteerd, is gemakkelijk af te sluiten.",
+          "minExplanation": "Score 1 (laag): Afsluiten is bijna onmogelijk en garandeert enorme gegevens- of operationeel verlies.",
+          "maxExplanation": "Score 7 (Hoog): Triviaal om af te sluiten; gestandaardiseerde dataformaten en open API’s zorgen voor een soepele migratie."
+        },
+        "fr2": {
+          "label": "Draagbaarheid",
+          "description": "Technische/gegevens/procesportabiliteit.",
+          "minLabel": "Laag",
+          "maxLabel": "Draagbaarder",
+          "explanation": "De mogelijkheid om de werklast of gegevens over te nemen en deze in een compleet andere omgeving uit te voeren (bijvoorbeeld door over te stappen van AWS naar Azure, of van de cloud naar on-prem).",
+          "dimension": "Flexibiliteits- en omkeerbaarheidsscore (FRS)",
+          "whyItMatters": "Vermindert lock-in. Met uiterst draagbare oplossingen kunt u de concurrentie op de markt benutten om de infrastructuurkosten terug te dringen.",
+          "example": "Een staatloze applicatie verpakt in een standaard Docker-container is zeer draagbaar. Een eigen cloud-lambda-functie is dat niet.",
+          "minExplanation": "Score 1 (laag): hardgecodeerd voor een specifieke eigen omgeving of hardware.",
+          "maxExplanation": "Score 7 (Hoog): Cloud-agnostisch en omgeving-agnostisch; loopt overal."
+        },
+        "fr3": {
+          "label": "Modulariteit",
+          "description": "Mate van modulariteit van de oplossing.",
+          "minLabel": "Laag",
+          "maxLabel": "Flexibeler",
+          "explanation": "Of de oplossing nu als monoliet (alles-of-niets) of als uitwisselbare modules (microservices, composable architecture) wordt gebouwd.",
+          "dimension": "Flexibiliteits- en omkeerbaarheidsscore (FRS)",
+          "whyItMatters": "Geeft de voorkeur aan Compose, Partner of modulair bouwen. Dankzij de modulariteit kunt u defecte componenten vervangen zonder het hele systeem te hoeven vervangen.",
+          "example": "Een headless e-commerce-opstelling waarbij de betalingsgateway onafhankelijk van de winkelpui kan worden verwisseld, is zeer modulair.",
+          "minExplanation": "Score 1 (laag): enorme monoliet; Als je één onderdeel vervangt, moet je alles vervangen.",
+          "maxExplanation": "Score 7 (Hoog): Sterk ontkoppelde, configureerbare architectuur."
+        },
+        "fr4": {
+          "label": "Aantrekkelijkheid van overstapkosten",
+          "description": "Lage kosten voor overstappen.",
+          "minLabel": "Hoge overstapkosten",
+          "maxLabel": "Lage overstapkosten",
+          "explanation": "De financiële, tijdelijke en menselijke inspanning die nodig is om van deze oplossing naar een concurrent over te stappen.",
+          "dimension": "Flexibiliteits- en omkeerbaarheidsscore (FRS)",
+          "whyItMatters": "Geeft de voorkeur aan omkeerbare opties. Hoge overstapkosten (een lage score hier) geven de leverancier prijsmacht over u.",
+          "example": "Overstappen naar een videoconferentietool (Zoom naar Teams) heeft lage overstapkosten. Het overstappen naar een kern-ERP brengt enorme overstapkosten met zich mee.",
+          "minExplanation": "Score 1 (Hoge overstapkosten): Migratie zou miljoenen kosten en het bedrijf jarenlang ontwrichten.",
+          "maxExplanation": "Score 7 (lage overstapkosten): De migratiekosten zijn verwaarloosbaar en kunnen in een weekend worden uitgevoerd."
+        },
+        "fr5": {
+          "label": "Schaalbaarheid Elasticiteit",
+          "description": "Elasticiteitsvermogen.",
+          "minLabel": "Laag",
+          "maxLabel": "Betere laadflexibiliteit",
+          "explanation": "De mogelijkheid van het systeem om automatisch en onmiddellijk op te schalen om verkeerspieken op te vangen, en terug te schalen om kosten te besparen.",
+          "dimension": "Flexibiliteits- en omkeerbaarheidsscore (FRS)",
+          "whyItMatters": "Geeft de voorkeur aan huur (Cloud SaaS). Echte elasticiteit is ongelooflijk moeilijk om op locatie te bouwen en te onderhouden.",
+          "example": "Serverloze databases die automatisch schalen van 0 tot 100.000 zoekopdrachten per seconde hebben een perfecte elasticiteit.",
+          "minExplanation": "Score 1 (laag): Vaste capaciteit; Voor schaalvergroting is het fysiek nodig om nieuwe hardware in een rack te plaatsen.",
+          "maxExplanation": "Score 7 (Hoog): Oneindige, onmiddellijke en geautomatiseerde elasticiteit."
+        },
+        "fr6": {
+          "label": "Snelheid bijwerken",
+          "description": "Mogelijkheid om snel te profiteren van updates.",
+          "minLabel": "Laag",
+          "maxLabel": "Snelle innovatie",
+          "explanation": "Hoe snel u nieuwe functies, beveiligingspatches en innovaties kunt gebruiken die op de onderliggende technologie zijn toegepast.",
+          "dimension": "Flexibiliteits- en omkeerbaarheidsscore (FRS)",
+          "whyItMatters": "Geeft de voorkeur aan huur (SaaS). In een puur SaaS-model zijn updates direct en onzichtbaar. Bij Build of On-Prem Buy vereisen updates dure handmatige upgradeprojecten.",
+          "example": "SaaS-gebruikers krijgen van de ene op de andere dag een nieuwe AI-functie. On-premise gebruikers moeten twaalf maanden wachten op de volgende grote release-upgrade.",
+          "minExplanation": "Score 1 (laag): Updates vereisen enorme, risicovolle en langzame handmatige migratieprojecten.",
+          "maxExplanation": "Score 7 (hoog): Updates zijn continu, onmiddellijk en vereisen geen enkele inspanning."
+        }
+      }
+    },
+    "ovs": {
+      "title": "Optie Waarde",
+      "subtitle": "Evalueer de onzekerheid en de waarde van pivoteren.",
+      "metrics": {
+        "ov1": {
+          "label": "Technologische onzekerheid",
+          "description": "Onzekerheid over de technologische evolutie.",
+          "minLabel": "Laag",
+          "maxLabel": "Meer onzekerheid",
+          "explanation": "Hoe onduidelijk is de toekomst van dit specifieke technologische domein. Zijn er concurrerende normen? Zal AI het volgend jaar overbodig maken?",
+          "dimension": "Optiewaardescore (OVS)",
+          "whyItMatters": "Verhoogt de flexibiliteitswaarde. Als de technologie zeer onzeker is, is het dwaas om je te engageren voor een gigantische build van drie jaar; Door te huren kunt u een draai maken als de markt zich vestigt.",
+          "example": "Het generatieve AI-landschap is zeer onzeker; Het is vandaag de dag riskant om vast te houden aan een grootschalig maatwerk.",
+          "minExplanation": "Score 1 (laag): De technologie is volledig gestabiliseerd en zal de komende tien jaar niet fundamenteel veranderen.",
+          "maxExplanation": "Score 7 (Hoog): Extreme volatiliteit; het landschap verandert elke 6 maanden volledig."
+        },
+        "ov2": {
+          "label": "Vraag onzekerheid",
+          "description": "Onzekerheid over toekomstig volume/gebruik.",
+          "minLabel": "Laag",
+          "maxLabel": "Meer onzekerheid",
+          "explanation": "Hoe onzeker u bent over de vraag of klanten deze functie daadwerkelijk zullen gebruiken, en hoeveel verkeer deze zal ontvangen.",
+          "dimension": "Optiewaardescore (OVS)",
+          "whyItMatters": "Gunst huur. Als de vraag onzeker is, is het beter om een ​​pay-as-you-go SaaS te huren om de situatie te testen in plaats van dure infrastructuur te bouwen voor een product dat niemand gebruikt.",
+          "example": "Het lanceren van een gloednieuw experimenteel product brengt een grote vraagonzekerheid met zich mee.",
+          "minExplanation": "Score 1 (laag): De vraag is zeer voorspelbaar, stabiel en gegarandeerd.",
+          "maxExplanation": "Score 7 (Hoog): Volkomen onbekend of dit morgen 0 gebruikers of 1 miljoen gebruikers zal hebben."
+        },
+        "ov3": {
+          "label": "Innovatiesnelheid",
+          "description": "Snelheid van markt-/productevolutie.",
+          "minLabel": "Laag",
+          "maxLabel": "Snel bewegend",
+          "explanation": "Het tempo waarin concurrenten en de markt nieuwe functies uitbrengen en de basisverwachtingen op dit gebied verhogen.",
+          "dimension": "Optiewaardescore (OVS)",
+          "whyItMatters": "Gunst huur. Als de markt razendsnel beweegt, kunnen interne Build-teams doorgaans geen gelijke tred houden met toegewijde SaaS-bedrijven wier enige taak het is om in die niche te innoveren.",
+          "example": "De CRM-ruimte innoveert erg snel. Als u uw eigen CRM bouwt, loopt u voortdurend 5 jaar achter op Salesforce.",
+          "minExplanation": "Score 1 (laag): de markt stagneert; de definitie van een ‘goed’ product is in jaren niet veranderd.",
+          "maxExplanation": "Score 7 (hoog): hypercompetitieve markt waar functies snel verouderd raken."
+        },
+        "ov4": {
+          "label": "Afsluiten/waarde wijzigen",
+          "description": "Strategische waarde van snel schakelen.",
+          "minLabel": "Laag",
+          "maxLabel": "Sterke optiewaarde",
+          "explanation": "De werkelijke bedrijfswaarde van het behouden van de mogelijkheid om van gedachten te veranderen, van leverancier te veranderen of het project volledig stop te zetten zonder enorme verzonken kosten.",
+          "dimension": "Optiewaardescore (OVS)",
+          "whyItMatters": "Gunsten Huur/Partner. Een hoge optiewaarde rechtvaardigt wiskundig gezien het betalen van een premie voor SaaS-flexibiliteit boven de rigide verzonken kosten van bouwen.",
+          "example": "In een zeer volatiele startup-omgeving heeft de mogelijkheid om een ​​falende productlijn zonder boete te beëindigen een enorme strategische waarde.",
+          "minExplanation": "Score 1 (laag): We zetten ons hier voor 100% voor altijd in; draaien is geen optie.",
+          "maxExplanation": "Score 7 (Hoog): Wendbaarheid staat voorop; onmiddellijk van koers kunnen veranderen is een enorm concurrentievoordeel."
+        }
+      }
+    },
+    "partner": {
+      "title": "Samenwerking Fit",
+      "subtitle": "Beoordeel het potentieel voor een sterk partnerschap en gezamenlijke ontwikkeling.",
+      "metrics": {
+        "cf1": {
+          "label": "Co-ontwikkeling Bereidheid",
+          "description": "Bereidheid tot co-ontwikkeling.",
+          "minLabel": "Laag",
+          "maxLabel": "Hoge bereidheid",
+          "explanation": "De bereidheid van zowel uw organisatie als de externe leverancier om echt samen iets op te bouwen, waarbij risico’s en middelen worden gedeeld.",
+          "dimension": "Samenwerking Fit",
+          "whyItMatters": "Cruciaal voor de ‘Partner’-strategie. Als de leverancier alleen maar licenties wil verkopen en weigert om aangepaste code met u te schrijven, is een partnerschap onmogelijk.",
+          "example": "Een boutique AI-bureau dat bereid is zijn ingenieurs in uw teams te plaatsen om een ​​gezamenlijk product te bouwen, toont een hoge bereidheid.",
+          "minExplanation": "Score 1 (laag): pure transactionele leveranciersrelatie; geen wens om buiten het contract samen te werken.",
+          "maxExplanation": "Score 7 (Hoog): Grote gretigheid om samen te investeren, teams te delen en een gezamenlijke oplossing te bouwen."
+        },
+        "cf2": {
+          "label": "Strategische afstemming van leveranciers",
+          "description": "Strategische afstemming van leveranciers.",
+          "minLabel": "Laag",
+          "maxLabel": "Zeer uitgelijnd",
+          "explanation": "Hoe goed de zakelijke langetermijndoelen, marktvisie en cultuur van de leverancier aansluiten bij die van u.",
+          "dimension": "Samenwerking Fit",
+          "whyItMatters": "Een hoge score maakt Partnership levensvatbaar. Als een leverancier uw branche als een bijzaak beschouwt, terwijl u deze als de kern beschouwt, zal de samenwerking uiteindelijk mislukken.",
+          "example": "Door samen te werken met een fintech-startup die jouw exacte visie op open banking deelt, ontstaat er een sterke afstemming.",
+          "minExplanation": "Score 1 (laag): tegenstrijdige langetermijndoelstellingen of volledig niet op elkaar afgestemde bedrijfsculturen.",
+          "maxExplanation": "Score 7 (Hoog): Perfecte synergie in visie, doelmarkten en culturele waarden."
+        },
+        "cf3": {
+          "label": "Gedeeld bestuur",
+          "description": "Gedeeld bestuurspotentieel.",
+          "minLabel": "Laag",
+          "maxLabel": "Hoog potentieel",
+          "explanation": "Het vermogen om gezamenlijke stuurgroepen, gedeelde achterstanden en eerlijke besluitvormingsprocessen over de productroadmap op te richten.",
+          "dimension": "Samenwerking Fit",
+          "whyItMatters": "Zonder gedeeld bestuur verandert een 'partnerschap' snel in een standaard, frustrerende leverancier-klantrelatie waarin u niet echt iets te zeggen heeft.",
+          "example": "Een joint venture waarbij beide bedrijven gelijke stemrechten hebben op de productroadmap duidt op een hoog gedeeld bestuur.",
+          "minExplanation": "Score 1 (laag): leverancier behoudt 100% controle over de roadmap; uw inbreng wordt behandeld als louter een suggestie.",
+          "maxExplanation": "Score 7 (Hoog): Echte gezamenlijke stuurgroep met gelijke macht over technische prioriteiten."
+        },
+        "cf4": {
+          "label": "Acceptatie van IP-delen",
+          "description": "Aanvaardbaar delen van intellectueel eigendom.",
+          "minLabel": "Laag",
+          "maxLabel": "Zeer acceptabel",
+          "explanation": "De juridische en strategische bereidheid van beide partijen om het resulterende intellectuele eigendom (IE) dat tijdens het partnerschap is gecreëerd, te delen, mede-eigenaar te zijn of in licentie te geven.",
+          "dimension": "Samenwerking Fit",
+          "whyItMatters": "Partnerschappen sterven vaak vanwege juridische rechten op het gebied van intellectuele eigendom. Als geen van beide partijen bereid is de intellectuele eigendom te delen, is gezamenlijke ontwikkeling onmogelijk.",
+          "example": "Afspreken dat de leverancier eigenaar is van het kernplatform-IP, terwijl uw bedrijf eigenaar is van de specifieke branche-verticale modellen, is een haalbare overeenkomst voor het delen van IP.",
+          "minExplanation": "Score 1 (laag): absolute weigering om welk IP-adres dan ook te delen; moet 100% van alles bezitten.",
+          "maxExplanation": "Score 7 (Hoog): Comfortabel met gezamenlijk IP-eigendom of flexibele licentiemodellen voor wederzijds voordeel."
+        }
+      }
+    }
+  }
+}

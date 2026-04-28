@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Wizard } from './components/Wizard';
 import { ResultsDashboard } from './components/ResultsDashboard';
 import { Home } from './components/Home';
+import { LanguageSwitcher } from './components/LanguageSwitcher';
 import { useDecisionStore } from './store/useDecisionStore';
 import './index.css';
 
@@ -29,7 +30,10 @@ function App() {
   };
 
   return (
-    <div className="layout-container">
+    <div className="layout-container relative">
+      <div className="absolute top-6 right-6 z-50">
+        <LanguageSwitcher />
+      </div>
       {view === 'home' && (
         <Home onStartNew={handleStartNew} onViewResult={handleViewResult} />
       )}

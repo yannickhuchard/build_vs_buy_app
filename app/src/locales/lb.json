@@ -1,0 +1,885 @@
+{
+  "home": {
+    "badge": "Entscheedung Intelligenz Plattform",
+    "title": "Strategic Tech Investment Engine",
+    "subtitle": "Evaluéiert Är Technologiefäegkeeten iwwer 40+ strategesch Metriken fir zu enger date-driven <1>Build vs Buy vs Rent vs Partner</1> Entscheedung mat institutionnelle Schutzschirmer ze kommen.",
+    "startBtn": "Start New Evaluatioun",
+    "architecture": "Decisioun Architektur",
+    "history": "Entscheedung Geschicht",
+    "noProjects": "Keng aktiv Projeten",
+    "noProjectsDesc": "Är Evaluatiounsgeschicht erschéngt hei. Start eng nei Evaluatioun fir ëmfaassend Projet Empfehlungen ze generéieren.",
+    "table": {
+      "projectName": "Projet Numm",
+      "date": "Bewäertung Datum",
+      "recommendation": "Recommandatioun",
+      "confidence": "Vertrauen Score",
+      "manage": "Verwalten"
+    }
+  },
+  "wizard": {
+    "stepOf": "Schrëtt {{aktuell}} vun {{total}}",
+    "start": "Start Evaluatioun",
+    "back": "Zréck",
+    "next": "Nächst",
+    "complete": "Komplett Evaluatioun",
+    "context": {
+      "title": "Projet Kontext",
+      "subtitle": "Gitt weg en Numm a kuerze Kontext fir dës Evaluatioun.",
+      "nameLabel": "Projet Numm",
+      "namePlaceholder": "zB Core Banking Ersatz",
+      "descLabel": "Strategesche Kontext",
+      "descPlaceholder": "Firwat bewäerte mir dat? Wat ass dat primärt Zil?",
+      "cancel": "Ofbriechen"
+    }
+  },
+  "results": {
+    "title": "Decisioun Matrixentgasung Resultat",
+    "confidence": "Allgemeng Vertrauen",
+    "recommendation": "Strategesch Recommandatioun",
+    "analysisDetails": "Analyse Detailer fir {{projectName}}",
+    "whyTitle": "Firwat dës Empfehlung?",
+    "scoreBreakdown": "Score Ënnerdeelung",
+    "riskProfile": "Risiko & Komplexitéit Profil",
+    "warnings": "Opgepasst: Kafen Aschränkungen iwwerschratt",
+    "dimensions": {
+      "Strategic Value": "Strategesche Wäert",
+      "Internal Capability": "Intern Kapazitéit",
+      "Process Excellence": "Prozess Excellence",
+      "Time to Market": "Zäit ze Maart",
+      "Ecosystem Alignment": "Ecosystem Ausrichtung",
+      "Cost & Complexity": "Käschten & Komplexitéit",
+      "Regulatory & ESG": "Reguléierung & ESG",
+      "Future Readiness": "Zukunft Bereetschaft",
+      "Operational Viability": "Operationell Viabilitéit",
+      "Partner Dynamics": "Partner Dynamik"
+    }
+  },
+  "components": {
+    "metricSlider": {
+      "showDetails": "Show Detailer",
+      "hideDetails": "Verstoppen Detailer",
+      "whyItMatters": "Firwat ass et wichteg",
+      "example": "Beispill",
+      "dimension": "Dimensioun"
+    }
+  },
+  "diagram": {
+    "SVS": {
+      "title": "Strategic Value Score (SVS)",
+      "definition": "Moossnamen a wéi engem Ausmooss d'Kapazitéit de Kär vum Geschäftsmodell, Differenzéierung an Innovatioun ass.",
+      "whyItMatters": "Wat méi strategesch d'Fäegkeet ass, dest méi Build oder Partner gëtt favoriséiert fir kompetitiv Virdeel ze halen.",
+      "example": "Benotzerdefinéiert Algorithmen fir eng Kärgeschäft Funktioun wéi dynamesch Präisser."
+    },
+    "ICS": {
+      "title": "Intern Kapazitéit Score (ICS)",
+      "definition": "Tatsächlech Niveau vun technescher Bauexpertise, Domain Meeschterleeschtung, a Liwwerungsreife bannent der Organisatioun.",
+      "whyItMatters": "Méi héich intern Kapazitéit mécht Build méi machbar a glafwierdeg, reduzéiert Ausféierungsrisiko.",
+      "example": "En erfuerene internen Ingenieursteam ze hunn mat engem Track Record vun erfollegräiche Liwwerungen."
+    },
+    "PECS": {
+      "title": "Procurement & Externalization Capability Score (PECS)",
+      "definition": "D'Kapazitéit fir Ufuerderungen ze spezifizéieren, Kontrakter, Ubidder ze regéieren an extern Léisungen nahtlos z'integréieren.",
+      "whyItMatters": "Méi héich Kaaf- a Gouvernancefäegkeet favoriséiert Kafen, Rent oder Partner Modeller.",
+      "example": "E staarke Vendor Management Office (VMO) kapabel fir strikt SLAs ze managen."
+    },
+    "TMAS": {
+      "title": "Technologie Maturity & Accessibility Score (TMAS)",
+      "definition": "Existenz vu stabile Standarden, reife Tooling, Ökosystemstabilitéit, a verfügbare Fäegkeeten um Maart.",
+      "whyItMatters": "Méi héich Reife mécht Buy and Rent méi liewensfäeg, well personaliséiert Léisunge méi schwéier ginn ze justifiéieren géint bewährte COTS.",
+      "example": "Etabléiert CRM-Léisungen wéi Salesforce, wou vun Null bauen ass héich ineffizient."
+    },
+    "CX": {
+      "title": "Kontext Regelen (CX)",
+      "definition": "Absolut Aschränkungen (obligatoresch Souveränitéit, Zäitkritik, Wiederverbrauchsverfügbarkeet) déi als Schutzschirmer fir de Modell handelen.",
+      "whyItMatters": "Kontextregelen filteren onrealistesch Optiounen ier de Scoringmotor d'Utilitéit berechent.",
+      "example": "Wann 'Wegwerf' Liewenszyklus ausgewielt gëtt, ass eng schwéier 'Build' Optioun staark decouragéiert."
+    },
+    "EAS": {
+      "title": "Economic Attractiveness Score (EAS)",
+      "definition": "Attraktivitéit vun den Upfront Käschten, TCO iwwer 3 Joer, Käschte vun der Evolutioun, an Time-to-Value.",
+      "whyItMatters": "Favoriséiert déi zougänglechst a kosteneffektivst Optioun iwwer de definéierte Geschäftszäitraum.",
+      "example": "Benotzt eng existent SaaS fir massiv Upfront CapEx fir eng Net-Kärfunktioun ze vermeiden."
+    },
+    "CCSS": {
+      "title": "Kontroll, Compliance & Souveränitéit Score (CCSS)",
+      "definition": "Bedierfnes fir Datekontrolle, reglementaresche Contrainten, Fahrplang Kontroll, a legal Souveränitéit.",
+      "whyItMatters": "Méi héije Bedierfnes fir Kontroll favoriséiert Bauen a beschränkt ëffentlech Rent oder Multi-Tenant SaaS Optiounen.",
+      "example": "Gestioun héich sensibel Gesondheetsversuergung (HIPAA) oder militäresch-grad Daten."
+    },
+    "RES": {
+      "title": "Risk Exposure Score (RES)",
+      "definition": "Verkeefer Zerbriechlechkeet, geopolitesche Risiko, Sécherheetsrisiko, juristesch Risiko, Ofhängegkeetsrisiko, an Tech Immaturitéit.",
+      "whyItMatters": "Méi héicht Risiko penaliséiert d'Externaliséierung (Kaafen / Mieten) oder vertrauen op onreift Technologieoptiounen.",
+      "example": "Vertrauen op e klengen, onbewisenen Startup fir kritesch Bankoperatiounen."
+    },
+    "FRS": {
+      "title": "Flexibilitéit & Reversibilitéit Score (FRS)",
+      "definition": "Einfach Ausgang, Portabilitéit, Modularitéit, a Schaltkäschteattraktivitéit.",
+      "whyItMatters": "Méi héich Flexibilitéitsufuerderung favoriséiert Rent, Partner oder héich modulär Bauarchitekturen fir gespaarten ze vermeiden.",
+      "example": "Braucht d'Fäegkeet fir Cloud Infrastruktur Ubidder séier ze wiesselen ouni gréisser Rewrites."
+    },
+    "OVS": {
+      "title": "Optioun Wäert Score (OVS)",
+      "definition": "Onsécherheet betreffend technesch Evolutioun, Nofro, Innovatiounsgeschwindegkeet an Ausgangswäert.",
+      "whyItMatters": "Méi héich Optiounswäert favoriséiert Rent fir ze vermeiden an eng schwéier Investitioun ze spären wann de Maart sech verännert.",
+      "example": "Entdeckt eng nei generativ AI Technologie wou de Maart a Modeller sech séier entwéckelen."
+    },
+    "Build": {
+      "title": "Bauen (Custom Entwécklung)",
+      "definition": "Konstruktioun vun enger eenzegaarteger Léisung ganz intern mat personaliséierten Ingenieuren an Architektur.",
+      "whyItMatters": "Bescht gëeegent fir héije strategesche Wäert an Differenzéierung wou IP Besëtz kritesch ass.",
+      "example": "Entwéckelen vun engem propriétaire Handelsmotor fir en Hedgefong."
+    },
+    "Buy": {
+      "title": "Kafen (SaaS / COTS)",
+      "definition": "E kommerziell verfügbaren Off-the-Shelf Softwareprodukt oder SaaS Léisung ze kafen.",
+      "whyItMatters": "Bescht gëeegent fir reife Technologieraim a Standard Geschäftsprozesser wou d'Differenzéierung niddereg ass.",
+      "example": "Kaaft e Standard HR oder Payroll System."
+    },
+    "Rent": {
+      "title": "Rent (Managed Services)",
+      "definition": "Eng Drëtt Partei engagéieren fir Infrastrukturen / Servicer ze hosten oder ze lafen (zB PaaS / IaaS oder spezialiséiert verwaltete Servicer).",
+      "whyItMatters": "Beschte gëeegent fir héich Flexibilitéit a Skalierbarkeet Bedierfnesser mat niddereg Upfront Investitioun.",
+      "example": "Benotzt AWS oder Azure fir skalierbar Cloud Hosting anstatt en Datacenter ze bauen."
+    },
+    "Partner": {
+      "title": "Partner (Joint Venture)",
+      "definition": "Eng Léisung mat engem strategesche Verkeefer oder Partner z'entwéckelen, Intellektuell Eegentum a Risiko deelen.",
+      "whyItMatters": "Beschte gëeegent fir héije strategesche Wäert kombinéiert mat niddereg intern Kapazitéit oder vermësst Nisch Expertise.",
+      "example": "En Automaker, dee mat enger Technologiefirma zesummeschafft fir en autonomt Fuert OS ze bauen."
+    },
+    "UtilityFunction": {
+      "title": "Scoring Engine (Utility Function)",
+      "definition": "De mathematesche Kär evaluéiert Partituren géint Aschränkungen fir relativ Utility Wäerter auszeginn.",
+      "whyItMatters": "Iwwersetzt subjektiv strategesch Input an eng objektiv, date-driven Empfehlung.",
+      "example": "U_Build = 0.24*SVS + 0.22*ICS + ..."
+    },
+    "Guardrails": {
+      "title": "Guardrails",
+      "definition": "Hard Eliminatiounsregelen déi Standardscore iwwerschreiden.",
+      "whyItMatters": "Verhënnert datt de Modell mathematesch gesond awer praktesch onméiglech Szenarie recommandéiert.",
+      "example": "Wann Souveränitéit Constraint = TRUE, disqualifizéiert ëffentlech Cloud Rent."
+    },
+    "nodes": {
+      "SVS": {
+        "title": "Strategesche Wäert",
+        "subtitle": "SVS"
+      },
+      "ICS": {
+        "title": "Intern Kap.",
+        "subtitle": "ICS"
+      },
+      "PECS": {
+        "title": "Beschaffung",
+        "subtitle": "PECS"
+      },
+      "TMAS": {
+        "title": "Tech Maturitéit",
+        "subtitle": "TMAS"
+      },
+      "CX": {
+        "title": "Kontext Regelen",
+        "subtitle": "CX"
+      },
+      "EAS": {
+        "title": "wirtschaftlech Appel",
+        "subtitle": "EAS"
+      },
+      "CCSS": {
+        "title": "Kontroll & Sov.",
+        "subtitle": "CCSS"
+      },
+      "RES": {
+        "title": "Risiko Belaaschtung",
+        "subtitle": "RES"
+      },
+      "FRS": {
+        "title": "Flexibilitéit",
+        "subtitle": "FRS"
+      },
+      "OVS": {
+        "title": "Optioun Wäert",
+        "subtitle": "OVS"
+      },
+      "UtilityFunction": {
+        "title": "Scoring Engine",
+        "subtitle": "Utility Funktioun"
+      },
+      "Guardrails": {
+        "title": "Guardrails",
+        "subtitle": "Guardrails"
+      },
+      "Build": {
+        "title": "Bauen",
+        "subtitle": "Benotzerdefinéiert Dev"
+      },
+      "Buy": {
+        "title": "Kafen",
+        "subtitle": "SaaS / COTS"
+      },
+      "Rent": {
+        "title": "Rent",
+        "subtitle": "Gestioun Svcs"
+      },
+      "Partner": {
+        "title": "Partner",
+        "subtitle": "Joint Venture"
+      }
+    },
+    "modal": {
+      "definition": "Definitioun",
+      "whyItMatters": "Firwat Et Matters",
+      "exampleScenario": "Beispill Szenario"
+    }
+  },
+  "steps": {
+    "svs": {
+      "title": "Strategesche Wäert",
+      "subtitle": "Evaluéiert wéi de Kär dës Fäegkeet fir Äre Geschäftsmodell ass.",
+      "metrics": {
+        "sv1": {
+          "label": "Kär strategesch Relevanz",
+          "description": "Moossnamen a wéi engem Ausmooss d'Kapazitéit de Kär vum Geschäftsmodell ass.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Méi strategesch",
+          "explanation": "Evaluéiert ob d'Technologie direkt de primäre Wäertpropositioun vun der Firma dréit. Et ënnerscheet tëscht Commodity Fäegkeeten an héich strategesch Fäegkeeten.",
+          "dimension": "Strategic Value Score (SVS)",
+          "whyItMatters": "Geméiss dem Modell, wat méi strategesch eng Kapazitéit ass, dest méi staark favoriséiert se eng Build- oder Partnerstrategie. Core strategesch Fäegkeeten erfuerderen eng strikt Kontroll an eenzegaarteg Entwécklung fir kompetitiv Virdeel z'erhalen.",
+          "example": "Fir eng E-Commerce Firma ass e personaliséierte Empfehlungsmotor héich strategesch, wärend e Standard HR Paisystem eng Net-Kär Commodity ass.",
+          "minExplanation": "Punktzuel 1 (Niddereg): Pure Wueren. Differenzéiert d'Geschäft guer net (zB Standard E-Mail Client).",
+          "maxExplanation": "Punktzuel 7 (Héich): Kär differentiator. Direkt verantwortlech fir de primäre kompetitive Virdeel vun der Firma."
+        },
+        "sv2": {
+          "label": "Differenzéierung Bäitrag",
+          "description": "Mooss de Bäitrag zur kompetitiver Differenzéierung.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Méi differenzéiert",
+          "explanation": "Bewäert ob d'Feature oder d'Produkt d'Firma hëlleft géint Konkurrenten um Maart erauszekommen. Et konzentréiert sech op déi spezifesch Eenzegaartegkeet déi d'Fäegkeet bréngt.",
+          "dimension": "Strategic Value Score (SVS)",
+          "whyItMatters": "Wat méi staark d'Differenzéierung ass, wat manner entspriechend e Standard Buy gëtt. Off-the-shelf Software ze kafen implizéiert Konkurrenten déi exakt déiselwecht Fäegkeeten kaafen, d'Differenzéierung eliminéiert.",
+          "example": "E propriétaire algorithmesche Handelsmodell fir en Hedgefong bitt massiv Differenzéierung. Eng Standard Comptablesmethod Ledger net.",
+          "minExplanation": "Punktzuel 1 (Niddereg): Standardiséierte Prozess. Bitt keen eenzegaartege Virdeel iwwer Konkurrenten.",
+          "maxExplanation": "Score 7 (Héich): Héich eenzegaarteg. E Schlëssel Grond firwat Clienten Äert Geschäft iwwer anerer wielen."
+        },
+        "sv3": {
+          "label": "Innovatioun / Stéierung Potential",
+          "description": "Mooss de Potenzial fir nei Benotzungsfäll, Mäert oder Stéierungen ze kreéieren.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Méi innovativ",
+          "explanation": "Schätzt d'Wahrscheinlechkeet datt dës Fäegkeet grondsätzlech nei Geschäftsmodeller, radikal nei Benotzungsfäll erlaabt oder en existente Maart stéiert.",
+          "dimension": "Strategic Value Score (SVS)",
+          "whyItMatters": "Wat méi héich dëse Score, dest méi wahrscheinlech gëtt Build gewielt. Héich Stéierungspotenzial bedeit dacks datt déi exakt Léisung nach net um Maart existéiert oder massiv Personnalisatioun erfuerdert.",
+          "example": "Den éischten generativen AI Video Creatiounsinstrument bauen hat massiv Stéierungspotenzial am Verglach zum Bau vun engem Standard Video Player.",
+          "minExplanation": "Score 1 (Niddereg): Mature, gutt verstanent Gebitt mat wéineg bis kee Raum fir Stéierungen.",
+          "maxExplanation": "Score 7 (Héich): Frontier Technologie mat massivem Potenzial fir d'Industrie z'forméieren."
+        },
+        "sv4": {
+          "label": "Wëssen Akkumulation Wäert",
+          "description": "Mooss de strategesche Interesse vum Léieren andeems se d'Fäegkeet bauen oder bedreiwen.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Méi strategesch Léieren",
+          "explanation": "Bestëmmt ob d'Internaliséierung vun der Entwécklung oder Operatioun vun dëser Technologie wäertvoll intellektuell Propriétéit generéiert, organisatoresch Léieren oder kritesch Fäegkeeten fir d'Zukunft.",
+          "dimension": "Strategic Value Score (SVS)",
+          "whyItMatters": "Wat méi héich dëse Score, dest méi Wäert d'Internaliséierung (Build) erstellt mat der Zäit, kompenséiert initial Käschten duerch d'Acquisitioun vu strategesche IP an Talent.",
+          "example": "En Automaker, deen säin eegene EV Batterie Management System baut, kritt kritesch laangfristeg IP, anstatt et ze outsourcéieren an näischt ze léieren.",
+          "minExplanation": "Score 1 (Niddereg): Kleng bis kee strategesche Wäert fir ze verstoen wéi et funktionnéiert; mir brauchen just d'Resultat.",
+          "maxExplanation": "Score 7 (Héich): Léieren a Besëtz vun der Basisdaten Logik ass e strategesche Imperativ fir d'Zukunft vun der Firma."
+        }
+      }
+    },
+    "ics": {
+      "title": "Intern Kapazitéit",
+      "subtitle": "Assesséiert Är intern Teams Ingenieur an operationell Expertise.",
+      "metrics": {
+        "ic1": {
+          "label": "Ingenieur Expertise",
+          "description": "Tatsächlech Niveau vun technesch Gebai Expertise.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Méi héich intern Kapazitéit",
+          "explanation": "Mooss déi aktuell, sachlech Fäegkeet vun Ären internen Ingenieursteams fir déi erfuerderlech Léisung vun Null ze architektéieren an ze codéieren.",
+          "dimension": "Intern Kapazitéit Score (ICS)",
+          "whyItMatters": "E méi héije Score mécht Build vill méi machbar. Ouni Ingenieursexpertise, de Versuch ze bauen stellt katastrophal Ausféierungsrisiko vir.",
+          "example": "Wann Äert Team nëmmen aus Junior Frontend Entwéckler besteet, ass d'Ingenieur Expertise fir eng komplex verdeelt Datebank ze bauen ganz niddereg.",
+          "minExplanation": "Score 1 (Niddereg): Team huet null technesch Erfahrung an dësem spezifeschen technologeschen Domain.",
+          "maxExplanation": "Score 7 (Héich): D'Team ass Weltklass an huet virdru ähnlech komplex Systemer gebaut."
+        },
+        "ic2": {
+          "label": "Domain Expertise",
+          "description": "Business Verständnis néideg fir d'Léisung ze designen.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Besser Domain Maîtrise",
+          "explanation": "Bewäert ob intern Teams déi spezifesch Geschäftslogik, Benotzer Workflows, an Industrienuancen déi néideg sinn fir en erfollegräicht Produkt ze designen.",
+          "dimension": "Intern Kapazitéit Score (ICS)",
+          "whyItMatters": "E méi héije Score mécht Custom Build méi glafwierdeg. Och mat groussen Ingenieuren féiert e Manktem u Domain Wëssen zum Bau vum falsche Produkt.",
+          "example": "Bauen vun engem Gesondheetszoustandsinstrument erfuerdert déif Wëssen iwwer HIPAA a lokal Gesondheetsreglementer. Ouni et ass Domain Expertise niddereg.",
+          "minExplanation": "Score 1 (Niddereg): D'Team versteet guer net de Geschäftsproblem oder den Industriekontext.",
+          "maxExplanation": "Score 7 (Héich): D'Team enthält féierend Fachexperten an dësem spezifesche Domain."
+        },
+        "ic3": {
+          "label": "Liwwerung Maturity",
+          "description": "D'Kapazitéit fir op Zäit ze liwweren, mat Qualitéit a richteg Gouvernance.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Besser Ausféierung",
+          "explanation": "Evaluéiert de Streckrekord a Reife vun der Organisatioun am Projektmanagement, agile Liwwerung, QA an erfollegräiche Produktlancéiere.",
+          "dimension": "Intern Kapazitéit Score (ICS)",
+          "whyItMatters": "Favoriséiert Build. Schlecht Liwwerreife bedeit datt intern Projete konsequent iwwer Budget a vergaange Frist lafen, wat Buy or Rent méi sécher Wette mécht.",
+          "example": "Eng Organisatioun déi dacks hallef fäerdeg intern Tools opléisst, huet eng niddereg Liwwerreife.",
+          "minExplanation": "Score 1 (Niddereg): Chaotesch Liwwerung, konsequent schwéier Verspéidungen, a Mangel u Qualitéitssécherung.",
+          "maxExplanation": "Score 7 (Héich): Héich reife agil Maschinn déi konsequent zouverlässeg Software op Zäit verschéckt."
+        },
+        "ic4": {
+          "label": "Mënsch Bandwidth",
+          "description": "Tatsächlech Disponibilitéit vun Équipen.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Méi Bandbreedung",
+          "explanation": "Eng Realitéit kontrolléieren ob dat erfuerdert Personal tatsächlech Zäit huet fir dëse Projet ze widmen, onofhängeg vun hirem Fäegkeetsniveau.",
+          "dimension": "Intern Kapazitéit Score (ICS)",
+          "whyItMatters": "E nidderegen Score bestrooft Build staark. Och déi bescht Teams kënnen net effektiv bauen wa se scho bei 100% Kapazitéit op aner kritesch Initiativen operéieren.",
+          "example": "D'Team ass héichqualifizéiert awer ass komplett an e grousse Migratiounsprojet fir déi nächst 12 Méint gespaart. Bandbreedung ass niddereg.",
+          "minExplanation": "Punktzuel 1 (Niddereg): Null verfügbar Kapazitéit; dëst opzehuelen erfuerdert aner kritesch Projeten erofzesetzen.",
+          "maxExplanation": "Score 7 (Héich): Vill verfügbar Kapazitéit; Équipë si prett a waarden op nei Aarbecht ze huelen."
+        },
+        "ic5": {
+          "label": "Run / Bedreiwen Kapazitéit",
+          "description": "Fäegkeet fir d'Léisung an der Produktioun ze bedreiwen.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Meeschtesch Operatiounen",
+          "explanation": "Mooss d'Kapazitéit fir ze iwwerwaachen, ze skaléieren, ze patchen, ze sécheren an 24/7 Ënnerstëtzung fir de System ze bidden eemol et an der Produktioun live ass.",
+          "dimension": "Intern Kapazitéit Score (ICS)",
+          "whyItMatters": "E méi héije Score mécht Build oder Partner nohalteg. Wann Dir et kënnt bauen awer et net sécher lafen, sidd Dir besser e verwalteten SaaS (Rent) ze kafen.",
+          "example": "E personaliséierte Kafka-Cluster bauen ass nëtzlos wann et keng intern Site Reliability Engineering (SRE) Team gëtt fir et um 3 AM lafen ze halen.",
+          "minExplanation": "Score 1 (Niddereg): Keng engagéiert Operatiounen, Iwwerwaachung oder On-Call Fäegkeeten.",
+          "maxExplanation": "Score 7 (Héich): Mature DevOps / SRE Kultur mat bewährten 24/7 Tëschefall Äntwert an automatiséiert Skala."
+        }
+      }
+    },
+    "pecs": {
+      "title": "Beschaffung & Externaliséierung",
+      "subtitle": "Evaluéiert Är Fäegkeet fir extern Ubidder ze kafen an ze managen.",
+      "metrics": {
+        "pe1": {
+          "label": "RFP Maturitéit",
+          "description": "Fäegkeet Ufuerderungen ze spezifizéieren, ze konsultéieren an de Maart ze benchmarken.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Besser Kaffäegkeet",
+          "explanation": "Evaluéiert wéi gutt d'Organisatioun seng Bedierfnesser artikuléiere kann, eng Request for Proposal (RFP) lafen an objektiv extern Ubidder evaluéieren.",
+          "dimension": "Procurement & Externalization Capability Score (PECS)",
+          "whyItMatters": "Favoriséiert Kaaft, Rent oder Partner. Wann Dir de Maart net effektiv kann benchmarkéieren, riskéiert Dir dat falscht Tool ze kafen oder an engem schlechten Deal agespaart ze ginn.",
+          "example": "E Team dat Software kaaft op Basis vun enger flashy Demo ouni eng formell Ufuerderungsmatrix huet niddereg RFP Reife.",
+          "minExplanation": "Score 1 (Niddereg): Ad-hoc Akeef baséiert op Bezéiungen oder iwwerflächlech Demos; keng formell Ufuerderunge sammelen.",
+          "maxExplanation": "Score 7 (Héich): Institutionaliséiert, objektiv a rigoréis Verkeefer Evaluatioun a Benchmarking Prozesser."
+        },
+        "pe2": {
+          "label": "Kontrakter Kapazitéit",
+          "description": "D'Kapazitéit fir robust Kontrakter ze strukturéieren.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Bessere kontraktuelle Schutz",
+          "explanation": "Evaluéiert d'Fäegkeet vum legalen a Beschaffungsteam fir favorabel Konditioune, Präisser, intellektuell Eegentumsrechter a Verantwortungsklauselen ze verhandelen.",
+          "dimension": "Procurement & Externalization Capability Score (PECS)",
+          "whyItMatters": "Favoriséiert d'Externaliséierung. Schwaach Kontraktioun féiert zu schwéiere Lock-in, onerwaarte Präiserhéijungen a legal Schwachstelle.",
+          "example": "Akzeptéieren vun engem Standard SaaS Klick-wrap Accord fir e Kär Bankesystem weist ganz schlecht Kontrakter Kapazitéit fir Betrib Besoinen.",
+          "minExplanation": "Punktzuel 1 (Niddereg): akzeptéiert ëmmer Verkeefer Standardbedéngungen ouni Iwwerpréiwung; keng juristesch Verhandlunge Leverage.",
+          "maxExplanation": "Score 7 (Héich): Staark juristesch Team kapabel fir personaliséiert Entreprisebedéngungen a Schutzklauselen ëmzesetzen."
+        },
+        "pe3": {
+          "label": "Verkeefer Gouvernance",
+          "description": "Fäegkeet de Verkeefer ze managen an ze steieren.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Besser Gouvernance",
+          "explanation": "Mooss d'organisatoresch Reife bei reegelméissege strategesche Rezensiounen, Gestioun vun der Verkeeferrelatioun, an beaflosst d'Verkeefer Fahrplang.",
+          "dimension": "Procurement & Externalization Capability Score (PECS)",
+          "whyItMatters": "Favoriséiert d'Externaliséierung. Ouni Gouvernance, extern Relatiounen degradéieren, Käschtenspiral, an Ausriichtung ass mat der Zäit verluer.",
+          "example": "En dedizéierten Vendor Management Office (VMO) ze hunn, deen Véierelgeschäft Bewäertunge leeft, weist héich Gouvernance.",
+          "minExplanation": "Score 1 (Niddereg): Verkeefer ass komplett net verwaltete Post-Ënnerschrëft; Kontakt geschitt nëmmen wann Saachen Paus.",
+          "maxExplanation": "Score 7 (Héich): Proaktiv, strategesch Verkeefermanagement mat strukturéierte Bewäertungen a géigesäitege KPIs."
+        },
+        "pe4": {
+          "label": "SLA Management",
+          "description": "Fäegkeet Service Qualitéit ze managen.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Extern operationell Maîtrise",
+          "explanation": "D'Kapazitéit fir quantitativ Verkeefer Uptime, Performance Metriken ze verfolgen, a finanziell Strofe fir verletzt Service Level Agreements (SLAs) ëmzesetzen.",
+          "dimension": "Procurement & Externalization Capability Score (PECS)",
+          "whyItMatters": "Favoriséiert Rent a Kafen. Wann Dir d'Verkeefer net verantwortlech maache kënnt fir hir Uptime, op hinnen ze vertrauen fir kritesch Operatiounen ass héich riskant.",
+          "example": "Automatesch API Äntwertzäite vun engem Verkeefer verfollegen an automatiséiert Rechnungskreditter fir Verstéiss applizéieren.",
+          "minExplanation": "Punktzuel 1 (Niddereg): Nee Tracking vun Verkeefer Leeschtung; huelen dem Verkeefer säi Wuert fir hir Uptime.",
+          "maxExplanation": "Score 7 (Héich): Rigoréis, automatiséiert SLA Tracking an Duerchféierung mat gebonnen finanzielle Strofe."
+        },
+        "pe5": {
+          "label": "Integratioun Maturitéit",
+          "description": "Fäegkeet fir eng kaaft / gelount Léisung propper z'integréieren.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Besser Integratioun",
+          "explanation": "D'architektonesch an d'Ingenieursfäegkeet fir extern Tools an d'intern IT Landschaft sécher an zouverlässeg iwwer APIen oder Middleware ze verbannen.",
+          "dimension": "Procurement & Externalization Capability Score (PECS)",
+          "whyItMatters": "Gënschteg Kafen / Loyer. En Off-the-Shelf Produkt ass nëtzlos wann Är Organisatioun et net mat existente Legacy Systemer integréiere kann.",
+          "example": "E reife Enterprise Service Bus oder API Gateway ze hunn, deen nei SaaS Tools trivial mécht.",
+          "minExplanation": "Score 1 (Niddereg): Integratioune ginn iwwer manuell CSV Exporter oder fragil Punkt-zu-Punkt Scripte gemaach.",
+          "maxExplanation": "Score 7 (Héich): Mature API-éischt Architektur mécht sécher extern Integratiounen nahtlos."
+        },
+        "pe6": {
+          "label": "Exit Management Kapazitéit",
+          "description": "D'Kapazitéit fir eng Verkafsausgangsstrategie virzebereeden an ëmzesetzen.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Besser Reversibilitéit",
+          "explanation": "D'Kapazitéit fir en Ofstig vun engem Verkeefer ze plangen, kontraktuell mandatéieren an technesch auszeféieren, fir Datenextraktioun a minimale Geschäftsstéierung ze garantéieren.",
+          "dimension": "Procurement & Externalization Capability Score (PECS)",
+          "whyItMatters": "Reduzéiert gespaarten Risiko. Héich Ausgangsmanagement mécht Renting vill manner geféierlech well d'Ausgangskäschte kontrolléiert ginn.",
+          "example": "Kontraktuell erfuerdert e Verkeefer fir e komplette SQL Dump vun Ären Donnéeën bannent 48 Stonnen no der Kënnegungsnotiz an engem Standardformat ze bidden.",
+          "minExplanation": "Punktzuel 1 (niddereg): Keen Ausgangsplang existéiert; vum Verkeefer ewech migréieren géif katastrophal Dateverloscht verursaachen.",
+          "maxExplanation": "Score 7 (Héich): D'Reversibilitéit gëtt regelméisseg getest a voll vertraglech an technesch garantéiert."
+        }
+      }
+    },
+    "tmas": {
+      "title": "Technologie Maturitéit",
+      "subtitle": "Bewäert d'Reife vun externe Mäert, Standarden an Ökosystemer.",
+      "metrics": {
+        "tm1": {
+          "label": "Standarden Reife",
+          "description": "Existenz vu stabilen a verbreete Standarden.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Méi reift",
+          "explanation": "Evaluéiert ob d'Technologie op oppen, wäit akzeptéiert Industrienormen oder propriétaire zougemaache Protokoller hänkt.",
+          "dimension": "Technologie Maturity & Accessibility Score (TMAS)",
+          "whyItMatters": "Méi héich Score mécht Buy / Rent méi liewensfäeg. Mature Standarden verhënneren Sperrung a garantéieren Interoperabilitéit.",
+          "example": "SQL Datenbanken benotzen héich reife Standarden. Eng fuschneie propriétaire Grafik Query Sprooch net.",
+          "minExplanation": "Score 1 (Niddereg): Komplett propriétaire, fragmentéiert an onbestänneg Protokoller.",
+          "maxExplanation": "Score 7 (Héich): Global akzeptéiert, standardiséierte oppe Protokoller (zB REST, OAuth2)."
+        },
+        "tm2": {
+          "label": "Tooling Maturitéit",
+          "description": "Qualitéit a Reife vun den Tooling-Ökosystemer.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Besser Industrialiséierung",
+          "explanation": "D'Disponibilitéit vun IDE Ënnerstëtzung, CI / CD Pipelines, Test Kaderen, an Détachement Automatisatioun fir dës Technologie.",
+          "dimension": "Technologie Maturity & Accessibility Score (TMAS)",
+          "whyItMatters": "Favoriséiert d'Externaliséierung oder héich effizient Build. Schlecht Tooling mécht Bauen deier an ufälleg fir Feeler.",
+          "example": "De React.js Ökosystem huet eng immens Tooling Reife. Eng Nisch, nei verëffentlecht Programméierungssprooch net.",
+          "minExplanation": "Score 1 (Niddereg): Keng Debugging Tools, keng Testkader; alles muss vun Null opgebaut ginn.",
+          "maxExplanation": "Score 7 (Héich): Massive Ecosystem vun Enterprise-Grad Entwécklung an Deployment Tools."
+        },
+        "tm3": {
+          "label": "Talent Disponibilitéit",
+          "description": "Disponibilitéit vu Fäegkeeten um Maart.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Méi einfach Zougang",
+          "explanation": "Wéi einfach ass et Entwéckler, Architekten oder Betreiber ze astellen déi dës Technologie scho kennen.",
+          "dimension": "Technologie Maturity & Accessibility Score (TMAS)",
+          "whyItMatters": "Gënschtegt all Optiounen, besonnesch Build. Wann Dir d'Leit net kënnt astellen fir et ze bauen oder z'erhalen, sidd Dir gezwongen op Nische externe Beroder ze vertrauen.",
+          "example": "Python Entwéckler ze fannen ass einfach (Héich). COBOL oder spezialiséiert Rust Entwéckler ze fannen ass vill méi schwéier (Low).",
+          "minExplanation": "Punktzuel 1 (Niddereg): Extrem seelen Fäegkeeten; staark ofhängeg vun e puer deier Spezialisten.",
+          "maxExplanation": "Punktzuel 7 (Héich): Commoditized Kompetenzen; Dausende vu qualifizéierte Kandidaten weltwäit verfügbar."
+        },
+        "tm4": {
+          "label": "Ökosystem Reife",
+          "description": "Maturitéit vu Verkeefer, Integratoren a Gemeinschaften.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Méi stabil Ökosystem",
+          "explanation": "D'Präsenz vun etabléierten Enterprise Ubidder, Systemintegratoren, an aktive Open-Source Gemeinschaften déi d'Technologie ënnerstëtzen.",
+          "dimension": "Technologie Maturity & Accessibility Score (TMAS)",
+          "whyItMatters": "Favours Kafen / Loyer / Partner. E reife Ökosystem heescht datt Dir kee massive Risiko op en onbewisenen Startup oder opginnen Open-Source Projet hëlt.",
+          "example": "Den ERP Maart (SAP, Oracle) huet e massiven, reife Ökosystem vun Integratoren. En neien AI Startup huet en onreift Ökosystem.",
+          "minExplanation": "Score 1 (Niddereg): Nëmme ënnerstëtzt vun engem eenzegen onbewisenen Startup oder enger klenger inaktiver Gemeinschaft.",
+          "maxExplanation": "Score 7 (Héich): Ënnerstëtzt vun Tech Risen, massive Gemeinschaften, an e globalt Netzwierk vun zertifizéierten Integratoren."
+        },
+        "tm5": {
+          "label": "Technologie Accessibilitéit",
+          "description": "Real Liichtegkeet vun Zougang zu der Technologie.",
+          "minLabel": "Niddereg",
+          "maxLabel": "High Tech Accessibilitéit",
+          "explanation": "Wéi einfach ass et tatsächlech d'Technologie ze benotzen ouni massive Upfront Hardware Akeef, Lizenzen oder Gatekeeping.",
+          "dimension": "Technologie Maturity & Accessibility Score (TMAS)",
+          "whyItMatters": "Méi héich Score reduzéiert den explorativen Baurisiko. Wann Dir et an der Wollek an 5 Minutten spin kënnt, ass Prototyping sécher a bëlleg.",
+          "example": "Cloud-baséiert AI APIs sinn héich zougänglech. Proprietär Quantecomputer Hardware ass héich onzougänglech.",
+          "minExplanation": "Score 1 (Niddereg): Erfuerdert massiv Kapitalausgaben, personaliséiert Hardware oder exklusiv Verkeeferpartnerschafte fir souguer ze probéieren.",
+          "maxExplanation": "Score 7 (Héich): Direkt verfügbar iwwer Pay-as-you-go APIs oder Open-Source Downloads."
+        }
+      }
+    },
+    "eas": {
+      "title": "Wirtschaftlech Attraktivitéit",
+      "subtitle": "Evaluéieren d'wirtschaftlech Viabilitéit an TCO.",
+      "metrics": {
+        "ea1": {
+          "label": "Ufankskäschteattraktivitéit",
+          "description": "Attraktivitéit vun der upfront initial Käschten.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Méi attraktiv",
+          "explanation": "Evaluéiert d'finanziell Belaaschtung déi néideg ass fir de Projet unzefänken (CapEx, initial Lizenz, Setupkäschten, initial Baukäschte).",
+          "dimension": "Economic Attractiveness Score (EAS)",
+          "whyItMatters": "Favoriséiert déi accessibelst kuerzfristeg Optioun. Héich initial Käschten kënnen e Projet ëmbréngen ier et ufänkt, dacks d'Firmen op d'Locatioun (SaaS) drécken.",
+          "example": "SaaS huet eng ganz attraktiv (niddereg) initial Käschten am Verglach zum Bau vun engem personaliséierten on-premise Datacenter.",
+          "minExplanation": "Score 1 (Niddereg): Massive Upfront Kapital erfuerderlech fir unzefänken.",
+          "maxExplanation": "Score 7 (Héich): Null oder vernoléisseg Upfront Käschten."
+        },
+        "ea2": {
+          "label": "3-Joer TCO Attraktivitéit",
+          "description": "Total Käschten vum Besëtz Attraktivitéit iwwer 3 Joer.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Besser wirtschaftleche Profil",
+          "explanation": "Déi projizéiert kumulativ Käschten iwwer 3 Joer, dorënner Lizenz, Cloud Compute, Ënnerhalt, Operatiounen an Ënnerstëtzung.",
+          "dimension": "Economic Attractiveness Score (EAS)",
+          "whyItMatters": "Strukturéiere Variabel. Dacks ass d'Locatioun bëlleg am Joer 1 awer vill méi deier am Joer 3 am Verglach zum Gebai.",
+          "example": "E SaaS Produkt deen pro Benotzer gelueden gëtt gëtt verbueden deier well Är Aarbechtskräften op 10.000 Mataarbechter iwwer 3 Joer wuessen.",
+          "minExplanation": "Punktzuel 1 (Niddereg): schrecklechen TCO; d'Léisung gëtt mat der Zäit finanziell net nohalteg.",
+          "maxExplanation": "Punktzuel 7 (Héich): exzellent TCO; Käschten Skala perfekt mat Einnahmen a bleiwen héich kompetitiv."
+        },
+        "ea3": {
+          "label": "Käschte vun Evolutioun Attraktivitéit",
+          "description": "Erwaart Käschte vun zukünfteg Evolutioune.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Skalierbar Léisung mat kontrolléierte Käschten",
+          "explanation": "Wéi vill wäert et kaschten fir nei Features ze addéieren, d'Kapazitéit auszebauen oder d'Léisung an Zukunft ze personaliséieren.",
+          "dimension": "Economic Attractiveness Score (EAS)",
+          "whyItMatters": "Wesentlech fir Arbitrage Build vs Buy. E steift Produkt kaafen kéint bedeit datt zukünfteg Personnalisatiounen deier professionell Servicer erfuerderen.",
+          "example": "Eng steiwe Legacy ERP personaliséieren erfuerdert Millioune vu Beroderkäschten (Niddereg Attraktivitéit). D'Erweiderung vun engem personaliséierte Mikroservice ass relativ bëlleg (Héich Attraktivitéit).",
+          "minExplanation": "Score 1 (Niddereg): All Ännerung oder personaliséiert Feature-Ufro erfuerdert extortionéiert Verkeeferkäschten.",
+          "maxExplanation": "Score 7 (Héich): D'Architektur erlaabt bëlleg, séier a prévisibel zukünfteg Evolutioune."
+        },
+        "ea4": {
+          "label": "Zäit-ze-Wäert Attraktivitéit",
+          "description": "Geschwindegkeet bei där de Wäert erfaasst gëtt.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Méi séier ROI",
+          "explanation": "Wéi séier kann d'Geschäft ufänken d'Fäegkeet ze benotzen an Akommes oder Spuer dovunner ze generéieren.",
+          "dimension": "Economic Attractiveness Score (EAS)",
+          "whyItMatters": "Generell favoriséiert Kafen / Loyer. Wann d'Geschäft nächste Mount eng Léisung brauch fir eng Maartméiglechkeet ze notzen, gëtt en 2-Joer Build disqualifizéiert.",
+          "example": "Salesforce z'installéieren dauert Méint (Moderat), e CRM bauen dauert Joer (Low), e liichte SaaS CRM benotzen dauert Deeg (Héich).",
+          "minExplanation": "Score 1 (Niddereg): Et wäert Joer daueren ier e Geschäftswäert realiséiert gëtt.",
+          "maxExplanation": "Score 7 (Héich): Kann e konkrete Geschäftswäert an Deeg oder Wochen generéieren."
+        }
+      }
+    },
+    "ccss": {
+      "title": "Kontroll & Souveränitéit",
+      "subtitle": "Evaluéieren Ufuerderunge fir Donnéeën, reglementaresche, a Fahrplang Kontroll.",
+      "metrics": {
+        "cc1": {
+          "label": "Daten Sensibilitéit",
+          "description": "Sensibilitéit vun gehandhabt Donnéeën.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Erhéije Bedierfnes fir Kontroll",
+          "explanation": "Den Niveau vun der Vertraulechkeet a Kritizitéit vun den Donnéeën déi de System veraarbecht (zB PII, PHI, Handelsgeheimnisser).",
+          "dimension": "Kontroll, Compliance & Souveränitéit Score (CCSS)",
+          "whyItMatters": "Favoriséiert Build oder héich kontrolléiert Kafen. Héich sensibel Donnéeën verhënnert dacks d'Benotzung vu Multi-Tenant Public SaaS (Rent) wéinst Leckrisiken.",
+          "example": "Top-geheime Verteidegungsschematik erfuerdert extrem Kontroll. Public Marketing Blog Posts erfuerderen ganz wéineg Kontroll.",
+          "minExplanation": "Score 1 (Niddereg): Ëffentlech oder komplett anonymiséiert Donnéeën; kee Risiko wann et leeft.",
+          "maxExplanation": "Score 7 (Héich): Extrem sensibel, klasséiert oder héich reglementéiert perséinlech Donnéeën."
+        },
+        "cc2": {
+          "label": "Regulatioun Belaaschtung",
+          "description": "Niveau vun reglementaresche Contrainten.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Heavy Zwang",
+          "explanation": "De Volume an d'Striktitéit vu gesetzleche Kaderen déi dës Fäegkeet regéieren (zB GDPR, HIPAA, PCI-DSS, lokal Bankegesetzer).",
+          "dimension": "Kontroll, Compliance & Souveränitéit Score (CCSS)",
+          "whyItMatters": "Reduzéiert Breedegrad fir ëffentlech Rent. Héich reglementaresche Belaaschtung verlaangt strikt Audit Trail an Daten Residenz Garantien datt vill SaaS Ubidder net bidden kann.",
+          "example": "E Kär Banke Ledger ass ënnerläit extrem reglementaresche Auditen an Datewunnengsgesetzer.",
+          "minExplanation": "Score 1 (Niddereg): Onreguléiert Ëmfeld ouni Konformitéitsufuerderunge.",
+          "maxExplanation": "Score 7 (Héich): Héich reglementéiert Ëmfeld mat massive gesetzleche Strofe fir Net-Konformitéit."
+        },
+        "cc3": {
+          "label": "Fahrplang Kontroll Bedierfnes",
+          "description": "Muss Produktevolutioune kontrolléieren.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Bedierfnes fir Kontroll",
+          "explanation": "Wéi wichteg ass et fir Är Organisatioun fir genau ze diktéieren wéi eng Features als nächst gebaut ginn a wéini se verëffentlecht ginn.",
+          "dimension": "Kontroll, Compliance & Souveränitéit Score (CCSS)",
+          "whyItMatters": "Favoriséiert Build. Wann Dir Kaaft / Loyer, sidd Dir un der Barmhäerzegkeet vum Verkäufer säi Fahrplang. Wann d'Feature kritesch ass, musst Dir de Fahrplang kontrolléieren.",
+          "example": "Wann Är ganz Strategie op d'Start vun enger spezifescher AI Feature vum Q3 hänkt, op e Verkeefer vertrauen deen et am Q4 \"vläicht\" fräiginn ass inakzeptabel.",
+          "minExplanation": "Score 1 (Niddereg): Glécklech ze akzeptéieren wat och ëmmer d'Features de Verkeefer verëffentlecht, wa se se fräiginn.",
+          "maxExplanation": "Score 7 (Héich): Absolut Noutwennegkeet fir de genauen Timing an d'Natur vun neie Featuren ze diktéieren."
+        },
+        "cc4": {
+          "label": "Operationell Kontroll brauch",
+          "description": "Bedierfnes fir operationell Kontroll.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Méi Internaliséierung",
+          "explanation": "D'Ufuerderung fir déi aktuell lafend Infrastruktur ze kontrolléieren, Deploymentpläng, Ënnerhaltfenster a Sécherheetspatching.",
+          "dimension": "Kontroll, Compliance & Souveränitéit Score (CCSS)",
+          "whyItMatters": "Favours Build oder Self-Host Buy. Multi-Tenant SaaS zwéngt Iech an d'Ënnerhaltfenster vum Verkeefer, wat mat Äre Spëtzestonnen kéint konflikt sinn.",
+          "example": "A Spidol Noutfall System kann net engem Verkeefer gezwongen Sonndeg Nuecht Ënnerhalt Ënnerhalt Zäit leeschten.",
+          "minExplanation": "Score 1 (Niddereg): Ganz gutt mam Verkeefer deen all Operatiounen an Ënnerhaltspläng geréiert.",
+          "maxExplanation": "Score 7 (Héich): Verlaangt komplett Kontroll iwwer genau wou, wéi a wéini d'Software leeft."
+        },
+        "cc5": {
+          "label": "Souveränitéit Ufuerderung",
+          "description": "Bedierfnes fir technologesch / juristesch Souveränitéit.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Héich Ufuerderung",
+          "explanation": "De Besoin fir sécherzestellen datt d'Technologie net ënner auslänneschen extraterritoriale Gesetzer ënnerläit (wéi d'US CLOUD Act) a baséiert op souverän Infrastruktur.",
+          "dimension": "Kontroll, Compliance & Souveränitéit Score (CCSS)",
+          "whyItMatters": "Ongënschteg fir auslännesch Rent / Buy. Héich Souveränitéit Ufuerderunge Kraaft de Gebrauch vun lokal Spiller oder komplett intern Build.",
+          "example": "Europäesch Regierungsagenturen erfuerderen dacks Daten, déi vun europäesche Firmen gehost ginn, déi immun géint auslännesch Uriff sinn.",
+          "minExplanation": "Punktzuel 1 (Niddereg): Keng geographesch oder juristesch Aschränkungen.",
+          "maxExplanation": "Score 7 (Héich): Absolut gesetzlech Fuerderung fir Hausdatenresidenz an technologesch Onofhängegkeet."
+        }
+      }
+    },
+    "res": {
+      "title": "Risiko Belaaschtung",
+      "subtitle": "Identifizéieren spezifesch Risiken mat externen Ofhängegkeeten oder Immaturitéit.",
+      "metrics": {
+        "re1": {
+          "label": "Verkeefer Fragilitéit Risiko",
+          "description": "Risiko vu Verkeefer finanziell / operationell Zerbriechlechkeet.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Méi héich Risiko",
+          "explanation": "D'Wahrscheinlechkeet datt den externen Verkeefer Faillite ka goen, pivotéieren oder kaaft ginn an de Produkt zoumaachen.",
+          "dimension": "Risk Exposure Score (RES)",
+          "whyItMatters": "Penalizes Kafen / Loyer. Vertrauen op eng fréi Etapp Startup fir e kriteschen System stellt massive existenziell Risiko fir Äert Geschäft vir.",
+          "example": "E 5-Persoun Startup, deen e super API ubitt, huet héich Zerbriechlechkeetsrisiko am Verglach zu engem etabléierte Ris wéi Microsoft.",
+          "minExplanation": "Score 1 (Niddereg): Etabléiert, héich rentabel Verkeefer mat Joerzéngte vu Stabilitéit.",
+          "maxExplanation": "Score 7 (Héich): Seed-Etapp Startup verbrennt Cash mat héije Risiko vu Insolvenz."
+        },
+        "re2": {
+          "label": "Geopolitesche Risiko",
+          "description": "Geopolitesch / Juridictioun Beliichtung.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Méi héich Risiko",
+          "explanation": "De Risiko datt international Handelskricher, Sanktiounen oder diplomatesch Konflikter den Zougang zu der Technologie ofschneiden.",
+          "dimension": "Risk Exposure Score (RES)",
+          "whyItMatters": "Bestrooft d'Externaliséierung fir auslännesch Entitéiten. Héich geopolitesch Spannung kann wuertwiertlech den Zougang zu kritescher gelounten Software iwwer Nuecht ausschalten.",
+          "example": "Benotzt Software vun engem Verkeefer, deen an engem Land läit, deen virausgesat international Tech Sanktiounen konfrontéiert ass.",
+          "minExplanation": "Score 1 (Niddereg): Technologie a Verkeefer si voll Haus an isoléiert vun der Geopolitik.",
+          "maxExplanation": "Score 7 (Héich): Verkeefer ass an enger héich liichtflüchtege oder sanktionéierter Regioun."
+        },
+        "re3": {
+          "label": "Sécherheetsrisiko",
+          "description": "Inherent Cyber ​​/ Sécherheetsrisiko.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Méi héich Risiko",
+          "explanation": "D'Sensibilitéit vun der spezifescher Technologie oder Verkeefer fir Cyberattacken, Verstéiss oder Versuergungsketten Kompromëss.",
+          "dimension": "Risk Exposure Score (RES)",
+          "whyItMatters": "Penaliséiert déi betreffend Optioun. Wann e Verkeefer eng Geschicht vu Verstéiss huet, Loyer vun hinnen ass extrem geféierlech.",
+          "example": "E Verkeefer, dee viru kuerzem e massive Ransomware-Attack an d'Datelek erlieft huet, stellt en héije Sécherheetsrisiko vir.",
+          "minExplanation": "Score 1 (Niddereg): Impeccable Sécherheetsrekord mat Zertifizéierungen vu militäresche Grad.",
+          "maxExplanation": "Score 7 (Héich): Schlecht Sécherheetshaltung, bekannte Schwachstelle oder vergaange schwéiere Verstéiss."
+        },
+        "re4": {
+          "label": "Juristesch / Konformitéit Risiko",
+          "description": "Juristesch an Net-Konformitéit Risiko.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Méi héich Risiko",
+          "explanation": "De Risiko vu Prozesser, Geldstrofen oder IP-Verletzungen, déi duerch d'Benotzung vun der Technologie oder dem Verkeefer entstinn.",
+          "dimension": "Risk Exposure Score (RES)",
+          "whyItMatters": "Penaliséiert onkontrolléiert Externiséierung. D'Benotzung vun AI Modeller trainéiert op auteursrechtlech geschützte Donnéeën ouni Entschiedegung bréngt en héije juristesche Risiko.",
+          "example": "E Verkeefer refuséiert en Dateveraarbechtungsofkommes (DPA) z'ënnerschreiwen, féiert e massive GDPR Konformitéitsrisiko vir.",
+          "minExplanation": "Score 1 (Niddereg): Bulletproof legal Indemnifikatioun a voll Konformitéitszertifizéierungen.",
+          "maxExplanation": "Score 7 (Héich): Murky IP Rechter, Refus fir Konformitéitsverträg z'ënnerschreiwen, héije Risiko vu Prozess."
+        },
+        "re5": {
+          "label": "Ofhängegkeet Risiko",
+          "description": "Risiko vun exzessive Ofhängegkeet.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Méi héich Risiko",
+          "explanation": "D'Gefor fir esou mat engem Ökosystem vun engem eenzege Verkeefer verwéckelt ze ginn datt Dir all Verhandlungsleverage verléiert.",
+          "dimension": "Risk Exposure Score (RES)",
+          "whyItMatters": "Penalizes Kafen / Loyer. Déif Ofhängegkeet féiert zu massive Präiserhéijungen an der Erneierungszäit well de Verkeefer weess datt Dir net fortgoe kënnt.",
+          "example": "Baut Är ganz Applikatiounsarchitektur op propriétaire AWS Servicer (wéi DynamoDB a Lambda) erstellt en héije Ofhängegkeetsrisiko.",
+          "minExplanation": "Score 1 (Niddereg): Ganz agnostesch; kann Ubidder iwwer de Weekend austauschen.",
+          "maxExplanation": "Punktzuel 7 (Héich): Komplett Verkeefer Spär; Austrëtt erfuerdert de ganze System nei ze schreiwen."
+        },
+        "re6": {
+          "label": "Immaturitéit / Beta Risiko",
+          "description": "Risiko verbonne mat Technologie Neiheet.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Méi héich Risiko",
+          "explanation": "De Risiko datt d'Technologie ze nei ass, verstoppte Bugs enthält oder seng Architektur grondsätzlech ännert an Är Systemer briechen.",
+          "dimension": "Risk Exposure Score (RES)",
+          "whyItMatters": "Penaliséiert onreift Optiounen. Bauen uewen op engem Alpha-Stage Open-Source Kader kann zu katastrophal Ëmaarbecht féieren.",
+          "example": "D'Adoptioun vun engem Frontend-Framework deen virun zwou Wochen erauskomm ass, stellt e massiven Immaturitéitsrisiko vir.",
+          "minExplanation": "Score 1 (Niddereg): Schluecht-getest Technologie leeft an der Produktioun fir Joerzéngte.",
+          "maxExplanation": "Score 7 (Héich): Bleeding-edge Beta Technologie ouni Produktiounstrack Record."
+        }
+      }
+    },
+    "frs": {
+      "title": "Flexibilitéit & Reversibilitéit",
+      "subtitle": "Bestëmmt déi erfuerderlech Flexibilitéit an d'Liichtegkeet vum Ausgang.",
+      "metrics": {
+        "fr1": {
+          "label": "Einfachheet vum Ausgang",
+          "description": "Einfachheet vun der Léisung erauszekréien.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Besser Reversibilitéit",
+          "explanation": "Wéi technesch an operationell machbar ass et d'Léisung opzeginn an op eng Alternativ ze migréieren ouni Geschäftsstéierung.",
+          "dimension": "Flexibilitéit & Reversibilitéit Score (FRS)",
+          "whyItMatters": "Favoriséiert gutt entworf Rent / Partner. Wann d'Ausfahrt einfach ass, fällt de Risiko vun der Externaliséierung wesentlech.",
+          "example": "E CRM, deen e Klick Export vun all Daten an e Standard CSV Format erlaabt, huet héich Ausfahrt.",
+          "minExplanation": "Score 1 (Niddereg): Austrëtt ass bal onméiglech a garantéiert massiv Daten oder operationell Verloscht.",
+          "maxExplanation": "Score 7 (Héich): Trivial fir erauszekommen; standardiséierte Dateformater an oppe APIen suerge fir glat Migratioun."
+        },
+        "fr2": {
+          "label": "Portabilitéit",
+          "description": "Technesch / Daten / Prozess Portabilitéit.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Méi portabel",
+          "explanation": "D'Kapazitéit fir d'Aarbechtslaascht oder d'Donnéeën ze huelen an se an engem ganz aneren Ëmfeld auszeféieren (zB Plënneren vun AWS op Azure oder Cloud op On-Prem).",
+          "dimension": "Flexibilitéit & Reversibilitéit Score (FRS)",
+          "whyItMatters": "Reduzéiert Spär. Héich portable Léisungen erlaben Iech de Maartkonkurrenz ze profitéieren fir d'Infrastrukturkäschten erofzesetzen.",
+          "example": "Eng stateless Applikatioun verpackt an engem Standard Docker Container ass héich portabel. Eng propriétaire Cloud Lambda Funktioun ass net.",
+          "minExplanation": "Score 1 (Niddereg): Hardcoded zu engem spezifesche propriétaire Ëmfeld oder Hardware.",
+          "maxExplanation": "Score 7 (Héich): Cloud-agnostesch an Ëmweltagnostiker; leeft iwwerall."
+        },
+        "fr3": {
+          "label": "Modularitéit",
+          "description": "Grad vun der Léisungsmodularitéit.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Méi flexibel",
+          "explanation": "Egal ob d'Léisung als Monolith (all-oder-näischt) oder als austauschbare Moduler (Mikroservicer, komposéierbar Architektur) gebaut gëtt.",
+          "dimension": "Flexibilitéit & Reversibilitéit Score (FRS)",
+          "whyItMatters": "Favours Compose, Partner, oder modulär Build. Modularitéit erlaabt Iech fehlerhafte Komponenten auszetauschen ouni de ganze System ze ersetzen.",
+          "example": "E headless E-Commerce Setup wou d'Bezuelungspaart onofhängeg vum Storefront kann austauscht ginn ass héich modulär.",
+          "minExplanation": "Punktzuel 1 (Niddereg): Massive Monolith; een Deel ersetzen erfuerdert alles ersat.",
+          "maxExplanation": "Score 7 (Héich): Héich ofkoppelt, komponéierbar Architektur."
+        },
+        "fr4": {
+          "label": "Schalten Käschten Attraktivitéit",
+          "description": "Niddereg Käschte fir erauszekréien.",
+          "minLabel": "Héich Schaltkäschte",
+          "maxLabel": "Niddereg Schaltkäschte",
+          "explanation": "Déi finanziell, temporär a mënschlech Ustrengungskäschte erfuerderlech fir vun dëser Léisung op e Konkurrent ze wiesselen.",
+          "dimension": "Flexibilitéit & Reversibilitéit Score (FRS)",
+          "whyItMatters": "Favoriséiert reversibel Optiounen. Héich Schaltkäschte (en nidderegen Score hei) ginn dem Verkeefer Präiskraaft iwwer Iech.",
+          "example": "E Videokonferenzinstrument ze wiesselen (Zoom op Teams) huet eng niddreg Schaltkäschte. E Kär ERP ze wiesselen huet e massive Schaltkäschte.",
+          "minExplanation": "Score 1 (Héich Schaltkäschte): Migratioun géif Millioune kaschten an d'Geschäft fir Joer stéieren.",
+          "maxExplanation": "Score 7 (Niddereg Schaltkäschte): Migratiounskäschte sinn negligibel a kënnen iwwer e Weekend gemaach ginn."
+        },
+        "fr5": {
+          "label": "Skalierbarkeet Elastizitéit",
+          "description": "Elastizitéit Kapazitéit.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Besser Belaaschtungsflexibilitéit",
+          "explanation": "D'Fäegkeet vum System fir automatesch an direkt opzebauen fir Traffic Spikes ze handhaben, a Skala erof fir Käschten ze spueren.",
+          "dimension": "Flexibilitéit & Reversibilitéit Score (FRS)",
+          "whyItMatters": "Favours Rent (Cloud SaaS). Richteg Elastizitéit ass onheemlech schwéier ze bauen an op der Plaz z'erhalen.",
+          "example": "Serverlos Datenbanken, déi automatesch vun 0 bis 100.000 Ufroen pro Sekonn skaléieren, hunn perfekt Elastizitéit.",
+          "minExplanation": "Score 1 (Niddereg): Fix Kapazitéit; Skaléieren erfuerdert kierperlech nei Hardware racking.",
+          "maxExplanation": "Score 7 (Héich): Onendlech, direkt an automatiséiert Elastizitéit."
+        },
+        "fr6": {
+          "label": "Update Geschwindegkeet",
+          "description": "Fäegkeet fir séier vun Updates ze profitéieren.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Rapid Innovatioun",
+          "explanation": "Wéi séier kënnt Dir nei Fonctiounen, Sécherheetspatches an Innovatiounen konsuméiere fir déi ënnerierdesch Technologie applizéiert.",
+          "dimension": "Flexibilitéit & Reversibilitéit Score (FRS)",
+          "whyItMatters": "Favours Rent (SaaS). An engem pure SaaS Modell sinn Updates direkt an onsichtbar. Am Build oder On-Prem Buy, Updates erfuerderen deier manuell Upgrade Projeten.",
+          "example": "SaaS Benotzer kréien eng nei AI Feature iwwer Nuecht. On-premise Benotzer mussen 12 Méint op déi nächst grouss Verëffentlechungsupgrade waarden.",
+          "minExplanation": "Score 1 (Niddereg): Updates erfuerderen massiv, riskant a lues manuell Migratiounsprojeten.",
+          "maxExplanation": "Score 7 (Héich): Updates si kontinuéierlech, direkt a verlaangen null Effort."
+        }
+      }
+    },
+    "ovs": {
+      "title": "Optioun Wäert",
+      "subtitle": "Evaluéiert d'Onsécherheet an de Wäert vum Pivoting.",
+      "metrics": {
+        "ov1": {
+          "label": "Technologie Onsécherheet",
+          "description": "Onsécherheet iwwer Tech Evolutioun.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Méi Onsécherheet",
+          "explanation": "Wéi onkloer ass d'Zukunft vun dësem spezifeschen technologeschen Domain. Ginn et konkurréiere Standarden? Wäert AI et d'nächst Joer obsolet maachen?",
+          "dimension": "Optioun Wäert Score (OVS)",
+          "whyItMatters": "Erhéicht de Flexibilitéitswäert. Wann d'Technologie héich onsécher ass, fir e massiven 3-Joer Build engagéieren ass domm; Loyer erlaabt Iech ze pivotéieren wann de Maart sech setzt.",
+          "example": "Déi generativ AI Landschaft ass héich onsécher; Spär an e massive personaliséierte Bau haut ass geféierlech.",
+          "minExplanation": "Score 1 (Niddereg): D'Technologie ass voll stabiliséiert a wäert sech net fir e Jorzéngt fundamental änneren.",
+          "maxExplanation": "Punktzuel 7 (Héich): Extrem Volatilitéit; d'Landschaft ännert sech all 6 Méint komplett."
+        },
+        "ov2": {
+          "label": "Ufro Onsécherheet",
+          "description": "Onsécherheet iwwer zukünfteg Volumen / Notzung.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Méi Onsécherheet",
+          "explanation": "Wéi onsécher sidd Dir ob d'Clienten dës Fonktioun tatsächlech benotzen, oder wéi vill Traffic et kritt.",
+          "dimension": "Optioun Wäert Score (OVS)",
+          "whyItMatters": "Favoriséiert Rent. Wann d'Nofro onsécher ass, ass et besser e Pay-as-you-go SaaS ze lounen fir d'Waasser ze testen anstatt deier Infrastruktur ze bauen fir e Produkt deen kee benotzt.",
+          "example": "E fuschneie experimentellen Produkt ze lancéieren huet eng grouss Nofro Onsécherheet.",
+          "minExplanation": "Score 1 (Niddereg): Nofro ass héich prévisibel, stänneg a garantéiert.",
+          "maxExplanation": "Score 7 (Héich): Ganz onbekannt ob dëst muer 0 Benotzer oder 1 Millioun Benotzer wäert hunn."
+        },
+        "ov3": {
+          "label": "Innovatioun Vitesse",
+          "description": "Maart / Produit Evolutioun Vitesse.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Schnell bewegt",
+          "explanation": "Den Tempo mat deem Konkurrenten an de Maart nei Features verëffentlechen an d'Basis Erwaardungen an dësem Domain erhéijen.",
+          "dimension": "Optioun Wäert Score (OVS)",
+          "whyItMatters": "Favoriséiert Rent. Wann de Maart mat Liichtgeschwindegkeet bewegt, kënnen intern Build Teams normalerweis net mat dedizéierten SaaS Firmen halen, deenen hir eenzeg Aarbecht ass an där Nisch ze innovéieren.",
+          "example": "De CRM Raum innovéiert ganz séier. Äert eegent CRM bauen heescht datt Dir dauernd 5 Joer hannert Salesforce sidd.",
+          "minExplanation": "Score 1 (Niddereg): Maart stagnéiert; d'Definitioun vun engem \"gudde\" Produkt huet sech a Joren net geännert.",
+          "maxExplanation": "Score 7 (Héich): Hyperkompetitiv Maart wou Features séier verouderd ginn."
+        },
+        "ov4": {
+          "label": "Austrëtt / Wäert änneren",
+          "description": "Strategesche Wäert vun pivoting séier.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Staark Optioun Wäert",
+          "explanation": "Den eigentleche Geschäftswäert fir d'Optioun ze bewahren fir Äert Gedanken ze änneren, Ubidder ze wiesselen oder de Projet komplett ëmzebréngen ouni massiv versonke Käschten.",
+          "dimension": "Optioun Wäert Score (OVS)",
+          "whyItMatters": "Favoriséiert Rent / Partner. Héich Optiounswäert berechtegt mathematesch eng Prime ze bezuelen fir SaaS Flexibilitéit iwwer déi steiwe versonke Käschte vum Gebai.",
+          "example": "An engem héich liichtflüchtege Startup-Ëmfeld huet d'Fäegkeet fir eng falsch Produktlinn mat Null Strof ëmzebréngen en immense strategesche Wäert.",
+          "minExplanation": "Score 1 (Niddereg): Mir sinn 100% fir dëst fir ëmmer engagéiert; pivoting ass keng Optioun.",
+          "maxExplanation": "Score 7 (Héich): Beweeglechkeet ass wichteg; fäeg sinn de Kurs direkt z'änneren ass e massive kompetitive Virdeel."
+        }
+      }
+    },
+    "partner": {
+      "title": "Zesummenaarbecht Fit",
+      "subtitle": "Bewäert d'Potenzial fir staark Partnerschaft a Co-Entwécklung.",
+      "metrics": {
+        "cf1": {
+          "label": "Co-Entwécklung Wëllen",
+          "description": "Wëllen fir Zesummenentwécklung.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Héich Wëllen",
+          "explanation": "Den Appetit vun Ärer Organisatioun an dem externen Verkeefer fir wierklech eppes zesummen ze bauen, Risiken a Ressourcen ze deelen.",
+          "dimension": "Zesummenaarbecht Fit",
+          "whyItMatters": "Entscheedend fir d'\"Partner\" Strategie. Wann de Verkeefer just Lizenze wëllt verkafen a refuséiert personaliséierte Code mat Iech ze schreiwen, ass eng Partnerschaft onméiglech.",
+          "example": "Eng Boutique AI Agentur déi gewëllt ass hir Ingenieuren an Ären Teams ze placéieren fir e gemeinsame Produkt ze bauen weist héich Bereetschaft.",
+          "minExplanation": "Score 1 (Niddereg): Pure Transaktiouns Verkeefer Relatioun; kee Wonsch iwwer de Kontrakt ze kollaboréieren.",
+          "maxExplanation": "Score 7 (Héich): Déif Éierlechkeet ze co-investéieren, Teams ze deelen an eng gemeinsam Léisung ze bauen."
+        },
+        "cf2": {
+          "label": "Verkeefer strategesch Ausriichtung",
+          "description": "Verkeefer strategesch Ausriichtung.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Héich ausgeriicht",
+          "explanation": "Wéi gutt dem Verkeefer seng laangfristeg Geschäftsziler, Maartvisioun a Kultur sech mat Ärer eegener ausriichten.",
+          "dimension": "Zesummenaarbecht Fit",
+          "whyItMatters": "En héije Score mécht Partnerschaft liewensfäeg. Wann e Verkeefer Är Industrie als Side-Hustle kuckt, während Dir et als Kär kuckt, wäert d'Partnerschaft schlussendlech falen.",
+          "example": "Partner mat engem Fintech Startup, deen Är exakt Visioun fir oppe Banking deelt, erstellt eng staark Ausriichtung.",
+          "minExplanation": "Score 1 (Niddereg): Konflikt laangfristeg Ziler oder komplett falsch ausgeriicht Firmenkulturen.",
+          "maxExplanation": "Score 7 (Héich): Perfekt Synergie a Visioun, Zilmäert a kulturelle Wäerter."
+        },
+        "cf3": {
+          "label": "Gemeinsam Gouvernance",
+          "description": "Gemeinsam Gouvernance Potential.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Héich Potenzial",
+          "explanation": "D'Kapazitéit fir gemeinsame Lenkungscomitéen opzebauen, gedeelt Réckblécker, a gerecht Entscheedungsprozesser iwwer de Produktroadmap.",
+          "dimension": "Zesummenaarbecht Fit",
+          "whyItMatters": "Ouni gemeinsame Gouvernance gëtt eng \"Partnerschaft\" séier an eng Standard, frustréierend Verkeefer-Client-Relatioun, wou Dir keng richteg soen hutt.",
+          "example": "Eng Joint Venture wou béid Firmen d'selwecht Stëmmrecht op der Produktroadmap hunn, beweist eng héich gemeinsam Gouvernance.",
+          "minExplanation": "Score 1 (Niddereg): Verkeefer behält 100% Kontroll iwwer de Fahrplang; Ären Input gëtt als just Virschlag behandelt.",
+          "maxExplanation": "Score 7 (Héich): Richteg gemeinsame Leedungscomité mat der selwechter Muecht iwwer Ingenieursprioritéiten."
+        },
+        "cf4": {
+          "label": "IP Sharing Akzeptanz",
+          "description": "Akzeptabel intellektuell Propriétéit deelen.",
+          "minLabel": "Niddereg",
+          "maxLabel": "Héich akzeptabel",
+          "explanation": "De legale a strategesche Wëllen vu béide Parteien fir déi resultéierend Intellektuell Eegentum (IP), déi während der Partnerschaft erstallt gouf, ze deelen, ze besëtzen oder ze lizenzéieren.",
+          "dimension": "Zesummenaarbecht Fit",
+          "whyItMatters": "Partnerschafte stierwen dacks a legal iwwer IP Rechter. Wa keng Säit bereet ass d'IP ze deelen, ass Co-Entwécklung onméiglech.",
+          "example": "D'accord datt de Verkeefer d'Kärplattform IP besëtzt, während Är Firma déi spezifesch Industrie-vertikal Modeller besëtzt ass e liewensfäeg IP Sharing Accord.",
+          "minExplanation": "Score 1 (Niddereg): Absolut Refus all IP ze deelen; muss 100% vun allem besëtzen.",
+          "maxExplanation": "Score 7 (Héich): Gemittlech mat gemeinsame IP Besëtz oder flexibel Lizenzmodeller fir géigesäitege Virdeel."
+        }
+      }
+    }
+  }
+}

@@ -77,6 +77,7 @@ export interface DecisionResult {
   confidence: number;
   primaryRecommendation: string;
   secondaryRecommendation: string;
+  primaryDrivers: { name: string; contribution: number }[];
 }
 
 export function computeDecision(inputs: InputVariables): DecisionResult {
@@ -102,7 +103,7 @@ export function computeDecision(inputs: InputVariables): DecisionResult {
   let eliminateBuild = false;
   let eliminateBuy = false;
   let eliminateRent = false;
-  let eliminatePartner = false;
+  const eliminatePartner = false;
   const reasons: string[] = [];
 
   // Rule 1
@@ -157,12 +158,64 @@ export function computeDecision(inputs: InputVariables): DecisionResult {
   const rawDifference = alternatives[0].score - alternatives[1].score;
   const confidence = Math.min(100, Math.max(0, rawDifference * 10));
 
+  const getDrivers = (recommendation: string) => {
+    switch (recommendation) {
+      case 'Build':
+        return [
+          { name: 'Strategic Value (SVS)', contribution: 0.24 * svs },
+          { name: 'Internal Capability (ICS)', contribution: 0.22 * ics },
+          { name: 'Control & Sovereignty (CCSS)', contribution: 0.16 * ccss },
+          { name: 'Technology Maturity (TMAS)', contribution: 0.10 * tmas },
+          { name: 'Low Procurement Need (100-PECS)', contribution: 0.10 * (100 - pecs) },
+          { name: 'Low Econ Appeal (100-EAS)', contribution: 0.10 * (100 - eas) },
+          { name: 'Flexibility (FRS)', contribution: 0.08 * frs }
+        ];
+      case 'Buy':
+        return [
+          { name: 'Economic Appeal (EAS)', contribution: 0.20 * eas },
+          { name: 'Procurement Capability (PECS)', contribution: 0.18 * pecs },
+          { name: 'Low Strategic Value (100-SVS)', contribution: 0.18 * (100 - svs) },
+          { name: 'Technology Maturity (TMAS)', contribution: 0.15 * tmas },
+          { name: 'Low Control Need (100-CCSS)', contribution: 0.10 * (100 - ccss) },
+          { name: 'Low Risk Exposure (100-RES)', contribution: 0.10 * (100 - res) },
+          { name: 'Flexibility (FRS)', contribution: 0.09 * frs }
+        ];
+      case 'Rent':
+        return [
+          { name: 'Option Value (OVS)', contribution: 0.18 * ovs },
+          { name: 'Flexibility (FRS)', contribution: 0.18 * frs },
+          { name: 'Economic Appeal (EAS)', contribution: 0.16 * eas },
+          { name: 'Procurement Capability (PECS)', contribution: 0.14 * pecs },
+          { name: 'Technology Maturity (TMAS)', contribution: 0.14 * tmas },
+          { name: 'Low Control Need (100-CCSS)', contribution: 0.10 * (100 - ccss) },
+          { name: 'Low Risk Exposure (100-RES)', contribution: 0.10 * (100 - res) }
+        ];
+      case 'Partner':
+        return [
+          { name: 'Strategic Value (SVS)', contribution: 0.20 * svs },
+          { name: 'Procurement Capability (PECS)', contribution: 0.18 * pecs },
+          { name: 'Collaboration Fit (CF)', contribution: 0.18 * cf },
+          { name: 'Technology Maturity (TMAS)', contribution: 0.12 * tmas },
+          { name: 'Flexibility (FRS)', contribution: 0.12 * frs },
+          { name: 'Internal Capability (ICS)', contribution: 0.10 * ics },
+          { name: 'Economic Appeal (EAS)', contribution: 0.10 * eas }
+        ];
+      default:
+        return [];
+    }
+  };
+
+  const primaryDrivers = getDrivers(primaryRecommendation)
+    .sort((a, b) => b.contribution - a.contribution)
+    .slice(0, 3); // Get top 3 drivers
+
   return {
     scores: { svs, ics, pecs, tmas, eas, ccss, res, frs, ovs, cf },
     utilities: { build: u_build, buy: u_buy, rent: u_rent, partner: u_partner },
     eliminations: { build: eliminateBuild, buy: eliminateBuy, rent: eliminateRent, partner: eliminatePartner, reasons },
     confidence,
     primaryRecommendation,
-    secondaryRecommendation
+    secondaryRecommendation,
+    primaryDrivers
   };
 }

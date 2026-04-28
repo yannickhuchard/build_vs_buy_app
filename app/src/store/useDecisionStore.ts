@@ -23,7 +23,7 @@ interface DecisionState {
 
 export const useDecisionStore = create<DecisionState>()(
   persist(
-    (set, get) => ({
+    (set) => ({
       inputs: defaultInputs,
       result: computeDecision(defaultInputs),
       savedDecisions: [],

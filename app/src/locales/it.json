@@ -1,0 +1,885 @@
+{
+  "home": {
+    "badge": "Piattaforma di intelligence decisionale",
+    "title": "Motore strategico per gli investimenti tecnologici",
+    "subtitle": "Valuta le tue capacità tecnologiche attraverso oltre 40 parametri strategici per arrivare a una decisione <1>Costruisci vs Acquista vs Affitta vs Partner</1> basata sui dati con protezioni istituzionali.",
+    "startBtn": "Avvia una nuova valutazione",
+    "architecture": "Architettura decisionale",
+    "history": "Storia delle decisioni",
+    "noProjects": "Nessun progetto attivo",
+    "noProjectsDesc": "La cronologia della tua valutazione verrà visualizzata qui. Avvia una nuova valutazione per generare raccomandazioni complete sul progetto.",
+    "table": {
+      "projectName": "Nome del progetto",
+      "date": "Data di valutazione",
+      "recommendation": "Raccomandazione",
+      "confidence": "Punteggio di fiducia",
+      "manage": "Maneggio"
+    }
+  },
+  "wizard": {
+    "stepOf": "Passaggio {{current}} di {{total}}",
+    "start": "Inizia la valutazione",
+    "back": "Indietro",
+    "next": "Prossimo",
+    "complete": "Valutazione completa",
+    "context": {
+      "title": "Contesto del progetto",
+      "subtitle": "Si prega di fornire un nome e un breve contesto per questa valutazione.",
+      "nameLabel": "Nome del progetto",
+      "namePlaceholder": "ad esempio, la sostituzione del core banking",
+      "descLabel": "Contesto strategico",
+      "descPlaceholder": "Perché lo stiamo valutando? Qual è l'obiettivo primario?",
+      "cancel": "Cancellare"
+    }
+  },
+  "results": {
+    "title": "Risultato della matrice decisionale",
+    "confidence": "Fiducia generale",
+    "recommendation": "Raccomandazione strategica",
+    "analysisDetails": "Dettagli dell'analisi per {{projectName}}",
+    "whyTitle": "Perché questa raccomandazione?",
+    "scoreBreakdown": "Ripartizione del punteggio",
+    "riskProfile": "Profilo di rischio e complessità",
+    "warnings": "Attenzione: limiti di acquisto superati",
+    "dimensions": {
+      "Strategic Value": "Valore strategico",
+      "Internal Capability": "Capacità interna",
+      "Process Excellence": "Eccellenza del processo",
+      "Time to Market": "Tempo di mercato",
+      "Ecosystem Alignment": "Allineamento dell'ecosistema",
+      "Cost & Complexity": "Costo e complessità",
+      "Regulatory & ESG": "Regolamentazione ed ESG",
+      "Future Readiness": "Prontezza futura",
+      "Operational Viability": "Fattibilità operativa",
+      "Partner Dynamics": "Dinamiche dei partner"
+    }
+  },
+  "components": {
+    "metricSlider": {
+      "showDetails": "Mostra dettagli",
+      "hideDetails": "Nascondi dettagli",
+      "whyItMatters": "Perché è importante",
+      "example": "Esempio",
+      "dimension": "Dimensione"
+    }
+  },
+  "diagram": {
+    "SVS": {
+      "title": "Punteggio di valore strategico (SVS)",
+      "definition": "Misura in che misura la capacità è fondamentale per il modello di business, la differenziazione e l’innovazione.",
+      "whyItMatters": "Quanto più strategica è la capacità, tanto più Build o Partner sono favoriti per mantenere il vantaggio competitivo.",
+      "example": "Algoritmi personalizzati per una funzione aziendale fondamentale come la determinazione dei prezzi dinamica."
+    },
+    "ICS": {
+      "title": "Punteggio di capacità interna (ICS)",
+      "definition": "Livello effettivo di competenza tecnica nello sviluppo, padronanza del dominio e maturità nella fornitura all'interno dell'organizzazione.",
+      "whyItMatters": "Una maggiore capacità interna rende Build più fattibile e credibile, riducendo il rischio di esecuzione.",
+      "example": "Avere un team interno di ingegneri esperti con un track record di consegne di successo."
+    },
+    "PECS": {
+      "title": "Punteggio di capacità di approvvigionamento ed esternalizzazione (PECS)",
+      "definition": "Capacità di specificare requisiti, stipulare contratti, governare i fornitori e integrare perfettamente soluzioni esterne.",
+      "whyItMatters": "Una maggiore capacità di acquisto e di governance favorisce i modelli Acquista, Affitta o Partner.",
+      "example": "Un forte Vendor Management Office (VMO) in grado di gestire SLA rigorosi."
+    },
+    "TMAS": {
+      "title": "Punteggio di maturità tecnologica e accessibilità (TMAS)",
+      "definition": "Esistenza di standard stabili, strumenti maturi, stabilità dell’ecosistema e competenze disponibili sul mercato.",
+      "whyItMatters": "Una maggiore maturità rende l’acquisto e l’affitto più fattibili, poiché le soluzioni personalizzate diventano più difficili da giustificare rispetto a COTS comprovati.",
+      "example": "Soluzioni CRM consolidate come Salesforce, dove costruire da zero è altamente inefficiente."
+    },
+    "CX": {
+      "title": "Regole di contesto (CX)",
+      "definition": "Vincoli assoluti (sovranità obbligatoria, criticità temporale, disponibilità al riutilizzo) che fungono da guardrail per il modello.",
+      "whyItMatters": "Le regole di contesto filtrano le opzioni non realistiche prima che il motore di punteggio calcoli l'utilità.",
+      "example": "Se viene selezionato il ciclo di vita \"Disposable\", un'opzione pesante di \"Build\" è fortemente sconsigliata."
+    },
+    "EAS": {
+      "title": "Punteggio di attrattiva economica (EAS)",
+      "definition": "Attrattiva del costo iniziale, TCO su 3 anni, costo di evoluzione e Time-to-Value.",
+      "whyItMatters": "Privilegia l'opzione più accessibile ed economicamente vantaggiosa nell'arco dei tempi aziendali definiti.",
+      "example": "Utilizzo di un SaaS esistente per evitare massicci CapEx iniziali per una funzione non principale."
+    },
+    "CCSS": {
+      "title": "Punteggio di controllo, conformità e sovranità (CCSS)",
+      "definition": "Necessità di controllo dei dati, vincoli normativi, controllo della tabella di marcia e sovranità legale.",
+      "whyItMatters": "Una maggiore necessità di controllo favorisce la creazione e limita le opzioni SaaS pubbliche o multi-tenant.",
+      "example": "Gestione di dati sanitari altamente sensibili (HIPAA) o di livello militare."
+    },
+    "RES": {
+      "title": "Punteggio di esposizione al rischio (RES)",
+      "definition": "Fragilità dei fornitori, rischio geopolitico, rischio per la sicurezza, rischio legale, rischio di dipendenza e immaturità tecnologica.",
+      "whyItMatters": "Un rischio più elevato penalizza l’esternalizzazione (acquisto/affitto) o l’affidamento a opzioni tecnologiche immature.",
+      "example": "Affidarsi a una piccola startup non collaudata per operazioni bancarie critiche."
+    },
+    "FRS": {
+      "title": "Punteggio di flessibilità e reversibilità (FRS)",
+      "definition": "Facilità di uscita, portabilità, modularità e convenienza del passaggio.",
+      "whyItMatters": "I requisiti di flessibilità più elevati favoriscono le architetture Rent, Partner o Build altamente modulari per evitare vincoli.",
+      "example": "Necessità di poter cambiare rapidamente fornitore di infrastrutture cloud senza importanti riscritture."
+    },
+    "OVS": {
+      "title": "Punteggio del valore dell'opzione (OVS)",
+      "definition": "Incertezza riguardo all’evoluzione tecnologica, alla domanda, alla velocità dell’innovazione e al valore di uscita.",
+      "whyItMatters": "Un valore dell’opzione più elevato favorisce l’affitto per evitare di vincolarsi a un investimento pesante quando il mercato sta cambiando.",
+      "example": "Esplorare una nuova tecnologia di intelligenza artificiale generativa in cui il mercato e i modelli sono in rapida evoluzione."
+    },
+    "Build": {
+      "title": "Costruisci (sviluppo personalizzato)",
+      "definition": "Costruire una soluzione unica interamente internamente utilizzando ingegneria e architettura personalizzate.",
+      "whyItMatters": "Ideale per un elevato valore strategico e differenziazione in cui la proprietà della proprietà intellettuale è fondamentale.",
+      "example": "Sviluppo di un motore di trading proprietario per un hedge fund."
+    },
+    "Buy": {
+      "title": "Acquista (SaaS / COTS)",
+      "definition": "Acquistare un prodotto software disponibile in commercio o una soluzione SaaS.",
+      "whyItMatters": "Ideale per spazi tecnologici maturi e processi aziendali standard in cui la differenziazione è bassa.",
+      "example": "Acquisto di un sistema HR o di gestione stipendi standard."
+    },
+    "Rent": {
+      "title": "Affitto (servizi gestiti)",
+      "definition": "Coinvolgere una terza parte per ospitare o eseguire infrastrutture/servizi (ad esempio, PaaS/IaaS o servizi gestiti specializzati).",
+      "whyItMatters": "Ideale per esigenze di elevata flessibilità e scalabilità con un investimento iniziale basso.",
+      "example": "Utilizzo di AWS o Azure per l'hosting cloud scalabile anziché costruire un data center."
+    },
+    "Partner": {
+      "title": "Partner (joint venture)",
+      "definition": "Co-sviluppo di una soluzione con un fornitore o partner strategico, condividendo la proprietà intellettuale e il rischio.",
+      "whyItMatters": "Più adatto per un alto valore strategico combinato con una bassa capacità interna o competenze di nicchia mancanti.",
+      "example": "Una casa automobilistica collabora con un'azienda tecnologica per creare un sistema operativo per la guida autonoma."
+    },
+    "UtilityFunction": {
+      "title": "Motore di punteggio (funzione di utilità)",
+      "definition": "Il nucleo matematico che valuta i punteggi rispetto ai vincoli per produrre valori di utilità relativi.",
+      "whyItMatters": "Traduce gli input strategici soggettivi in ​​una raccomandazione oggettiva basata sui dati.",
+      "example": "U_Build = 0,24*SVS + 0,22*ICS + ..."
+    },
+    "Guardrails": {
+      "title": "Guardrail",
+      "definition": "Regole di eliminazione difficili che sostituiscono il punteggio standard.",
+      "whyItMatters": "Impedisce al modello di consigliare scenari matematicamente validi ma praticamente impossibili.",
+      "example": "Se Vincolo di sovranità = TRUE, squalifica il cloud pubblico Rent."
+    },
+    "nodes": {
+      "SVS": {
+        "title": "Valore strategico",
+        "subtitle": "SVS"
+      },
+      "ICS": {
+        "title": "Tappo interno.",
+        "subtitle": "ICS"
+      },
+      "PECS": {
+        "title": "Appalti",
+        "subtitle": "PECS"
+      },
+      "TMAS": {
+        "title": "Maturità tecnologica",
+        "subtitle": "TMAS"
+      },
+      "CX": {
+        "title": "Regole di contesto",
+        "subtitle": "CX"
+      },
+      "EAS": {
+        "title": "Appello economico",
+        "subtitle": "EAS"
+      },
+      "CCSS": {
+        "title": "Controllo e Sov.",
+        "subtitle": "CCSS"
+      },
+      "RES": {
+        "title": "Esposizione al rischio",
+        "subtitle": "RES"
+      },
+      "FRS": {
+        "title": "Flessibilità",
+        "subtitle": "FRS"
+      },
+      "OVS": {
+        "title": "Valore dell'opzione",
+        "subtitle": "OVS"
+      },
+      "UtilityFunction": {
+        "title": "Motore di punteggio",
+        "subtitle": "Funzione di utilità"
+      },
+      "Guardrails": {
+        "title": "Guardrail",
+        "subtitle": "Guardrail"
+      },
+      "Build": {
+        "title": "Costruire",
+        "subtitle": "Sviluppo personalizzato"
+      },
+      "Buy": {
+        "title": "Acquistare",
+        "subtitle": "SaaS / CULLE"
+      },
+      "Rent": {
+        "title": "Affitto",
+        "subtitle": "Svc gestiti"
+      },
+      "Partner": {
+        "title": "Partner",
+        "subtitle": "Impresa congiunta"
+      }
+    },
+    "modal": {
+      "definition": "Definizione",
+      "whyItMatters": "Perché è importante",
+      "exampleScenario": "Scenario di esempio"
+    }
+  },
+  "steps": {
+    "svs": {
+      "title": "Valore strategico",
+      "subtitle": "Valuta quanto questa capacità sia fondamentale per il tuo modello di business.",
+      "metrics": {
+        "sv1": {
+          "label": "Rilevanza strategica fondamentale",
+          "description": "Misura in che misura la capacità è fondamentale per il modello di business.",
+          "minLabel": "Basso",
+          "maxLabel": "Più strategico",
+          "explanation": "Valuta se la tecnologia alimenta direttamente la proposta di valore primaria dell'azienda. Distingue tra capacità di base e capacità altamente strategiche.",
+          "dimension": "Punteggio di valore strategico (SVS)",
+          "whyItMatters": "Secondo il modello, quanto più una capacità è strategica, tanto più favorisce una strategia di creazione o partnership. Le capacità strategiche fondamentali richiedono uno stretto controllo e uno sviluppo unico per mantenere il vantaggio competitivo.",
+          "example": "Per un’azienda di e-commerce, un motore di consigli personalizzato è altamente strategico, mentre un sistema di gestione delle retribuzioni standard per le risorse umane è un prodotto non fondamentale.",
+          "minExplanation": "Punteggio 1 (Basso): pura merce. Non differenzia affatto l'azienda (ad esempio, client di posta elettronica standard).",
+          "maxExplanation": "Punteggio 7 (alto): elemento di differenziazione fondamentale. Direttamente responsabile del vantaggio competitivo primario dell’azienda."
+        },
+        "sv2": {
+          "label": "Contributo alla differenziazione",
+          "description": "Misura il contributo alla differenziazione competitiva.",
+          "minLabel": "Basso",
+          "maxLabel": "Più differenziazione",
+          "explanation": "Valuta se la caratteristica o il prodotto aiuta l'azienda a distinguersi rispetto ai concorrenti sul mercato. Si concentra sull'unicità specifica che la capacità comporta.",
+          "dimension": "Punteggio di valore strategico (SVS)",
+          "whyItMatters": "Quanto più forte è la differenziazione, tanto meno appropriato diventa un acquisto standard. L’acquisto di software standard implica che i concorrenti possano acquistare le stesse identiche funzionalità, eliminando la differenziazione.",
+          "example": "Un modello di trading algoritmico proprietario per un hedge fund fornisce un’enorme differenziazione. Un registro contabile standard no.",
+          "minExplanation": "Punteggio 1 (Basso): processo standardizzato. Non fornisce alcun vantaggio unico rispetto ai concorrenti.",
+          "maxExplanation": "Punteggio 7 (alto): altamente unico. Uno dei motivi principali per cui i clienti scelgono la tua attività rispetto ad altre."
+        },
+        "sv3": {
+          "label": "Potenziale di innovazione/interruzione",
+          "description": "Misura il potenziale per creare nuovi casi d'uso, mercati o interruzioni.",
+          "minLabel": "Basso",
+          "maxLabel": "Più innovativo",
+          "explanation": "Si stima la probabilità che questa capacità consentirà modelli di business fondamentalmente nuovi, casi d’uso radicalmente nuovi o sconvolgerà un mercato esistente.",
+          "dimension": "Punteggio di valore strategico (SVS)",
+          "whyItMatters": "Più alto è questo punteggio, più è probabile che venga scelta la build. Un elevato potenziale di interruzione spesso significa che la soluzione esatta non esiste ancora sul mercato o richiede una personalizzazione massiccia.",
+          "example": "La creazione del primo strumento di creazione video con intelligenza artificiale generativa presentava un enorme potenziale dirompente rispetto alla creazione di un lettore video standard.",
+          "minExplanation": "Punteggio 1 (Basso): area matura e ben compresa con poco o nessun margine di interruzione.",
+          "maxExplanation": "Punteggio 7 (alto): tecnologia di frontiera con un enorme potenziale per rimodellare il settore."
+        },
+        "sv4": {
+          "label": "Valore di accumulo della conoscenza",
+          "description": "Misura l'interesse strategico dell'apprendimento costruendo o gestendo la capacità.",
+          "minLabel": "Basso",
+          "maxLabel": "Apprendimento più strategico",
+          "explanation": "Determina se l'internalizzazione dello sviluppo o del funzionamento di questa tecnologia genera preziosa proprietà intellettuale, apprendimento organizzativo o competenze critiche per il futuro.",
+          "dimension": "Punteggio di valore strategico (SVS)",
+          "whyItMatters": "Più alto è questo punteggio, maggiore sarà il valore creato dall’internalizzazione (Build) nel tempo, compensando i costi iniziali attraverso l’acquisizione di proprietà intellettuale e talento strategici.",
+          "example": "Una casa automobilistica che costruisce il proprio sistema di gestione delle batterie dei veicoli elettrici ottiene una proprietà intellettuale fondamentale a lungo termine, invece di esternalizzarla e non imparare nulla.",
+          "minExplanation": "Punteggio 1 (Basso): valore strategico scarso o nullo nel comprendere come funziona; abbiamo solo bisogno del risultato.",
+          "maxExplanation": "Punteggio 7 (alto): apprendere e possedere la logica sottostante è un imperativo strategico per il futuro dell'azienda."
+        }
+      }
+    },
+    "ics": {
+      "title": "Capacità interna",
+      "subtitle": "Valuta le competenze ingegneristiche e operative dei tuoi team interni.",
+      "metrics": {
+        "ic1": {
+          "label": "Competenza ingegneristica",
+          "description": "Livello effettivo di competenza tecnica edilizia.",
+          "minLabel": "Basso",
+          "maxLabel": "Maggiore capacità interna",
+          "explanation": "Misura la capacità attuale e concreta dei team tecnici interni di progettare e codificare da zero la soluzione richiesta.",
+          "dimension": "Punteggio di capacità interna (ICS)",
+          "whyItMatters": "Un punteggio più alto rende la costruzione molto più fattibile. Senza competenze ingegneristiche, il tentativo di costruire introduce rischi di esecuzione catastrofici.",
+          "example": "Se il tuo team è composto esclusivamente da sviluppatori frontend junior, le competenze ingegneristiche per la creazione di un database distribuito complesso sono molto basse.",
+          "minExplanation": "Punteggio 1 (Basso): il team non ha esperienza tecnica in questo specifico dominio tecnologico.",
+          "maxExplanation": "Punteggio 7 (alto): il team è di livello mondiale e ha già costruito con successo sistemi complessi simili."
+        },
+        "ic2": {
+          "label": "Competenza nel dominio",
+          "description": "Comprensione aziendale necessaria per progettare la soluzione.",
+          "minLabel": "Basso",
+          "maxLabel": "Migliore padronanza del dominio",
+          "explanation": "Valuta se i team interni comprendono profondamente la logica aziendale specifica, i flussi di lavoro degli utenti e le sfumature del settore necessarie per progettare un prodotto di successo.",
+          "dimension": "Punteggio di capacità interna (ICS)",
+          "whyItMatters": "Un punteggio più alto rende la build personalizzata più credibile. Anche nel caso dei grandi ingegneri, la mancanza di conoscenza del settore porta a costruire il prodotto sbagliato.",
+          "example": "La creazione di uno strumento di conformità sanitaria richiede una conoscenza approfondita dell'HIPAA e delle normative sanitarie locali. Senza di esso, la competenza nel settore è bassa.",
+          "minExplanation": "Punteggio 1 (Basso): il team non comprende affatto il problema aziendale o il contesto del settore.",
+          "maxExplanation": "Punteggio 7 (alto): il team comprende i principali esperti in materia in questo specifico settore."
+        },
+        "ic3": {
+          "label": "Maturità della consegna",
+          "description": "Capacità di consegnare in tempo, con qualità e una governance adeguata.",
+          "minLabel": "Basso",
+          "maxLabel": "Migliore esecuzione",
+          "explanation": "Valuta il track record e la maturità dell'organizzazione nella gestione dei progetti, nella consegna agile, nel controllo qualità e nel lancio di prodotti di successo.",
+          "dimension": "Punteggio di capacità interna (ICS)",
+          "whyItMatters": "Costruisci favori. Una scarsa maturità nella consegna significa che i progetti interni superano costantemente il budget e le scadenze passate, rendendo le scommesse Acquista o Affitta più sicure.",
+          "example": "Un'organizzazione che abbandona spesso strumenti interni incompiuti ha una bassa maturità di delivery.",
+          "minExplanation": "Punteggio 1 (Basso): consegna caotica, ritardi gravi e costanti e mancanza di garanzia della qualità.",
+          "maxExplanation": "Punteggio 7 (alto): macchina agile e altamente matura che fornisce costantemente software affidabile in tempo."
+        },
+        "ic4": {
+          "label": "Larghezza di banda umana",
+          "description": "Disponibilità effettiva delle squadre.",
+          "minLabel": "Basso",
+          "maxLabel": "Più larghezza di banda",
+          "explanation": "Un controllo reale per verificare se il personale richiesto abbia effettivamente il tempo da dedicare a questo progetto, indipendentemente dal suo livello di competenza.",
+          "dimension": "Punteggio di capacità interna (ICS)",
+          "whyItMatters": "Un punteggio basso penalizza pesantemente Build. Anche i team migliori non possono costruire in modo efficace se stanno già operando al 100% della capacità su altre iniziative critiche.",
+          "example": "Il team è altamente qualificato ma è completamente impegnato in un importante progetto di migrazione per i prossimi 12 mesi. La larghezza di banda è bassa.",
+          "minExplanation": "Punteggio 1 (Basso): capacità disponibile pari a zero; per affrontarlo è necessario abbandonare altri progetti critici.",
+          "maxExplanation": "Punteggio 7 (alto): capacità disponibile abbondante; le squadre sono pronte e in attesa di intraprendere un nuovo lavoro."
+        },
+        "ic5": {
+          "label": "Funzionalità Esegui/Opera",
+          "description": "Capacità di utilizzare la soluzione in produzione.",
+          "minLabel": "Basso",
+          "maxLabel": "Operazioni padroneggiate",
+          "explanation": "Misura la capacità di monitorare, scalare, applicare patch, proteggere e fornire supporto 24 ore su 24, 7 giorni su 7 per il sistema una volta entrato in produzione.",
+          "dimension": "Punteggio di capacità interna (ICS)",
+          "whyItMatters": "Un punteggio più alto rende Build o Partner sostenibile. Se puoi costruirlo ma non puoi eseguirlo in modo sicuro, è meglio acquistare un SaaS gestito (affitto).",
+          "example": "Creare un cluster Kafka personalizzato è inutile se non esiste un team interno di Site Reliability Engineering (SRE) che lo mantenga in esecuzione alle 3 del mattino.",
+          "minExplanation": "Punteggio 1 (Basso): Nessuna operazione dedicata, monitoraggio o capacità di reperibilità.",
+          "maxExplanation": "Punteggio 7 (alto): cultura DevOps/SRE matura con risposta agli incidenti comprovata 24 ore su 24, 7 giorni su 7 e scalabilità automatizzata."
+        }
+      }
+    },
+    "pecs": {
+      "title": "Appalti ed Esternalizzazione",
+      "subtitle": "Valuta la tua capacità di acquistare e gestire fornitori esterni.",
+      "metrics": {
+        "pe1": {
+          "label": "Scadenza della RFP",
+          "description": "Capacità di specificare i requisiti, consultare e confrontare il mercato.",
+          "minLabel": "Basso",
+          "maxLabel": "Migliore capacità di acquisto",
+          "explanation": "Valuta la capacità dell'organizzazione di articolare le proprie esigenze, eseguire una richiesta di proposta (RFP) e valutare oggettivamente i fornitori esterni.",
+          "dimension": "Punteggio di capacità di approvvigionamento ed esternalizzazione (PECS)",
+          "whyItMatters": "Favorisce l'acquisto, l'affitto o il partenariato. Se non riesci a effettuare un benchmark efficace del mercato, rischi di acquistare lo strumento sbagliato o di rimanere intrappolato in un cattivo affare.",
+          "example": "Un team che acquista software sulla base di una demo appariscente senza una matrice di requisiti formali ha una bassa maturità della RFP.",
+          "minExplanation": "Punteggio 1 (Basso): Acquisti ad hoc basati su relazioni o dimostrazioni superficiali; nessuna raccolta di requisiti formali.",
+          "maxExplanation": "Punteggio 7 (alto): processi di valutazione e benchmarking dei fornitori istituzionalizzati, oggettivi e rigorosi."
+        },
+        "pe2": {
+          "label": "Capacità contrattuale",
+          "description": "Capacità di strutturare contratti robusti.",
+          "minLabel": "Basso",
+          "maxLabel": "Migliore tutela contrattuale",
+          "explanation": "Valuta la capacità del team legale e di procurement di negoziare condizioni favorevoli, prezzi, diritti di proprietà intellettuale e clausole di responsabilità.",
+          "dimension": "Punteggio di capacità di approvvigionamento ed esternalizzazione (PECS)",
+          "whyItMatters": "Favorisce l'esternalizzazione. Una contrattazione debole porta a gravi lock-in, aumenti inattesi dei prezzi e vulnerabilità giuridica.",
+          "example": "L'accettazione di un contratto SaaS standard per un sistema bancario centrale dimostra una capacità contrattuale molto scarsa per le esigenze aziendali.",
+          "minExplanation": "Punteggio 1 (Basso): accetta sempre i termini standard del fornitore senza revisione; nessuna leva negoziale legale.",
+          "maxExplanation": "Punteggio 7 (alto): team legale forte in grado di far rispettare termini aziendali personalizzati e clausole protettive."
+        },
+        "pe3": {
+          "label": "Governance dei fornitori",
+          "description": "Capacità di gestire e indirizzare il venditore.",
+          "minLabel": "Basso",
+          "maxLabel": "Una migliore governance",
+          "explanation": "Misura la maturità organizzativa nel condurre revisioni strategiche regolari, nel gestire la relazione con il fornitore e nell'influenzare la roadmap del fornitore.",
+          "dimension": "Punteggio di capacità di approvvigionamento ed esternalizzazione (PECS)",
+          "whyItMatters": "Favorisce l'esternalizzazione. Senza governance, le relazioni esterne si deteriorano, i costi aumentano e l’allineamento si perde nel tempo.",
+          "example": "Avere un Vendor Management Office (VMO) dedicato che esegue revisioni aziendali trimestrali indica un'elevata governance.",
+          "minExplanation": "Punteggio 1 (Basso): il fornitore è completamente non gestito dopo la firma; il contatto avviene solo quando le cose si rompono.",
+          "maxExplanation": "Punteggio 7 (alto): gestione proattiva e strategica dei fornitori con revisioni strutturate e KPI reciproci."
+        },
+        "pe4": {
+          "label": "Gestione degli SLA",
+          "description": "Capacità di gestire la qualità del servizio.",
+          "minLabel": "Basso",
+          "maxLabel": "Padronanza operativa esterna",
+          "explanation": "La capacità di monitorare quantitativamente il tempo di attività del fornitore, i parametri delle prestazioni e di applicare sanzioni finanziarie per la violazione degli SLA (Service Level Agreement).",
+          "dimension": "Punteggio di capacità di approvvigionamento ed esternalizzazione (PECS)",
+          "whyItMatters": "Bomboniere Affitta e Acquista. Se non è possibile ritenere i fornitori responsabili del loro tempo di attività, fare affidamento su di loro per operazioni critiche è altamente rischioso.",
+          "example": "Monitoraggio automatico dei tempi di risposta dell'API da parte di un fornitore e applicazione di crediti di fatturazione automatizzati per le violazioni.",
+          "minExplanation": "Punteggio 1 (Basso): Nessun monitoraggio delle prestazioni del fornitore; prendendo la parola del fornitore per il loro tempo di attività.",
+          "maxExplanation": "Punteggio 7 (alto): monitoraggio e applicazione SLA rigorosi e automatizzati con sanzioni pecuniarie vincolate."
+        },
+        "pe5": {
+          "label": "Maturità dell'integrazione",
+          "description": "Capacità di integrare in modo pulito una soluzione acquistata/noleggiata.",
+          "minLabel": "Basso",
+          "maxLabel": "Migliore integrazione",
+          "explanation": "La capacità architetturale e ingegneristica di connettere strumenti esterni al panorama IT interno in modo sicuro e affidabile tramite API o middleware.",
+          "dimension": "Punteggio di capacità di approvvigionamento ed esternalizzazione (PECS)",
+          "whyItMatters": "Bomboniere Acquisto/Noleggio. Un prodotto standard è inutile se la tua organizzazione non può integrarlo con i sistemi legacy esistenti.",
+          "example": "Avere un bus di servizi aziendale maturo o un gateway API che rende banale il collegamento di nuovi strumenti SaaS.",
+          "minExplanation": "Punteggio 1 (Basso): le integrazioni vengono eseguite tramite esportazioni CSV manuali o fragili script punto a punto.",
+          "maxExplanation": "Punteggio 7 (alto): architettura API-first matura che rende fluide le integrazioni esterne sicure."
+        },
+        "pe6": {
+          "label": "Funzionalità di gestione delle uscite",
+          "description": "Capacità di preparare e applicare una strategia di uscita del fornitore.",
+          "minLabel": "Basso",
+          "maxLabel": "Migliore reversibilità",
+          "explanation": "La capacità di pianificare, imporre contrattualmente ed eseguire tecnicamente una deviazione da un fornitore, garantendo l'estrazione dei dati e un'interruzione minima dell'attività.",
+          "dimension": "Punteggio di capacità di approvvigionamento ed esternalizzazione (PECS)",
+          "whyItMatters": "Riduce il rischio di lock-in. Un'elevata gestione delle uscite rende l'affitto molto meno pericoloso perché il costo di uscita è controllato.",
+          "example": "Richiedere contrattualmente a un fornitore di fornire un dump SQL completo dei dati entro 48 ore dalla notifica di risoluzione in un formato standard.",
+          "minExplanation": "Punteggio 1 (Basso): non esiste alcun piano di uscita; la migrazione dal fornitore causerebbe una perdita di dati catastrofica.",
+          "maxExplanation": "Punteggio 7 (Alto): La reversibilità è testata regolarmente e pienamente garantita contrattualmente e tecnicamente."
+        }
+      }
+    },
+    "tmas": {
+      "title": "Maturità tecnologica",
+      "subtitle": "Valutare la maturità dei mercati esterni, degli standard e degli ecosistemi.",
+      "metrics": {
+        "tm1": {
+          "label": "Maturità degli standard",
+          "description": "Esistenza di standard stabili e diffusi.",
+          "minLabel": "Basso",
+          "maxLabel": "Più maturo",
+          "explanation": "Valuta se la tecnologia si basa su standard di settore aperti e ampiamente accettati o su protocolli proprietari e chiusi.",
+          "dimension": "Punteggio di maturità tecnologica e accessibilità (TMAS)",
+          "whyItMatters": "Un punteggio più alto rende l'acquisto/affitto più fattibile. Gli standard maturi impediscono il lock-in e garantiscono l’interoperabilità.",
+          "example": "I database SQL utilizzano standard altamente maturi. Un nuovissimo linguaggio di query grafico proprietario no.",
+          "minExplanation": "Punteggio 1 (Basso): protocolli completamente proprietari, frammentati e instabili.",
+          "maxExplanation": "Punteggio 7 (alto): protocolli aperti standardizzati e accettati a livello globale (ad esempio REST, OAuth2)."
+        },
+        "tm2": {
+          "label": "Maturità degli strumenti",
+          "description": "Qualità e maturità degli ecosistemi degli utensili.",
+          "minLabel": "Basso",
+          "maxLabel": "Migliore industrializzazione",
+          "explanation": "La disponibilità di supporto IDE, pipeline CI/CD, framework di test e automazione della distribuzione per questa tecnologia.",
+          "dimension": "Punteggio di maturità tecnologica e accessibilità (TMAS)",
+          "whyItMatters": "Favorisce l'esternalizzazione o la costruzione altamente efficiente. Strumenti scadenti rendono la costruzione costosa e soggetta al fallimento.",
+          "example": "L'ecosistema React.js ha un'enorme maturità degli strumenti. Un linguaggio di programmazione di nicchia appena rilasciato non lo fa.",
+          "minExplanation": "Punteggio 1 (Basso): nessuno strumento di debug, nessun framework di test; tutto deve essere costruito da zero.",
+          "maxExplanation": "Punteggio 7 (alto): vasto ecosistema di strumenti di sviluppo e distribuzione di livello aziendale."
+        },
+        "tm3": {
+          "label": "Disponibilità di talenti",
+          "description": "Disponibilità di competenze sul mercato.",
+          "minLabel": "Basso",
+          "maxLabel": "Accesso più facile",
+          "explanation": "Quanto è facile assumere sviluppatori, architetti o operatori che già conoscono questa tecnologia.",
+          "dimension": "Punteggio di maturità tecnologica e accessibilità (TMAS)",
+          "whyItMatters": "Preferisce tutte le opzioni, in particolare Costruisci. Se non puoi assumere persone per costruirlo o mantenerlo, sei costretto ad affidarti a consulenti esterni di nicchia.",
+          "example": "Trovare sviluppatori Python è facile (Alto). Trovare COBOL o sviluppatori Rust specializzati è molto più difficile (Basso).",
+          "minExplanation": "Punteggio 1 (Basso): Abilità estremamente rare; fortemente dipendente da pochi specialisti costosi.",
+          "maxExplanation": "Punteggio 7 (alto): competenze mercificate; migliaia di candidati qualificati disponibili a livello globale."
+        },
+        "tm4": {
+          "label": "Maturità dell'ecosistema",
+          "description": "Maturità di fornitori, integratori e comunità.",
+          "minLabel": "Basso",
+          "maxLabel": "Ecosistema più stabile",
+          "explanation": "La presenza di fornitori aziendali affermati, integratori di sistemi e comunità open source attive a sostegno della tecnologia.",
+          "dimension": "Punteggio di maturità tecnologica e accessibilità (TMAS)",
+          "whyItMatters": "Favorisce l'acquisto/affitto/partner. Un ecosistema maturo significa che non stai correndo rischi enormi con una startup non provata o un progetto open source abbandonato.",
+          "example": "Il mercato ERP (SAP, Oracle) ha un ecosistema massiccio e maturo di integratori. Una nuova startup di intelligenza artificiale ha un ecosistema immaturo.",
+          "minExplanation": "Punteggio 1 (Basso): supportato solo da una singola startup non comprovata o da una piccola comunità inattiva.",
+          "maxExplanation": "Punteggio 7 (alto): supportato da giganti della tecnologia, enormi comunità e una rete globale di integratori certificati."
+        },
+        "tm5": {
+          "label": "Accessibilità tecnologica",
+          "description": "Vera facilità di accesso alla tecnologia.",
+          "minLabel": "Basso",
+          "maxLabel": "Accessibilità ad alta tecnologia",
+          "explanation": "Quanto è facile iniziare effettivamente a utilizzare la tecnologia senza massicci acquisti anticipati di hardware, licenze o gatekeeping.",
+          "dimension": "Punteggio di maturità tecnologica e accessibilità (TMAS)",
+          "whyItMatters": "Un punteggio più alto riduce il rischio di creazione esplorativa. Se riesci a realizzarlo nel cloud in 5 minuti, la prototipazione è sicura ed economica.",
+          "example": "Le API AI basate sul cloud sono altamente accessibili. L’hardware proprietario del calcolo quantistico è altamente inaccessibile.",
+          "minExplanation": "Punteggio 1 (Basso): richiede ingenti spese in conto capitale, hardware personalizzato o partnership con fornitori esclusivi anche solo per provarci.",
+          "maxExplanation": "Punteggio 7 (alto): disponibile immediatamente tramite API con pagamento in base al consumo o download open source."
+        }
+      }
+    },
+    "eas": {
+      "title": "Attrattività economica",
+      "subtitle": "Valutare la fattibilità economica e il TCO.",
+      "metrics": {
+        "ea1": {
+          "label": "Attrattiva dei costi iniziali",
+          "description": "Attrattiva del costo iniziale iniziale.",
+          "minLabel": "Basso",
+          "maxLabel": "Più attraente",
+          "explanation": "Valuta l'onere finanziario richiesto per avviare il progetto (CapEx, licenza iniziale, costi di installazione, costo di costruzione iniziale).",
+          "dimension": "Punteggio di attrattiva economica (EAS)",
+          "whyItMatters": "Predilige l'opzione più accessibile a breve termine. Gli elevati costi iniziali possono uccidere un progetto prima che inizi, spesso spingendo le aziende verso il noleggio (SaaS).",
+          "example": "SaaS ha un costo iniziale molto interessante (basso) rispetto alla creazione di un data center on-premise personalizzato.",
+          "minExplanation": "Punteggio 1 (Basso): per iniziare è necessario un enorme capitale iniziale.",
+          "maxExplanation": "Punteggio 7 (alto): costi iniziali zero o trascurabili."
+        },
+        "ea2": {
+          "label": "Attrattiva del TCO triennale",
+          "description": "Attrattiva del costo totale di proprietà in 3 anni.",
+          "minLabel": "Basso",
+          "maxLabel": "Migliore profilo economico",
+          "explanation": "Il costo cumulativo previsto su 3 anni, inclusi licenza, cloud computing, manutenzione, operazioni e supporto.",
+          "dimension": "Punteggio di attrattiva economica (EAS)",
+          "whyItMatters": "Variabile di strutturazione. Spesso l'affitto è economico nel primo anno ma molto più costoso nel terzo anno rispetto alla costruzione.",
+          "example": "La tariffazione per utente di un prodotto SaaS diventa proibitivamente costosa man mano che la forza lavoro cresce fino a 10.000 dipendenti in 3 anni.",
+          "minExplanation": "Punteggio 1 (Basso): TCO orrendo; la soluzione diventa finanziariamente insostenibile nel tempo.",
+          "maxExplanation": "Punteggio 7 (alto): TCO eccellente; i costi si adattano perfettamente ai ricavi e rimangono altamente competitivi."
+        },
+        "ea3": {
+          "label": "Costo dell'attrattiva dell'evoluzione",
+          "description": "Costo atteso delle evoluzioni future.",
+          "minLabel": "Basso",
+          "maxLabel": "Soluzione scalabile a costi controllati",
+          "explanation": "Quanto costerà aggiungere nuove funzionalità, espandere la capacità o personalizzare la soluzione in futuro.",
+          "dimension": "Punteggio di attrattiva economica (EAS)",
+          "whyItMatters": "Essenziale per arbitrare Costruisci vs Acquista. L'acquisto di un prodotto rigido potrebbe significare che future personalizzazioni richiedono costosi servizi professionali.",
+          "example": "La personalizzazione di un ERP legacy rigido richiede milioni di spese di consulenza (bassa attrattiva). L'espansione di un microservizio personalizzato è relativamente economica (elevata attrattiva).",
+          "minExplanation": "Punteggio 1 (Basso): qualsiasi modifica o richiesta di funzionalità personalizzata richiede tariffe esorbitanti per il fornitore.",
+          "maxExplanation": "Punteggio 7 (alto): l'architettura consente evoluzioni future economiche, rapide e prevedibili."
+        },
+        "ea4": {
+          "label": "Attrattività time-to-value",
+          "description": "Velocità alla quale il valore viene acquisito.",
+          "minLabel": "Basso",
+          "maxLabel": "ROI più veloce",
+          "explanation": "La rapidità con cui l'azienda può iniziare a utilizzare la capacità e a generare ricavi o risparmi da essa.",
+          "dimension": "Punteggio di attrattiva economica (EAS)",
+          "whyItMatters": "Generalmente favorisce l'acquisto/l'affitto. Se l'azienda ha bisogno di una soluzione il mese prossimo per cogliere un'opportunità di mercato, una build di 2 anni viene squalificata.",
+          "example": "L'implementazione di Salesforce richiede mesi (Moderato), la creazione di un CRM richiede anni (Basso), l'utilizzo di un CRM SaaS leggero richiede giorni (Alto).",
+          "minExplanation": "Punteggio 1 (Basso): ci vorranno anni prima che venga realizzato qualsiasi valore aziendale.",
+          "maxExplanation": "Punteggio 7 (alto): può generare valore aziendale tangibile in giorni o settimane."
+        }
+      }
+    },
+    "ccss": {
+      "title": "Controllo e sovranità",
+      "subtitle": "Valutare i requisiti per il controllo dei dati, delle normative e della roadmap.",
+      "metrics": {
+        "cc1": {
+          "label": "Sensibilità dei dati",
+          "description": "Sensibilità dei dati trattati.",
+          "minLabel": "Basso",
+          "maxLabel": "Maggiore necessità di controllo",
+          "explanation": "Il livello di riservatezza e criticità dei dati che il sistema elaborerà (ad esempio, PII, PHI, segreti commerciali).",
+          "dimension": "Punteggio di controllo, conformità e sovranità (CCSS)",
+          "whyItMatters": "Favorisce la costruzione o l'acquisto altamente controllato. I dati altamente sensibili spesso precludono l'utilizzo di SaaS pubblici multi-tenant (affitto) a causa dei rischi di perdita.",
+          "example": "I piani di difesa top-secret richiedono un controllo estremo. I post dei blog di marketing pubblico richiedono pochissimo controllo.",
+          "minExplanation": "Punteggio 1 (Basso): dati pubblici o completamente anonimizzati; nessun rischio in caso di fuoriuscita.",
+          "maxExplanation": "Punteggio 7 (alto): dati personali estremamente sensibili, classificati o altamente regolamentati."
+        },
+        "cc2": {
+          "label": "Onere normativo",
+          "description": "Livello dei vincoli normativi.",
+          "minLabel": "Basso",
+          "maxLabel": "Vincolo pesante",
+          "explanation": "Il volume e il rigore dei quadri giuridici che regolano questa capacità (ad esempio, GDPR, HIPAA, PCI-DSS, leggi bancarie locali).",
+          "dimension": "Punteggio di controllo, conformità e sovranità (CCSS)",
+          "whyItMatters": "Riduce la latitudine per l'affitto pubblico. L’elevato onere normativo richiede audit trail rigorosi e garanzie di residenza dei dati che molti fornitori SaaS non possono offrire.",
+          "example": "Un registro bancario principale è soggetto a controlli normativi estremi e leggi sulla residenza dei dati.",
+          "minExplanation": "Punteggio 1 (Basso): ambiente non regolamentato senza requisiti di conformità.",
+          "maxExplanation": "Punteggio 7 (alto): ambiente altamente regolamentato con massicce sanzioni legali in caso di non conformità."
+        },
+        "cc3": {
+          "label": "Esigenza di controllo della tabella di marcia",
+          "description": "Necessità di controllare le evoluzioni del prodotto.",
+          "minLabel": "Basso",
+          "maxLabel": "Necessità di controllo",
+          "explanation": "Quanto è importante per la tua organizzazione stabilire esattamente quali funzionalità verranno sviluppate successivamente e quando verranno rilasciate.",
+          "dimension": "Punteggio di controllo, conformità e sovranità (CCSS)",
+          "whyItMatters": "Costruisci favori. Se acquisti/affitti, sei in balia della tabella di marcia del venditore. Se la funzionalità è fondamentale, è necessario controllare la tabella di marcia.",
+          "example": "Se la tua intera strategia si basa sul lancio di una specifica funzionalità di intelligenza artificiale entro il terzo trimestre, fare affidamento su un fornitore che \"potrebbe\" rilasciarla nel quarto trimestre è inaccettabile.",
+          "minExplanation": "Punteggio 1 (Basso): Felice di accettare qualsiasi funzionalità rilasciata dal fornitore, ogni volta che la rilascia.",
+          "maxExplanation": "Punteggio 7 (alto): necessità assoluta di dettare i tempi esatti e la natura delle nuove funzionalità."
+        },
+        "cc4": {
+          "label": "Necessità di controllo operativo",
+          "description": "Necessità di controllo operativo.",
+          "minLabel": "Basso",
+          "maxLabel": "Maggiore interiorizzazione",
+          "explanation": "L'esigenza di controllare l'effettiva infrastruttura in esecuzione, i programmi di distribuzione, le finestre di manutenzione e le patch di sicurezza.",
+          "dimension": "Punteggio di controllo, conformità e sovranità (CCSS)",
+          "whyItMatters": "Favorisce la creazione o l'acquisto in modalità self-hosted. Il servizio SaaS multi-tenant ti obbliga a rispettare le finestre di manutenzione del fornitore, che potrebbero entrare in conflitto con le ore lavorative di punta.",
+          "example": "Un sistema di emergenza ospedaliero non può permettersi i tempi di fermo forzati per la manutenzione della domenica sera da parte di un fornitore.",
+          "minExplanation": "Punteggio 1 (Basso): Completamente soddisfacente con il fornitore che gestisce tutte le operazioni e i programmi di manutenzione.",
+          "maxExplanation": "Punteggio 7 (alto): richiede il controllo completo esattamente su dove, come e quando viene eseguito il software."
+        },
+        "cc5": {
+          "label": "Requisito di sovranità",
+          "description": "Necessità di sovranità tecnologica/giuridica.",
+          "minLabel": "Basso",
+          "maxLabel": "Requisito elevato",
+          "explanation": "La necessità di garantire che la tecnologia non sia soggetta a leggi extraterritoriali straniere (come il CLOUD Act statunitense) e faccia affidamento su infrastrutture sovrane.",
+          "dimension": "Punteggio di controllo, conformità e sovranità (CCSS)",
+          "whyItMatters": "Sfavorevole all'affitto/acquisto straniero. Gli elevati requisiti di sovranità impongono l'uso di giocatori locali o la completa creazione interna.",
+          "example": "Le agenzie governative europee spesso richiedono che i dati siano ospitati da aziende europee immuni da mandati di comparizione stranieri.",
+          "minExplanation": "Punteggio 1 (Basso): Nessun vincolo geografico o giurisdizionale.",
+          "maxExplanation": "Punteggio 7 (alto): requisito legale assoluto per la residenza dei dati nazionali e l'indipendenza tecnologica."
+        }
+      }
+    },
+    "res": {
+      "title": "Esposizione al rischio",
+      "subtitle": "Identificare rischi specifici con dipendenze esterne o immaturità.",
+      "metrics": {
+        "re1": {
+          "label": "Rischio di fragilità del fornitore",
+          "description": "Rischio di fragilità finanziaria/operativa del fornitore.",
+          "minLabel": "Basso",
+          "maxLabel": "Rischio più elevato",
+          "explanation": "La probabilità che il fornitore esterno possa andare in bancarotta, cambiare rotta o essere acquisito e chiudere il prodotto.",
+          "dimension": "Punteggio di esposizione al rischio (RES)",
+          "whyItMatters": "Penalizza l'acquisto/affitto. Affidarsi a una startup in fase iniziale per un sistema critico introduce enormi rischi esistenziali per la tua azienda.",
+          "example": "Una startup composta da 5 persone che offre un’ottima API comporta un elevato rischio di fragilità rispetto a un gigante affermato come Microsoft.",
+          "minExplanation": "Punteggio 1 (Basso): fornitore affermato, altamente redditizio con decenni di stabilità.",
+          "maxExplanation": "Punteggio 7 (alto): startup in fase iniziale che brucia liquidità con un alto rischio di fallimento."
+        },
+        "re2": {
+          "label": "Rischio geopolitico",
+          "description": "Esposizione geopolitica/giurisdizionale.",
+          "minLabel": "Basso",
+          "maxLabel": "Rischio più elevato",
+          "explanation": "Il rischio che guerre commerciali internazionali, sanzioni o conflitti diplomatici possano impedire l’accesso alla tecnologia.",
+          "dimension": "Punteggio di esposizione al rischio (RES)",
+          "whyItMatters": "Penalizza l'esternalizzazione verso soggetti esteri. L’elevata tensione geopolitica può letteralmente impedire l’accesso ai software critici noleggiati da un giorno all’altro.",
+          "example": "Utilizzo di software di un fornitore situato in un paese che si trova ad affrontare imminenti sanzioni tecnologiche internazionali.",
+          "minExplanation": "Punteggio 1 (Basso): la tecnologia e i fornitori sono completamente nazionali e isolati dalla geopolitica.",
+          "maxExplanation": "Punteggio 7 (alto): il fornitore si trova in una regione altamente instabile o sanzionata."
+        },
+        "re3": {
+          "label": "Rischio per la sicurezza",
+          "description": "Rischio informatico/per la sicurezza intrinseco.",
+          "minLabel": "Basso",
+          "maxLabel": "Rischio più elevato",
+          "explanation": "La suscettibilità della tecnologia o del fornitore specifico ad attacchi informatici, violazioni o compromissioni della catena di fornitura.",
+          "dimension": "Punteggio di esposizione al rischio (RES)",
+          "whyItMatters": "Penalizza l'opzione interessata. Se un venditore ha precedenti di violazioni, affittare da lui è estremamente pericoloso.",
+          "example": "Un fornitore che recentemente ha subito un massiccio attacco ransomware e una perdita di dati presenta un rischio elevato per la sicurezza.",
+          "minExplanation": "Punteggio 1 (Basso): track record di sicurezza impeccabile con certificazioni di livello militare.",
+          "maxExplanation": "Punteggio 7 (alto): livello di sicurezza inadeguato, vulnerabilità note o gravi violazioni passate."
+        },
+        "re4": {
+          "label": "Rischio legale/di conformità",
+          "description": "Rischio legale e di non conformità.",
+          "minLabel": "Basso",
+          "maxLabel": "Rischio più elevato",
+          "explanation": "Il rischio di azioni legali, multe o violazione della proprietà intellettuale derivanti dall'utilizzo della tecnologia o del fornitore.",
+          "dimension": "Punteggio di esposizione al rischio (RES)",
+          "whyItMatters": "Penalizza l’esternalizzazione incontrollata. L’utilizzo di modelli di intelligenza artificiale addestrati su dati protetti da copyright senza indennizzo comporta un elevato rischio legale.",
+          "example": "Un fornitore che rifiuta di firmare un accordo sul trattamento dei dati (DPA) introduce enormi rischi di conformità al GDPR.",
+          "minExplanation": "Punteggio 1 (Basso): indennizzo legale a prova di bomba e certificazioni di piena conformità.",
+          "maxExplanation": "Punteggio 7 (alto): diritti di proprietà intellettuale oscuri, rifiuto di firmare accordi di conformità, alto rischio di contenzioso."
+        },
+        "re5": {
+          "label": "Rischio di dipendenza",
+          "description": "Rischio di dipendenza eccessiva.",
+          "minLabel": "Basso",
+          "maxLabel": "Rischio più elevato",
+          "explanation": "Il pericolo di diventare così intrecciati con l'ecosistema di un singolo fornitore da perdere tutta la leva negoziale.",
+          "dimension": "Punteggio di esposizione al rischio (RES)",
+          "whyItMatters": "Penalizza l'acquisto/affitto. La profonda dipendenza porta a massicci aumenti dei prezzi al momento del rinnovo perché il venditore sa che non puoi andartene.",
+          "example": "Costruire l'intera architettura dell'applicazione su servizi AWS proprietari (come DynamoDB e Lambda) crea un elevato rischio di dipendenza.",
+          "minExplanation": "Punteggio 1 (Basso): Completamente agnostico; puoi scambiare i venditori durante il fine settimana.",
+          "maxExplanation": "Punteggio 7 (alto): Completa il blocco del fornitore; uscire richiederebbe la riscrittura dell’intero sistema."
+        },
+        "re6": {
+          "label": "Immaturità/rischio beta",
+          "description": "Rischio legato alla novità tecnologica.",
+          "minLabel": "Basso",
+          "maxLabel": "Rischio più elevato",
+          "explanation": "Il rischio che la tecnologia sia troppo nuova, contenga bug nascosti o cambi radicalmente la sua architettura e danneggi i tuoi sistemi.",
+          "dimension": "Punteggio di esposizione al rischio (RES)",
+          "whyItMatters": "Penalizza le opzioni immature. Basarsi su un framework open source in fase alfa può portare a rielaborazioni catastrofiche.",
+          "example": "L'adozione di un framework frontend rilasciato due settimane fa presenta un enorme rischio di immaturità.",
+          "minExplanation": "Punteggio 1 (Basso): tecnologia collaudata in produzione da decenni.",
+          "maxExplanation": "Punteggio 7 (alto): tecnologia beta all'avanguardia senza precedenti di produzione."
+        }
+      }
+    },
+    "frs": {
+      "title": "Flessibilità e reversibilità",
+      "subtitle": "Determinare la flessibilità richiesta e la facilità di uscita.",
+      "metrics": {
+        "fr1": {
+          "label": "Facilità di uscita",
+          "description": "Facilità di uscita dalla soluzione.",
+          "minLabel": "Basso",
+          "maxLabel": "Migliore reversibilità",
+          "explanation": "Quanto sia tecnicamente e operativamente fattibile abbandonare la soluzione e migrare verso un'alternativa senza interruzioni dell'attività.",
+          "dimension": "Punteggio di flessibilità e reversibilità (FRS)",
+          "whyItMatters": "Favorisce un affitto/partner ben progettato. Se l’uscita è facile, il rischio di esternalizzazione diminuisce significativamente.",
+          "example": "Un CRM che consente l'esportazione con un clic di tutti i dati in un formato CSV standard ha un'elevata facilità di uscita.",
+          "minExplanation": "Punteggio 1 (Basso): Uscire è quasi impossibile e garantisce ingenti perdite operative o di dati.",
+          "maxExplanation": "Punteggio 7 (Alto): Banale uscire; formati di dati standardizzati e API aperte garantiscono una migrazione fluida."
+        },
+        "fr2": {
+          "label": "Portabilità",
+          "description": "Portabilità tecnica/dati/processo.",
+          "minLabel": "Basso",
+          "maxLabel": "Più portatile",
+          "explanation": "La capacità di prendere il carico di lavoro o i dati ed eseguirli in un ambiente completamente diverso (ad esempio, passando da AWS ad Azure o dal cloud a on-premise).",
+          "dimension": "Punteggio di flessibilità e reversibilità (FRS)",
+          "whyItMatters": "Riduce il bloccaggio. Le soluzioni altamente portabili consentono di sfruttare la concorrenza del mercato per ridurre i costi dell'infrastruttura.",
+          "example": "Un'applicazione stateless inserita in un contenitore Docker standard è altamente portabile. Una funzione lambda cloud proprietaria non lo è.",
+          "minExplanation": "Punteggio 1 (Basso): codificato in modo rigido in un ambiente o hardware proprietario specifico.",
+          "maxExplanation": "Punteggio 7 (alto): indipendente dal cloud e dall'ambiente; corre ovunque."
+        },
+        "fr3": {
+          "label": "Modularità",
+          "description": "Grado di modularità della soluzione.",
+          "minLabel": "Basso",
+          "maxLabel": "Più flessibile",
+          "explanation": "Sia che la soluzione sia costruita come un monolite (tutto o niente) o come moduli intercambiabili (microservizi, architettura componibile).",
+          "dimension": "Punteggio di flessibilità e reversibilità (FRS)",
+          "whyItMatters": "Favorisce la composizione, il partenariato o la costruzione modulare. La modularità consente di sostituire i componenti guasti senza sostituire l'intero sistema.",
+          "example": "Una configurazione di e-commerce headless in cui il gateway di pagamento può essere scambiato indipendentemente dalla vetrina è altamente modulare.",
+          "minExplanation": "Punteggio 1 (Basso): monolite massiccio; la sostituzione di una parte richiede la sostituzione di tutto.",
+          "maxExplanation": "Punteggio 7 (Alto): Architettura altamente disaccoppiata e componibile."
+        },
+        "fr4": {
+          "label": "Attrattività dei costi di passaggio",
+          "description": "Basso costo di commutazione.",
+          "minLabel": "Costo di commutazione elevato",
+          "maxLabel": "Costo di commutazione basso",
+          "explanation": "Il costo finanziario, temporale e umano richiesto per passare da questa soluzione a un concorrente.",
+          "dimension": "Punteggio di flessibilità e reversibilità (FRS)",
+          "whyItMatters": "Preferisce opzioni reversibili. Gli elevati costi di cambio (un punteggio basso qui) danno al fornitore il potere di determinazione dei prezzi su di te.",
+          "example": "Il passaggio da uno strumento di videoconferenza (Zoom a Teams) ha un costo di passaggio basso. Il cambiamento di un ERP core comporta costi di cambiamento enormi.",
+          "minExplanation": "Punteggio 1 (costi di passaggio elevati): la migrazione costerebbe milioni e interromperebbe l’attività per anni.",
+          "maxExplanation": "Punteggio 7 (costi di trasferimento bassi): i costi di migrazione sono trascurabili e possono essere effettuati nell'arco di un fine settimana."
+        },
+        "fr5": {
+          "label": "Elasticità della scalabilità",
+          "description": "Capacità di elasticità.",
+          "minLabel": "Basso",
+          "maxLabel": "Migliore flessibilità di carico",
+          "explanation": "La capacità del sistema di aumentare automaticamente e istantaneamente per gestire i picchi di traffico e di ridurlo per risparmiare sui costi.",
+          "dimension": "Punteggio di flessibilità e reversibilità (FRS)",
+          "whyItMatters": "Bomboniere Noleggio (Cloud SaaS). La vera elasticità è incredibilmente difficile da costruire e mantenere in sede.",
+          "example": "I database serverless che scalano automaticamente da 0 a 100.000 query al secondo hanno un'elasticità perfetta.",
+          "minExplanation": "Punteggio 1 (Basso): Capacità fissa; il ridimensionamento richiede l'installazione fisica di nuovo hardware.",
+          "maxExplanation": "Punteggio 7 (Alto): elasticità infinita, istantanea e automatizzata."
+        },
+        "fr6": {
+          "label": "Aggiorna velocità",
+          "description": "Possibilità di beneficiare rapidamente degli aggiornamenti.",
+          "minLabel": "Basso",
+          "maxLabel": "Innovazione rapida",
+          "explanation": "La velocità con cui puoi utilizzare nuove funzionalità, patch di sicurezza e innovazioni applicate alla tecnologia sottostante.",
+          "dimension": "Punteggio di flessibilità e reversibilità (FRS)",
+          "whyItMatters": "Bomboniere in affitto (SaaS). In un modello SaaS puro, gli aggiornamenti sono istantanei e invisibili. In modalità Build o On-Prem Buy, gli aggiornamenti richiedono costosi progetti di aggiornamento manuale.",
+          "example": "Gli utenti SaaS ottengono una nuova funzionalità AI dall'oggi al domani. Gli utenti locali devono attendere 12 mesi per il successivo aggiornamento della versione principale.",
+          "minExplanation": "Punteggio 1 (Basso): gli aggiornamenti richiedono progetti di migrazione manuale massicci, rischiosi e lenti.",
+          "maxExplanation": "Punteggio 7 (alto): gli aggiornamenti sono continui, istantanei e non richiedono alcuno sforzo."
+        }
+      }
+    },
+    "ovs": {
+      "title": "Valore dell'opzione",
+      "subtitle": "Valutare l’incertezza e il valore del pivoting.",
+      "metrics": {
+        "ov1": {
+          "label": "Incertezza tecnologica",
+          "description": "Incertezza sull’evoluzione tecnologica.",
+          "minLabel": "Basso",
+          "maxLabel": "Più incertezza",
+          "explanation": "Quanto è poco chiaro il futuro di questo specifico dominio tecnologico. Esistono standard concorrenti? L’intelligenza artificiale lo renderà obsoleto l’anno prossimo?",
+          "dimension": "Punteggio del valore dell'opzione (OVS)",
+          "whyItMatters": "Aumenta il valore della flessibilità. Se la tecnologia è altamente incerta, impegnarsi in una massiccia costruzione di 3 anni è insensato; L’affitto ti consente di cambiare direzione quando il mercato si stabilizza.",
+          "example": "Il panorama dell’intelligenza artificiale generativa è altamente incerto; bloccarsi in una massiccia build personalizzata oggi è rischioso.",
+          "minExplanation": "Punteggio 1 (Basso): la tecnologia è completamente stabilizzata e non cambierà radicalmente per un decennio.",
+          "maxExplanation": "Punteggio 7 (alto): volatilità estrema; il paesaggio cambia completamente ogni 6 mesi."
+        },
+        "ov2": {
+          "label": "Incertezza della domanda",
+          "description": "Incertezza riguardo al volume/utilizzo futuro.",
+          "minLabel": "Basso",
+          "maxLabel": "Più incertezza",
+          "explanation": "Quanto sei sicuro che i clienti utilizzeranno effettivamente questa funzionalità o quanto traffico riceverà.",
+          "dimension": "Punteggio del valore dell'opzione (OVS)",
+          "whyItMatters": "Bomboniere in affitto. Se la domanda è incerta, è meglio affittare un SaaS a consumo per testare il terreno piuttosto che costruire infrastrutture costose per un prodotto che nessuno utilizza.",
+          "example": "Il lancio di un nuovissimo prodotto sperimentale comporta un’elevata incertezza della domanda.",
+          "minExplanation": "Punteggio 1 (Basso): la domanda è altamente prevedibile, costante e garantita.",
+          "maxExplanation": "Punteggio 7 (alto): completamente sconosciuto se domani avrà 0 utenti o 1 milione di utenti."
+        },
+        "ov3": {
+          "label": "Velocità dell'innovazione",
+          "description": "Velocità di evoluzione del mercato/prodotto.",
+          "minLabel": "Basso",
+          "maxLabel": "Movimento rapido",
+          "explanation": "Il ritmo con cui i concorrenti e il mercato rilasciano nuove funzionalità e aumentano le aspettative di base in questo settore.",
+          "dimension": "Punteggio del valore dell'opzione (OVS)",
+          "whyItMatters": "Bomboniere in affitto. Se il mercato si muove alla velocità della luce, i team interni di costruzione di solito non riescono a tenere il passo con le aziende SaaS dedicate il cui unico compito è innovare in quella nicchia.",
+          "example": "Lo spazio CRM si rinnova molto velocemente. Costruire il tuo CRM significa che sarai perennemente indietro di 5 anni rispetto a Salesforce.",
+          "minExplanation": "Punteggio 1 (Basso): Il mercato è stagnante; la definizione di prodotto \"buono\" non è cambiata da anni.",
+          "maxExplanation": "Punteggio 7 (alto): mercato ipercompetitivo in cui le funzionalità diventano rapidamente obsolete."
+        },
+        "ov4": {
+          "label": "Esci/Cambia valore",
+          "description": "Valore strategico di ruotare rapidamente.",
+          "minLabel": "Basso",
+          "maxLabel": "Forte valore dell'opzione",
+          "explanation": "Il reale valore aziendale di preservare la possibilità di cambiare idea, cambiare fornitore o interrompere completamente il progetto senza ingenti costi irrecuperabili.",
+          "dimension": "Punteggio del valore dell'opzione (OVS)",
+          "whyItMatters": "Bomboniere Noleggio/Partner. L'elevato valore dell'opzione giustifica matematicamente il pagamento di un premio per la flessibilità del SaaS rispetto ai rigidi costi irrecuperabili di costruzione.",
+          "example": "In un ambiente di startup altamente volatile, la capacità di eliminare una linea di prodotti in fallimento senza alcuna penalità ha un immenso valore strategico.",
+          "minExplanation": "Punteggio 1 (Basso): ci impegniamo al 100% per sempre; il perno non è un'opzione.",
+          "maxExplanation": "Punteggio 7 (alto): l'agilità è fondamentale; essere in grado di cambiare rotta istantaneamente è un enorme vantaggio competitivo."
+        }
+      }
+    },
+    "partner": {
+      "title": "Adattamento alla collaborazione",
+      "subtitle": "Valutare il potenziale per un forte partenariato e il co-sviluppo.",
+      "metrics": {
+        "cf1": {
+          "label": "Volontà di co-sviluppo",
+          "description": "Disponibilità al co-sviluppo.",
+          "minLabel": "Basso",
+          "maxLabel": "Elevata disponibilità",
+          "explanation": "La voglia sia della tua organizzazione che del fornitore esterno di costruire veramente qualcosa insieme, condividendo rischi e risorse.",
+          "dimension": "Adattamento alla collaborazione",
+          "whyItMatters": "Fondamentale per la strategia “Partner”. Se il venditore vuole solo vendere licenze e si rifiuta di scrivere codice personalizzato con te, una partnership è impossibile.",
+          "example": "Un'agenzia di intelligenza artificiale disposta a inserire i propri ingegneri nei tuoi team per costruire un prodotto congiunto mostra un'elevata disponibilità.",
+          "minExplanation": "Punteggio 1 (Basso): rapporto puramente transazionale con il fornitore; nessuna volontà di collaborare oltre il contratto.",
+          "maxExplanation": "Punteggio 7 (alto): profondo desiderio di co-investire, condividere team e costruire una soluzione congiunta."
+        },
+        "cf2": {
+          "label": "Allineamento strategico dei fornitori",
+          "description": "Allineamento strategico del fornitore.",
+          "minLabel": "Basso",
+          "maxLabel": "Altamente allineato",
+          "explanation": "Quanto bene gli obiettivi aziendali a lungo termine del fornitore, la visione del mercato e la cultura si allineano con i tuoi.",
+          "dimension": "Adattamento alla collaborazione",
+          "whyItMatters": "Un punteggio elevato rende la partnership fattibile. Se un fornitore vede il tuo settore come un’attività secondaria mentre tu lo consideri come fondamentale, la partnership alla fine fallirà.",
+          "example": "Collaborare con una startup fintech che condivide la tua esatta visione dell’open banking crea un forte allineamento.",
+          "minExplanation": "Punteggio 1 (Basso): Obiettivi a lungo termine contrastanti o culture aziendali completamente disallineate.",
+          "maxExplanation": "Punteggio 7 (alto): perfetta sinergia tra visione, mercati target e valori culturali."
+        },
+        "cf3": {
+          "label": "Governance condivisa",
+          "description": "Potenziale di governance condivisa.",
+          "minLabel": "Basso",
+          "maxLabel": "Alto potenziale",
+          "explanation": "La capacità di istituire comitati direttivi congiunti, arretrati condivisi e processi decisionali equi sulla roadmap del prodotto.",
+          "dimension": "Adattamento alla collaborazione",
+          "whyItMatters": "Senza una governance condivisa, una \"partnership\" si trasforma rapidamente in una relazione fornitore-cliente standard e frustrante in cui non si ha alcuna voce in capitolo.",
+          "example": "Una joint venture in cui entrambe le società hanno pari diritti di voto sulla roadmap del prodotto indica un’elevata governance condivisa.",
+          "minExplanation": "Punteggio 1 (Basso): il fornitore mantiene il controllo al 100% sulla tabella di marcia; il tuo contributo viene trattato come un semplice suggerimento.",
+          "maxExplanation": "Punteggio 7 (alto): vero comitato direttivo congiunto con pari potere sulle priorità ingegneristiche."
+        },
+        "cf4": {
+          "label": "Accettabilità della condivisione IP",
+          "description": "Condivisione accettabile della proprietà intellettuale.",
+          "minLabel": "Basso",
+          "maxLabel": "Altamente accettabile",
+          "explanation": "La volontà legale e strategica di entrambe le parti di condividere, comproprietare o concedere in licenza la proprietà intellettuale (PI) risultante creata durante la partnership.",
+          "dimension": "Adattamento alla collaborazione",
+          "whyItMatters": "Le partnership spesso muoiono a causa dei diritti legali sulla proprietà intellettuale. Se nessuna delle due parti è disposta a condividere la proprietà intellettuale, il co-sviluppo è impossibile.",
+          "example": "Concordare che il fornitore possieda l’IP della piattaforma principale mentre la tua azienda possiede i modelli verticali specifici del settore è un accordo di condivisione IP fattibile.",
+          "minExplanation": "Punteggio 1 (Basso): rifiuto assoluto di condividere qualsiasi IP; deve possedere il 100% di tutto.",
+          "maxExplanation": "Punteggio 7 (alto): A proprio agio con la proprietà congiunta della proprietà intellettuale o con modelli di licenza flessibili per vantaggi reciproci."
+        }
+      }
+    }
+  }
+}

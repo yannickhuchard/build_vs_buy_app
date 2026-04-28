@@ -1,0 +1,885 @@
+{
+  "home": {
+    "badge": "Plateforme d'intelligence décisionnelle",
+    "title": "Moteur d’investissement technologique stratégique",
+    "subtitle": "Évaluez vos capacités technologiques sur plus de 40 mesures stratégiques pour parvenir à une décision <1>Construire vs Acheter vs Louer vs Partenaire</1> basée sur les données et avec des garde-fous institutionnels.",
+    "startBtn": "Commencer une nouvelle évaluation",
+    "architecture": "Architecture décisionnelle",
+    "history": "Historique des décisions",
+    "noProjects": "Aucun projet actif",
+    "noProjectsDesc": "Votre historique d’évaluation apparaîtra ici. Démarrez une nouvelle évaluation pour générer des recommandations de projet complètes.",
+    "table": {
+      "projectName": "Nom du projet",
+      "date": "Date d'évaluation",
+      "recommendation": "Recommandation",
+      "confidence": "Score de confiance",
+      "manage": "Gérer"
+    }
+  },
+  "wizard": {
+    "stepOf": "Étape {{actuelle}} sur {{total}}",
+    "start": "Commencer l'évaluation",
+    "back": "Dos",
+    "next": "Suivant",
+    "complete": "Évaluation complète",
+    "context": {
+      "title": "Contexte du projet",
+      "subtitle": "Veuillez fournir un nom et un bref contexte pour cette évaluation.",
+      "nameLabel": "Nom du projet",
+      "namePlaceholder": "par exemple, remplacement des services bancaires de base",
+      "descLabel": "Contexte stratégique",
+      "descPlaceholder": "Pourquoi évaluons-nous cela ? Quel est l’objectif principal ?",
+      "cancel": "Annuler"
+    }
+  },
+  "results": {
+    "title": "Résultat de la matrice de décision",
+    "confidence": "Confiance globale",
+    "recommendation": "Recommandation stratégique",
+    "analysisDetails": "Détails de l'analyse pour {{projectName}}",
+    "whyTitle": "Pourquoi cette recommandation ?",
+    "scoreBreakdown": "Répartition des scores",
+    "riskProfile": "Profil de risque et de complexité",
+    "warnings": "Attention : contraintes d'achat dépassées",
+    "dimensions": {
+      "Strategic Value": "Valeur stratégique",
+      "Internal Capability": "Capacité interne",
+      "Process Excellence": "Excellence des processus",
+      "Time to Market": "Délai de mise sur le marché",
+      "Ecosystem Alignment": "Alignement de l'écosystème",
+      "Cost & Complexity": "Coût et complexité",
+      "Regulatory & ESG": "Réglementaire & ESG",
+      "Future Readiness": "Préparation à l'avenir",
+      "Operational Viability": "Viabilité opérationnelle",
+      "Partner Dynamics": "Dynamique des partenaires"
+    }
+  },
+  "components": {
+    "metricSlider": {
+      "showDetails": "Afficher les détails",
+      "hideDetails": "Masquer les détails",
+      "whyItMatters": "Pourquoi c'est important",
+      "example": "Exemple",
+      "dimension": "Dimension"
+    }
+  },
+  "diagram": {
+    "SVS": {
+      "title": "Score de valeur stratégique (SVS)",
+      "definition": "Mesure dans quelle mesure la capacité est essentielle au modèle commercial, à la différenciation et à l’innovation.",
+      "whyItMatters": "Plus la capacité est stratégique, plus Build ou Partner est privilégié pour conserver un avantage concurrentiel.",
+      "example": "Algorithmes personnalisés pour une fonction commerciale essentielle comme la tarification dynamique."
+    },
+    "ICS": {
+      "title": "Score de capacité interne (ICS)",
+      "definition": "Niveau réel d’expertise technique en matière de construction, de maîtrise du domaine et de maturité de livraison au sein de l’organisation.",
+      "whyItMatters": "Une capacité interne plus élevée rend Build plus réalisable et crédible, réduisant ainsi le risque d’exécution.",
+      "example": "Avoir une équipe d’ingénierie interne expérimentée avec un historique de livraisons réussies."
+    },
+    "PECS": {
+      "title": "Score de capacité d'approvisionnement et d'externalisation (PECS)",
+      "definition": "Capacité à spécifier les exigences, à conclure des contrats, à gouverner les fournisseurs et à intégrer de manière transparente des solutions externes.",
+      "whyItMatters": "Une capacité d’achat et de gouvernance plus élevée favorise les modèles d’achat, de location ou de partenariat.",
+      "example": "Un bureau de gestion des fournisseurs (VMO) solide, capable de gérer des SLA stricts."
+    },
+    "TMAS": {
+      "title": "Score de maturité technologique et d'accessibilité (TMAS)",
+      "definition": "Existence de normes stables, d'outillages matures, de stabilité de l'écosystème et de compétences disponibles sur le marché.",
+      "whyItMatters": "Une maturité plus élevée rend l'achat et la location plus viables, car les solutions personnalisées deviennent plus difficiles à justifier par rapport aux COTS éprouvés.",
+      "example": "Solutions CRM établies comme Salesforce, où créer à partir de zéro est très inefficace."
+    },
+    "CX": {
+      "title": "Règles de contexte (CX)",
+      "definition": "Contraintes absolues (Souveraineté obligatoire, Criticité temporelle, Disponibilité de réutilisation) agissant comme des garde-fous pour le modèle.",
+      "whyItMatters": "Les règles contextuelles filtrent les options irréalistes avant que le moteur de notation ne calcule l'utilité.",
+      "example": "Si le cycle de vie « Jetable » est sélectionné, une option « Construire » lourde est fortement déconseillée."
+    },
+    "EAS": {
+      "title": "Score d’attractivité économique (EAS)",
+      "definition": "Attractivité du coût initial, TCO sur 3 ans, coût d'évolution et Time-to-Value.",
+      "whyItMatters": "Privilégie l’option la plus accessible et la plus rentable sur la période commerciale définie.",
+      "example": "Utiliser un SaaS existant pour éviter des investissements initiaux massifs pour une fonction non essentielle."
+    },
+    "CCSS": {
+      "title": "Score de contrôle, de conformité et de souveraineté (CCSS)",
+      "definition": "Besoin de contrôle des données, contraintes réglementaires, contrôle de la feuille de route et souveraineté juridique.",
+      "whyItMatters": "Un besoin plus élevé de contrôle favorise la construction et restreint les options SaaS publiques de location ou multi-locataires.",
+      "example": "Gestion des données de santé hautement sensibles (HIPAA) ou de qualité militaire."
+    },
+    "RES": {
+      "title": "Score d'exposition au risque (RES)",
+      "definition": "Fragilité des fournisseurs, risque géopolitique, risque de sécurité, risque juridique, risque de dépendance et immaturité technologique.",
+      "whyItMatters": "Un risque plus élevé pénalise l’externalisation (Achat/Location) ou le recours à des options technologiques immatures.",
+      "example": "S'appuyer sur une petite startup non éprouvée pour les opérations bancaires critiques."
+    },
+    "FRS": {
+      "title": "Score de flexibilité et de réversibilité (FRS)",
+      "definition": "Facilité de sortie, portabilité, modularité et coût de commutation attractif.",
+      "whyItMatters": "Une exigence de flexibilité plus élevée favorise les architectures Rent, Partner ou Build hautement modulaires pour éviter le verrouillage.",
+      "example": "Avoir besoin de pouvoir changer rapidement de fournisseur d’infrastructure cloud sans réécritures majeures."
+    },
+    "OVS": {
+      "title": "Score de valeur d'option (OVS)",
+      "definition": "Incertitude concernant l’évolution technologique, la demande, la vitesse d’innovation et la valeur de sortie.",
+      "whyItMatters": "Une valeur d’option plus élevée favorise Rent pour éviter de s’engager dans un investissement lourd lorsque le marché évolue.",
+      "example": "Explorer une nouvelle technologie d’IA générative dont le marché et les modèles évoluent rapidement."
+    },
+    "Build": {
+      "title": "Construire (développement personnalisé)",
+      "definition": "Construire une solution unique entièrement en interne en utilisant une ingénierie et une architecture personnalisées.",
+      "whyItMatters": "Idéal pour une valeur stratégique élevée et une différenciation où la propriété de la propriété intellectuelle est essentielle.",
+      "example": "Développement d'un moteur de trading propriétaire pour un hedge fund."
+    },
+    "Buy": {
+      "title": "Acheter (SaaS / COTS)",
+      "definition": "Acquisition d'un produit logiciel disponible dans le commerce ou d'une solution SaaS.",
+      "whyItMatters": "Idéal pour les espaces technologiques matures et les processus métier standard où la différenciation est faible.",
+      "example": "Achat d'un système RH ou de paie standard."
+    },
+    "Rent": {
+      "title": "Loyer (services gérés)",
+      "definition": "Engager un tiers pour héberger ou exécuter des infrastructures/services (par exemple, PaaS/IaaS ou services gérés spécialisés).",
+      "whyItMatters": "Idéal pour les besoins élevés de flexibilité et d’évolutivité avec un faible investissement initial.",
+      "example": "Utiliser AWS ou Azure pour un hébergement cloud évolutif plutôt que de créer un centre de données."
+    },
+    "Partner": {
+      "title": "Partenaire (coentreprise)",
+      "definition": "Co-développer une solution avec un fournisseur ou un partenaire stratégique, partageant la propriété intellectuelle et les risques.",
+      "whyItMatters": "Idéal pour une valeur stratégique élevée combinée à une faible capacité interne ou à une expertise de niche manquante.",
+      "example": "Un constructeur automobile s'associe à une entreprise technologique pour créer un système d'exploitation de conduite autonome."
+    },
+    "UtilityFunction": {
+      "title": "Moteur de notation (fonction utilitaire)",
+      "definition": "Le noyau mathématique évalue les scores par rapport aux contraintes pour produire des valeurs d'utilité relatives.",
+      "whyItMatters": "Traduit les entrées stratégiques subjectives en une recommandation objective et basée sur des données.",
+      "example": "U_Build = 0,24*SVS + 0,22*ICS + ..."
+    },
+    "Guardrails": {
+      "title": "Garde-corps",
+      "definition": "Règles d'élimination strictes qui remplacent la notation standard.",
+      "whyItMatters": "Empêche le modèle de recommander des scénarios mathématiquement valables mais pratiquement impossibles.",
+      "example": "Si la contrainte de souveraineté = VRAI, disqualifiez la location du cloud public."
+    },
+    "nodes": {
+      "SVS": {
+        "title": "Valeur Stratégique",
+        "subtitle": "SVS"
+      },
+      "ICS": {
+        "title": "Capacité Interne",
+        "subtitle": "ICS"
+      },
+      "PECS": {
+        "title": "Achats",
+        "subtitle": "PECS"
+      },
+      "TMAS": {
+        "title": "Maturité Tech",
+        "subtitle": "TMAS"
+      },
+      "CX": {
+        "title": "Règles Contexte",
+        "subtitle": "CX"
+      },
+      "EAS": {
+        "title": "Attrait Économique",
+        "subtitle": "EAS"
+      },
+      "CCSS": {
+        "title": "Contrôle & Souv.",
+        "subtitle": "CCSS"
+      },
+      "RES": {
+        "title": "Exposition Risque",
+        "subtitle": "RES"
+      },
+      "FRS": {
+        "title": "Flexibilité",
+        "subtitle": "FRS"
+      },
+      "OVS": {
+        "title": "Valeur d'Option",
+        "subtitle": "OVS"
+      },
+      "UtilityFunction": {
+        "title": "Moteur de Score",
+        "subtitle": "Fonction d'Utilité"
+      },
+      "Guardrails": {
+        "title": "Garde-fous",
+        "subtitle": "Garde-fous"
+      },
+      "Build": {
+        "title": "Construire",
+        "subtitle": "Développement sur Mesure"
+      },
+      "Buy": {
+        "title": "Acheter",
+        "subtitle": "SaaS / COTS"
+      },
+      "Rent": {
+        "title": "Louer",
+        "subtitle": "Services Gérés"
+      },
+      "Partner": {
+        "title": "Partenaire",
+        "subtitle": "Coentreprise"
+      }
+    },
+    "modal": {
+      "definition": "Définition",
+      "whyItMatters": "Pourquoi c'est important",
+      "exampleScenario": "Scénario d'exemple"
+    }
+  },
+  "steps": {
+    "svs": {
+      "title": "Valeur stratégique",
+      "subtitle": "Évaluez à quel point cette fonctionnalité est essentielle à votre modèle commercial.",
+      "metrics": {
+        "sv1": {
+          "label": "Pertinence stratégique fondamentale",
+          "description": "Mesure dans quelle mesure la capacité est au cœur du modèle commercial.",
+          "minLabel": "Faible",
+          "maxLabel": "Plus stratégique",
+          "explanation": "Évalue si la technologie alimente directement la principale proposition de valeur de l’entreprise. Il fait la distinction entre les capacités liées aux produits de base et les capacités hautement stratégiques.",
+          "dimension": "Score de valeur stratégique (SVS)",
+          "whyItMatters": "Selon le modèle, plus une capacité est stratégique, plus elle favorise fortement une stratégie de construction ou de partenariat. Les capacités stratégiques de base nécessitent un contrôle strict et un développement unique pour conserver un avantage concurrentiel.",
+          "example": "Pour une entreprise de commerce électronique, un moteur de recommandation personnalisé est hautement stratégique, alors qu'un système de paie RH standard n'est pas un produit essentiel.",
+          "minExplanation": "Score 1 (faible) : produit pur. Ne différencie pas du tout l'entreprise (par exemple, client de messagerie standard).",
+          "maxExplanation": "Score 7 (élevé) : différenciateur de base. Directement responsable du principal avantage concurrentiel de l’entreprise."
+        },
+        "sv2": {
+          "label": "Contribution à la différenciation",
+          "description": "Mesure la contribution à la différenciation concurrentielle.",
+          "minLabel": "Faible",
+          "maxLabel": "Plus différenciant",
+          "explanation": "Évalue si la fonctionnalité ou le produit aide l'entreprise à se démarquer de ses concurrents sur le marché. Il se concentre sur le caractère unique spécifique qu’apporte cette capacité.",
+          "dimension": "Score de valeur stratégique (SVS)",
+          "whyItMatters": "Plus la différenciation est forte, moins un achat standard devient approprié. L'achat de logiciels prêts à l'emploi implique que les concurrents peuvent acheter exactement les mêmes fonctionnalités, éliminant ainsi la différenciation.",
+          "example": "Un modèle de trading algorithmique propriétaire pour un hedge fund offre une différenciation massive. Ce n’est pas le cas d’un grand livre comptable standard.",
+          "minExplanation": "Score 1 (Faible) : Processus standardisé. Ne fournit aucun avantage unique sur les concurrents.",
+          "maxExplanation": "Score 7 (Élevé) : Très unique. C’est l’une des principales raisons pour lesquelles les clients choisissent votre entreprise plutôt que d’autres."
+        },
+        "sv3": {
+          "label": "Potentiel d’innovation/perturbation",
+          "description": "Mesure le potentiel de création de nouveaux cas d’utilisation, marchés ou perturbations.",
+          "minLabel": "Faible",
+          "maxLabel": "Plus innovant",
+          "explanation": "Évalue la probabilité que cette capacité permette de créer des modèles commerciaux fondamentalement nouveaux, des cas d'utilisation radicalement nouveaux ou de perturber un marché existant.",
+          "dimension": "Score de valeur stratégique (SVS)",
+          "whyItMatters": "Plus ce score est élevé, plus le choix de construction est probable. Un potentiel de perturbation élevé signifie souvent que la solution exacte n’existe pas encore sur le marché ou nécessite une personnalisation massive.",
+          "example": "La création du premier outil de création vidéo générative d’IA présentait un potentiel de perturbation énorme par rapport à la création d’un lecteur vidéo standard.",
+          "minExplanation": "Score 1 (faible) : Zone mature et bien comprise avec peu ou pas de place aux perturbations.",
+          "maxExplanation": "Score 7 (élevé) : Une technologie de pointe avec un énorme potentiel pour remodeler l’industrie."
+        },
+        "sv4": {
+          "label": "Valeur d’accumulation de connaissances",
+          "description": "Mesure l’intérêt stratégique de l’apprentissage en construisant ou en exploitant la capacité.",
+          "minLabel": "Faible",
+          "maxLabel": "Un apprentissage plus stratégique",
+          "explanation": "Détermine si l'internalisation du développement ou de l'exploitation de cette technologie génère une propriété intellectuelle précieuse, un apprentissage organisationnel ou des compétences essentielles pour l'avenir.",
+          "dimension": "Score de valeur stratégique (SVS)",
+          "whyItMatters": "Plus ce score est élevé, plus l'internalisation (Build) crée de la valeur au fil du temps, compensant les coûts initiaux grâce à l'acquisition de propriété intellectuelle et de talents stratégiques.",
+          "example": "Un constructeur automobile qui construit son propre système de gestion de batterie pour véhicules électriques obtient une propriété intellectuelle essentielle à long terme, plutôt que de l'externaliser et de ne rien apprendre.",
+          "minExplanation": "Score 1 (Faible) : Peu ou pas de valeur stratégique dans la compréhension de son fonctionnement ; nous avons juste besoin du résultat.",
+          "maxExplanation": "Score 7 (élevé) : Apprendre et s'approprier la logique sous-jacente est un impératif stratégique pour l'avenir de l'entreprise."
+        }
+      }
+    },
+    "ics": {
+      "title": "Capacité interne",
+      "subtitle": "Évaluez l’expertise technique et opérationnelle de vos équipes internes.",
+      "metrics": {
+        "ic1": {
+          "label": "Expertise en ingénierie",
+          "description": "Niveau réel d’expertise technique en bâtiment.",
+          "minLabel": "Faible",
+          "maxLabel": "Capacité interne plus élevée",
+          "explanation": "Mesure la capacité actuelle et factuelle de vos équipes d’ingénierie internes à concevoir et coder la solution requise à partir de zéro.",
+          "dimension": "Score de capacité interne (ICS)",
+          "whyItMatters": "Un score plus élevé rend la construction beaucoup plus réalisable. Sans expertise en ingénierie, tenter de construire introduit un risque d’exécution catastrophique.",
+          "example": "Si votre équipe est composée uniquement de développeurs frontend juniors, l'expertise en ingénierie nécessaire à la création d'une base de données distribuée complexe est très faible.",
+          "minExplanation": "Score 1 (faible) : l'équipe n'a aucune expérience technique dans ce domaine technologique spécifique.",
+          "maxExplanation": "Score 7 (Élevé) : L'équipe est de classe mondiale et a déjà construit avec succès des systèmes complexes similaires."
+        },
+        "ic2": {
+          "label": "Expertise du domaine",
+          "description": "Compréhension commerciale nécessaire pour concevoir la solution.",
+          "minLabel": "Faible",
+          "maxLabel": "Meilleure maîtrise du domaine",
+          "explanation": "Évalue si les équipes internes comprennent profondément la logique métier spécifique, les flux de travail des utilisateurs et les nuances sectorielles nécessaires à la conception d'un produit réussi.",
+          "dimension": "Score de capacité interne (ICS)",
+          "whyItMatters": "Un score plus élevé rend la construction personnalisée plus crédible. Même avec de grands ingénieurs, un manque de connaissances dans le domaine conduit à créer le mauvais produit.",
+          "example": "La création d'un outil de conformité des soins de santé nécessite une connaissance approfondie de la HIPAA et des réglementations sanitaires locales. Sans cela, l'expertise du domaine est faible.",
+          "minExplanation": "Score 1 (Faible) : L'équipe ne comprend pas du tout le problème commercial ou le contexte de l'industrie.",
+          "maxExplanation": "Score 7 (élevé) : L'équipe comprend des experts de premier plan dans ce domaine spécifique."
+        },
+        "ic3": {
+          "label": "Maturité de livraison",
+          "description": "Capacité à livrer dans les délais, avec qualité et gouvernance appropriée.",
+          "minLabel": "Faible",
+          "maxLabel": "Meilleure exécution",
+          "explanation": "Évalue les antécédents et la maturité de l'organisation en matière de gestion de projet, de livraison agile, d'assurance qualité et de lancements de produits réussis.",
+          "dimension": "Score de capacité interne (ICS)",
+          "whyItMatters": "Favorise la construction. Une mauvaise maturité de livraison signifie que les projets internes dépassent systématiquement le budget et les délais dépassés, ce qui rend les paris d'achat ou de location plus sûrs.",
+          "example": "Une organisation qui abandonne fréquemment des outils internes à moitié terminés a une faible maturité de livraison.",
+          "minExplanation": "Score 1 (faible) : livraison chaotique, retards importants et constants et manque d'assurance qualité.",
+          "maxExplanation": "Score 7 (Élevé) : Machine agile très mature qui livre systématiquement des logiciels fiables à temps."
+        },
+        "ic4": {
+          "label": "Bande passante humaine",
+          "description": "Disponibilité réelle des équipes.",
+          "minLabel": "Faible",
+          "maxLabel": "Plus de bande passante",
+          "explanation": "Une confrontation avec la réalité pour savoir si le personnel requis a réellement le temps à consacrer à ce projet, quel que soit son niveau de compétence.",
+          "dimension": "Score de capacité interne (ICS)",
+          "whyItMatters": "Un score faible pénalise fortement le Build. Même les meilleures équipes ne peuvent pas se développer efficacement si elles fonctionnent déjà à 100 % de leur capacité sur d'autres initiatives critiques.",
+          "example": "L'équipe est hautement compétente mais est complètement engagée dans un projet de migration majeur pour les 12 prochains mois. La bande passante est faible.",
+          "minExplanation": "Score 1 (faible) : capacité disponible nulle ; pour entreprendre cela, il faut abandonner d’autres projets critiques.",
+          "maxExplanation": "Score 7 (Élevé) : Capacité disponible abondante ; les équipes sont prêtes et attendent d’entreprendre de nouveaux travaux."
+        },
+        "ic5": {
+          "label": "Capacité d'exécution/exploitation",
+          "description": "Capacité à exploiter la solution en production.",
+          "minLabel": "Faible",
+          "maxLabel": "Des opérations maîtrisées",
+          "explanation": "Mesure la capacité à surveiller, mettre à l’échelle, corriger, sécuriser et fournir une assistance 24h/24 et 7j/7 pour le système une fois qu’il est en production.",
+          "dimension": "Score de capacité interne (ICS)",
+          "whyItMatters": "Un score plus élevé rend Build ou Partner durable. Si vous pouvez le créer mais ne pouvez pas l'exécuter en toute sécurité, il vaut mieux acheter un SaaS géré (location).",
+          "example": "Construire un cluster Kafka personnalisé est inutile s'il n'y a pas d'équipe interne d'ingénierie de fiabilité de site (SRE) pour le faire fonctionner à 3 heures du matin.",
+          "minExplanation": "Score 1 (faible) : aucune opération dédiée, aucune surveillance ou capacité d'astreinte.",
+          "maxExplanation": "Score 7 (élevé) : culture DevOps/SRE mature avec une réponse aux incidents éprouvée 24h/24 et 7j/7 et une mise à l'échelle automatisée."
+        }
+      }
+    },
+    "pecs": {
+      "title": "Achats et externalisation",
+      "subtitle": "Évaluez votre capacité à acheter et à gérer des fournisseurs externes.",
+      "metrics": {
+        "pe1": {
+          "label": "Maturité de la demande de propositions",
+          "description": "Capacité à spécifier les exigences, à consulter et à comparer le marché.",
+          "minLabel": "Faible",
+          "maxLabel": "Meilleure capacité d'achat",
+          "explanation": "Évalue dans quelle mesure l'organisation peut exprimer ses besoins, lancer une demande de proposition (RFP) et évaluer objectivement les fournisseurs externes.",
+          "dimension": "Score de capacité d'approvisionnement et d'externalisation (PECS)",
+          "whyItMatters": "Favorise l'achat, la location ou le partenariat. Si vous ne parvenez pas à comparer efficacement le marché, vous risquez d’acheter le mauvais outil ou de vous retrouver coincé dans une mauvaise affaire.",
+          "example": "Une équipe qui achète un logiciel sur la base d’une démo flashy sans matrice d’exigences formelle a une faible maturité en matière d’appel d’offres.",
+          "minExplanation": "Score 1 (Faible) : Achats ponctuels basés sur des relations ou des démonstrations superficielles ; pas de collecte d’exigences formelles.",
+          "maxExplanation": "Score 7 (élevé) : Processus d’évaluation et d’analyse comparative des fournisseurs institutionnalisés, objectifs et rigoureux."
+        },
+        "pe2": {
+          "label": "Capacité de passation de contrats",
+          "description": "Capacité à structurer des contrats solides.",
+          "minLabel": "Faible",
+          "maxLabel": "Une meilleure protection contractuelle",
+          "explanation": "Évalue la capacité de l’équipe juridique et d’approvisionnement à négocier des conditions favorables, des prix, des droits de propriété intellectuelle et des clauses de responsabilité.",
+          "dimension": "Score de capacité d'approvisionnement et d'externalisation (PECS)",
+          "whyItMatters": "Favorise l’extériorisation. La faiblesse des contrats entraîne de graves blocages, des hausses de prix inattendues et une vulnérabilité juridique.",
+          "example": "L’acceptation d’un accord SaaS click-wrap standard pour un système bancaire central montre une très faible capacité de passation de contrats pour les besoins de l’entreprise.",
+          "minExplanation": "Score 1 (faible) : accepte toujours les conditions standard du fournisseur sans examen ; aucun levier de négociation juridique.",
+          "maxExplanation": "Score 7 (élevé) : Une équipe juridique solide, capable d'appliquer les conditions d'entreprise personnalisées et les clauses de protection."
+        },
+        "pe3": {
+          "label": "Gouvernance des fournisseurs",
+          "description": "Capacité à gérer et à diriger le fournisseur.",
+          "minLabel": "Faible",
+          "maxLabel": "Une meilleure gouvernance",
+          "explanation": "Mesure la maturité organisationnelle en organisant des examens stratégiques réguliers, en gérant la relation avec les fournisseurs et en influençant la feuille de route des fournisseurs.",
+          "dimension": "Score de capacité d'approvisionnement et d'externalisation (PECS)",
+          "whyItMatters": "Favorise l’extériorisation. Sans gouvernance, les relations externes se dégradent, les coûts s’envolent et l’alignement se perd au fil du temps.",
+          "example": "Avoir un bureau de gestion des fournisseurs (VMO) dédié qui effectue des examens commerciaux trimestriels indique une gouvernance élevée.",
+          "minExplanation": "Score 1 (faible) : le fournisseur n'est absolument pas géré après la signature ; le contact ne se produit que lorsque les choses se brisent.",
+          "maxExplanation": "Score 7 (élevé) : Gestion proactive et stratégique des fournisseurs avec des revues structurées et des KPI mutuels."
+        },
+        "pe4": {
+          "label": "Gestion des SLA",
+          "description": "Capacité à gérer la qualité du service.",
+          "minLabel": "Faible",
+          "maxLabel": "Maîtrise opérationnelle externe",
+          "explanation": "La capacité de suivre quantitativement la disponibilité des fournisseurs, les mesures de performances et d'appliquer des sanctions financières en cas de violation des accords de niveau de service (SLA).",
+          "dimension": "Score de capacité d'approvisionnement et d'externalisation (PECS)",
+          "whyItMatters": "Favorise la location et l’achat. Si vous ne pouvez pas tenir les fournisseurs responsables de leur disponibilité, il est très risqué de compter sur eux pour les opérations critiques.",
+          "example": "Suivi automatique des temps de réponse des API d'un fournisseur et application de crédits de facturation automatisés en cas de violation.",
+          "minExplanation": "Score 1 (faible) : aucun suivi des performances des fournisseurs ; prendre la parole du fournisseur pour sa disponibilité.",
+          "maxExplanation": "Score 7 (élevé) : suivi et application rigoureux et automatisés des SLA avec sanctions financières liées."
+        },
+        "pe5": {
+          "label": "Maturité d'intégration",
+          "description": "Capacité à intégrer proprement une solution achetée/louée.",
+          "minLabel": "Faible",
+          "maxLabel": "Meilleure intégration",
+          "explanation": "La capacité d'architecture et d'ingénierie permettant de connecter des outils externes au paysage informatique interne de manière sécurisée et fiable via des API ou des middlewares.",
+          "dimension": "Score de capacité d'approvisionnement et d'externalisation (PECS)",
+          "whyItMatters": "Favorise l'achat/la location. Un produit standard est inutile si votre organisation ne peut pas l'intégrer aux systèmes existants.",
+          "example": "Disposer d'un bus de services d'entreprise ou d'une passerelle API mature qui rend le branchement de nouveaux outils SaaS trivial.",
+          "minExplanation": "Score 1 (faible) : les intégrations se font via des exportations CSV manuelles ou des scripts point à point fragiles.",
+          "maxExplanation": "Score 7 (Élevé) : Architecture mature axée sur l'API, permettant des intégrations externes sécurisées et transparentes."
+        },
+        "pe6": {
+          "label": "Capacité de gestion des sorties",
+          "description": "Capacité à préparer et à appliquer une stratégie de sortie du fournisseur.",
+          "minLabel": "Faible",
+          "maxLabel": "Meilleure réversibilité",
+          "explanation": "La capacité de planifier, d'imposer contractuellement et d'exécuter techniquement un départ d'un fournisseur, garantissant l'extraction de données et une interruption minimale de l'activité.",
+          "dimension": "Score de capacité d'approvisionnement et d'externalisation (PECS)",
+          "whyItMatters": "Réduit le risque de verrouillage. La gestion des sorties élevées rend la location beaucoup moins dangereuse car le coût de sortie est maîtrisé.",
+          "example": "Exiger contractuellement d'un fournisseur qu'il fournisse un vidage SQL complet de vos données dans les 48 heures suivant l'avis de résiliation dans un format standard.",
+          "minExplanation": "Score 1 (Faible) : Aucun plan de sortie n’existe ; migrer loin du fournisseur entraînerait une perte de données catastrophique.",
+          "maxExplanation": "Score 7 (Élevé) : La réversibilité est testée régulièrement et entièrement garantie contractuellement et techniquement."
+        }
+      }
+    },
+    "tmas": {
+      "title": "Maturité technologique",
+      "subtitle": "Évaluer la maturité des marchés externes, des normes et des écosystèmes.",
+      "metrics": {
+        "tm1": {
+          "label": "Maturité des normes",
+          "description": "Existence de normes stables et répandues.",
+          "minLabel": "Faible",
+          "maxLabel": "Plus mature",
+          "explanation": "Évalue si la technologie repose sur des normes industrielles ouvertes et largement acceptées ou sur des protocoles propriétaires et fermés.",
+          "dimension": "Score de maturité technologique et d'accessibilité (TMAS)",
+          "whyItMatters": "Un score plus élevé rend l'achat/la location plus viable. Les normes matures évitent le verrouillage et garantissent l’interopérabilité.",
+          "example": "Les bases de données SQL utilisent des normes très matures. Un tout nouveau langage de requête graphique propriétaire ne le fait pas.",
+          "minExplanation": "Score 1 (faible) : protocoles entièrement propriétaires, fragmentés et instables.",
+          "maxExplanation": "Score 7 (élevé) : protocoles ouverts standardisés et acceptés à l’échelle mondiale (par exemple, REST, OAuth2)."
+        },
+        "tm2": {
+          "label": "Maturité de l'outillage",
+          "description": "Qualité et maturité des écosystèmes outillages.",
+          "minLabel": "Faible",
+          "maxLabel": "Une meilleure industrialisation",
+          "explanation": "La disponibilité de la prise en charge IDE, des pipelines CI/CD, des frameworks de test et de l'automatisation du déploiement pour cette technologie.",
+          "dimension": "Score de maturité technologique et d'accessibilité (TMAS)",
+          "whyItMatters": "Favorise l’externalisation ou le Build très efficace. Un mauvais outillage rend la construction coûteuse et sujette à l'échec.",
+          "example": "L'écosystème React.js possède une immense maturité en matière d'outils. Un langage de programmation de niche récemment publié ne le fait pas.",
+          "minExplanation": "Score 1 (faible) : aucun outil de débogage, aucun framework de test ; tout doit être construit à partir de zéro.",
+          "maxExplanation": "Score 7 (élevé) : écosystème massif d'outils de développement et de déploiement de niveau entreprise."
+        },
+        "tm3": {
+          "label": "Disponibilité des talents",
+          "description": "Disponibilité des compétences sur le marché.",
+          "minLabel": "Faible",
+          "maxLabel": "Accès plus facile",
+          "explanation": "Comme il est facile d’embaucher des développeurs, des architectes ou des opérateurs qui connaissent déjà cette technologie.",
+          "dimension": "Score de maturité technologique et d'accessibilité (TMAS)",
+          "whyItMatters": "Favorise toutes les options, en particulier Build. Si vous ne pouvez pas embaucher du personnel pour le construire ou l’entretenir, vous êtes obligé de faire appel à des consultants externes spécialisés.",
+          "example": "Trouver des développeurs Python est facile (Élevé). Trouver des développeurs COBOL ou Rust spécialisés est beaucoup plus difficile (faible).",
+          "minExplanation": "Score 1 (Faible) : Compétences extrêmement rares ; fortement dépendant de quelques spécialistes coûteux.",
+          "maxExplanation": "Score 7 (élevé) : Compétences marchandisées ; des milliers de candidats qualifiés disponibles dans le monde."
+        },
+        "tm4": {
+          "label": "Maturité de l'écosystème",
+          "description": "Maturité des fournisseurs, des intégrateurs et des communautés.",
+          "minLabel": "Faible",
+          "maxLabel": "Un écosystème plus stable",
+          "explanation": "La présence de fournisseurs d'entreprise établis, d'intégrateurs de systèmes et de communautés open source actives soutenant la technologie.",
+          "dimension": "Score de maturité technologique et d'accessibilité (TMAS)",
+          "whyItMatters": "Favorise l'achat/la location/le partenaire. Un écosystème mature signifie que vous ne prenez pas de risque énorme sur une startup non éprouvée ou un projet open source abandonné.",
+          "example": "Le marché des ERP (SAP, Oracle) dispose d’un écosystème d’intégrateurs massif et mature. Une nouvelle startup d’IA dispose d’un écosystème immature.",
+          "minExplanation": "Score 1 (faible) : uniquement pris en charge par une seule startup non éprouvée ou une petite communauté inactive.",
+          "maxExplanation": "Score 7 (élevé) : soutenu par des géants de la technologie, des communautés massives et un réseau mondial d'intégrateurs certifiés."
+        },
+        "tm5": {
+          "label": "Accessibilité de la technologie",
+          "description": "Une réelle facilité d’accès à la technologie.",
+          "minLabel": "Faible",
+          "maxLabel": "Accessibilité haute technologie",
+          "explanation": "Comme il est facile de commencer à utiliser la technologie sans achats initiaux massifs de matériel, de licences ou de contrôle d'accès.",
+          "dimension": "Score de maturité technologique et d'accessibilité (TMAS)",
+          "whyItMatters": "Un score plus élevé réduit le risque de construction exploratoire. Si vous pouvez le faire tourner dans le cloud en 5 minutes, le prototypage est sûr et bon marché.",
+          "example": "Les API d'IA basées sur le cloud sont hautement accessibles. Le matériel informatique quantique propriétaire est hautement inaccessible.",
+          "minExplanation": "Score 1 (faible) : nécessite des dépenses d'investissement massives, du matériel personnalisé ou des partenariats avec des fournisseurs exclusifs pour même essayer.",
+          "maxExplanation": "Score 7 (élevé) : disponible instantanément via des API de paiement à l'utilisation ou des téléchargements open source."
+        }
+      }
+    },
+    "eas": {
+      "title": "Attractivité économique",
+      "subtitle": "Évaluer la viabilité économique et le TCO.",
+      "metrics": {
+        "ea1": {
+          "label": "Attractivité du coût initial",
+          "description": "Attractivité du coût initial initial.",
+          "minLabel": "Faible",
+          "maxLabel": "Plus attractif",
+          "explanation": "Évalue la charge financière requise pour démarrer le projet (CapEx, licence initiale, frais d'installation, coût de construction initial).",
+          "dimension": "Score d’attractivité économique (EAS)",
+          "whyItMatters": "Privilégie l’option à court terme la plus accessible. Des coûts initiaux élevés peuvent tuer un projet avant qu'il ne démarre, poussant souvent les entreprises vers la location (SaaS).",
+          "example": "Le SaaS a un coût initial (faible) très attractif par rapport à la construction d'un centre de données personnalisé sur site.",
+          "minExplanation": "Score 1 (faible) : Un capital initial massif requis pour commencer.",
+          "maxExplanation": "Score 7 (élevé) : coûts initiaux nuls ou négligeables."
+        },
+        "ea2": {
+          "label": "Attractivité du TCO sur 3 ans",
+          "description": "Attractivité du Coût Total de Possession sur 3 ans.",
+          "minLabel": "Faible",
+          "maxLabel": "Meilleur profil économique",
+          "explanation": "Le coût cumulé projeté sur 3 ans, y compris les licences, le calcul cloud, la maintenance, les opérations et le support.",
+          "dimension": "Score d’attractivité économique (EAS)",
+          "whyItMatters": "Variable structurante. Souvent, la location est bon marché la première année mais beaucoup plus chère la troisième année que la construction.",
+          "example": "Un produit SaaS facturant par utilisateur devient prohibitif à mesure que votre effectif atteint 10 000 employés sur 3 ans.",
+          "minExplanation": "Score 1 (faible) : coût total de possession horrible ; la solution devient financièrement insoutenable avec le temps.",
+          "maxExplanation": "Score 7 (élevé) : Excellent TCO ; les coûts s'adaptent parfaitement aux revenus et restent très compétitifs."
+        },
+        "ea3": {
+          "label": "Coût de l’attractivité de l’évolution",
+          "description": "Coût attendu des évolutions futures.",
+          "minLabel": "Faible",
+          "maxLabel": "Solution évolutive à coûts maîtrisés",
+          "explanation": "Combien coûtera l’ajout de nouvelles fonctionnalités, l’augmentation de la capacité ou la personnalisation de la solution à l’avenir ?",
+          "dimension": "Score d’attractivité économique (EAS)",
+          "whyItMatters": "Indispensable pour arbitrer Build vs Buy. L'achat d'un produit rigide peut signifier que les personnalisations futures nécessiteront des services professionnels coûteux.",
+          "example": "La personnalisation d'un ERP existant et rigide nécessite des millions en honoraires de consultant (faible attractivité). L'extension d'un microservice personnalisé est relativement bon marché (forte attractivité).",
+          "minExplanation": "Score 1 (faible) : toute demande de modification ou de fonctionnalité personnalisée nécessite des frais de fournisseur exorbitants.",
+          "maxExplanation": "Score 7 (Élevé) : L'architecture permet des évolutions futures peu coûteuses, rapides et prévisibles."
+        },
+        "ea4": {
+          "label": "Attractivité en termes de délai de rentabilisation",
+          "description": "Vitesse à laquelle la valeur est capturée.",
+          "minLabel": "Faible",
+          "maxLabel": "Retour sur investissement plus rapide",
+          "explanation": "La rapidité avec laquelle l'entreprise peut commencer à utiliser cette fonctionnalité et à en tirer des revenus ou des économies.",
+          "dimension": "Score d’attractivité économique (EAS)",
+          "whyItMatters": "Favorise généralement l'achat/la location. Si l’entreprise a besoin d’une solution le mois prochain pour saisir une opportunité de marché, une construction de 2 ans est disqualifiée.",
+          "example": "Le déploiement de Salesforce prend des mois (modéré), la création d'un CRM prend des années (faible), l'utilisation d'un CRM SaaS léger prend des jours (élevé).",
+          "minExplanation": "Score 1 (faible) : il faudra des années avant qu'une quelconque valeur commerciale ne soit réalisée.",
+          "maxExplanation": "Score 7 (Élevé) : Peut générer une valeur commerciale tangible en quelques jours ou semaines."
+        }
+      }
+    },
+    "ccss": {
+      "title": "Contrôle et souveraineté",
+      "subtitle": "Évaluez les exigences en matière de contrôle des données, de la réglementation et de la feuille de route.",
+      "metrics": {
+        "cc1": {
+          "label": "Sensibilité des données",
+          "description": "Sensibilité des données traitées.",
+          "minLabel": "Faible",
+          "maxLabel": "Besoin accru de contrôle",
+          "explanation": "Le niveau de confidentialité et de criticité des données que le système traitera (par exemple, PII, PHI, secrets commerciaux).",
+          "dimension": "Score de contrôle, de conformité et de souveraineté (CCSS)",
+          "whyItMatters": "Favorise la construction ou l'achat hautement contrôlé. Les données hautement sensibles empêchent souvent l’utilisation de SaaS publics (Rent) multi-locataires en raison des risques de fuite.",
+          "example": "Les schémas de défense top-secrets nécessitent un contrôle extrême. Les articles de blog de marketing public nécessitent très peu de contrôle.",
+          "minExplanation": "Score 1 (Faible) : Données publiques ou complètement anonymisées ; aucun risque en cas de fuite.",
+          "maxExplanation": "Score 7 (Élevé) : Données personnelles extrêmement sensibles, classifiées ou hautement réglementées."
+        },
+        "cc2": {
+          "label": "Fardeau réglementaire",
+          "description": "Niveau de contraintes réglementaires.",
+          "minLabel": "Faible",
+          "maxLabel": "Forte contrainte",
+          "explanation": "Le volume et la rigueur des cadres juridiques régissant cette capacité (par exemple, RGPD, HIPAA, PCI-DSS, lois bancaires locales).",
+          "dimension": "Score de contrôle, de conformité et de souveraineté (CCSS)",
+          "whyItMatters": "Réduit la latitude du loyer public. Le fardeau réglementaire élevé exige des pistes d'audit strictes et des garanties de résidence des données que de nombreux fournisseurs SaaS ne peuvent pas offrir.",
+          "example": "Un grand livre bancaire de base est soumis à des audits réglementaires extrêmes et à des lois sur la résidence des données.",
+          "minExplanation": "Score 1 (faible) : Environnement non réglementé sans exigences de conformité.",
+          "maxExplanation": "Score 7 (Élevé) : Environnement hautement réglementé avec des sanctions légales massives en cas de non-conformité."
+        },
+        "cc3": {
+          "label": "Besoin de contrôle de la feuille de route",
+          "description": "Nécessité de maîtriser les évolutions des produits.",
+          "minLabel": "Faible",
+          "maxLabel": "Besoin de contrôle",
+          "explanation": "Dans quelle mesure il est important pour votre organisation de dicter exactement quelles fonctionnalités seront ensuite créées et quand elles seront publiées.",
+          "dimension": "Score de contrôle, de conformité et de souveraineté (CCSS)",
+          "whyItMatters": "Favorise la construction. Si vous achetez/louez, vous êtes à la merci de la feuille de route du vendeur. Si la fonctionnalité est critique, vous devez contrôler la feuille de route.",
+          "example": "Si l'ensemble de votre stratégie repose sur le lancement d'une fonctionnalité d'IA spécifique d'ici le troisième trimestre, il est inacceptable de s'appuyer sur un fournisseur qui « pourrait » la publier au quatrième trimestre.",
+          "minExplanation": "Score 1 (faible) : Heureux d'accepter toutes les fonctionnalités publiées par le fournisseur, à chaque fois qu'il les publie.",
+          "maxExplanation": "Score 7 (Élevé) : Nécessité absolue de dicter le calendrier et la nature exacts des nouvelles fonctionnalités."
+        },
+        "cc4": {
+          "label": "Besoin de contrôle opérationnel",
+          "description": "Nécessité d'un contrôle opérationnel.",
+          "minLabel": "Faible",
+          "maxLabel": "Plus d'internalisation",
+          "explanation": "L'obligation de contrôler l'infrastructure en cours d'exécution, les calendriers de déploiement, les fenêtres de maintenance et les correctifs de sécurité.",
+          "dimension": "Score de contrôle, de conformité et de souveraineté (CCSS)",
+          "whyItMatters": "Favorise la construction ou l'achat auto-hébergé. Le SaaS multi-locataires vous oblige à respecter les fenêtres de maintenance du fournisseur, ce qui peut entrer en conflit avec vos heures de pointe.",
+          "example": "Un système d'urgence d'hôpital ne peut pas se permettre les temps d'arrêt forcés par un fournisseur pour maintenance le dimanche soir.",
+          "minExplanation": "Score 1 (faible) : Tout à fait acceptable, le fournisseur gérant toutes les opérations et les calendriers de maintenance.",
+          "maxExplanation": "Score 7 (élevé) : Exiger un contrôle complet sur exactement où, comment et quand le logiciel s'exécute."
+        },
+        "cc5": {
+          "label": "Exigence de souveraineté",
+          "description": "Besoin de souveraineté technologique/juridique.",
+          "minLabel": "Faible",
+          "maxLabel": "Exigence élevée",
+          "explanation": "La nécessité de garantir que la technologie n’est pas soumise à des lois extraterritoriales étrangères (comme le US CLOUD Act) et qu’elle repose sur une infrastructure souveraine.",
+          "dimension": "Score de contrôle, de conformité et de souveraineté (CCSS)",
+          "whyItMatters": "Défavorable à la location/achat étrangère. Des exigences élevées en matière de souveraineté imposent le recours à des acteurs locaux ou à un Build interne complet.",
+          "example": "Les agences gouvernementales européennes exigent souvent que les données soient hébergées par des entreprises européennes à l’abri des assignations à comparaître étrangères.",
+          "minExplanation": "Score 1 (Faible) : Aucune contrainte géographique ou juridictionnelle.",
+          "maxExplanation": "Score 7 (élevé) : Exigence légale absolue en matière de résidence des données nationales et d'indépendance technologique."
+        }
+      }
+    },
+    "res": {
+      "title": "Exposition à risque",
+      "subtitle": "Identifiez les risques spécifiques liés aux dépendances externes ou à l’immaturité.",
+      "metrics": {
+        "re1": {
+          "label": "Risque de fragilité des fournisseurs",
+          "description": "Risque de fragilité financière/opérationnelle du fournisseur.",
+          "minLabel": "Faible",
+          "maxLabel": "Risque plus élevé",
+          "explanation": "La probabilité que le fournisseur externe fasse faillite, pivote ou soit acquis et ferme le produit.",
+          "dimension": "Score d'exposition au risque (RES)",
+          "whyItMatters": "Pénalise l'achat/la location. S'appuyer sur une startup en phase de démarrage pour un système critique introduit un risque existentiel massif pour votre entreprise.",
+          "example": "Une startup de 5 personnes proposant une excellente API comporte un risque de fragilité élevé par rapport à un géant établi comme Microsoft.",
+          "minExplanation": "Score 1 (faible) : Fournisseur établi et très rentable avec des décennies de stabilité.",
+          "maxExplanation": "Score 7 (élevé) : Une startup en phase d'amorçage brûle de l'argent avec un risque élevé de faillite."
+        },
+        "re2": {
+          "label": "Risque géopolitique",
+          "description": "Exposition géopolitique/juridictionnelle.",
+          "minLabel": "Faible",
+          "maxLabel": "Risque plus élevé",
+          "explanation": "Le risque que des guerres commerciales internationales, des sanctions ou des conflits diplomatiques coupent l’accès à la technologie.",
+          "dimension": "Score d'exposition au risque (RES)",
+          "whyItMatters": "Pénalise l’externalisation vers des entités étrangères. De fortes tensions géopolitiques peuvent littéralement bloquer du jour au lendemain l’accès à des logiciels critiques loués.",
+          "example": "Utiliser un logiciel provenant d'un fournisseur situé dans un pays confronté à des sanctions technologiques internationales imminentes.",
+          "minExplanation": "Score 1 (faible) : La technologie et le fournisseur sont entièrement nationaux et isolés de la géopolitique.",
+          "maxExplanation": "Score 7 (élevé) : le fournisseur est situé dans une région très volatile ou sanctionnée."
+        },
+        "re3": {
+          "label": "Risque de sécurité",
+          "description": "Risque inhérent de cyber/sécurité.",
+          "minLabel": "Faible",
+          "maxLabel": "Risque plus élevé",
+          "explanation": "La vulnérabilité de la technologie ou du fournisseur spécifique aux cyberattaques, aux violations ou aux compromissions de la chaîne d'approvisionnement.",
+          "dimension": "Score d'exposition au risque (RES)",
+          "whyItMatters": "Pénalise l'option concernée. Si un vendeur a des antécédents de violations, louer chez lui est extrêmement dangereux.",
+          "example": "Un fournisseur qui a récemment subi une attaque massive de ransomware et une fuite de données présente un risque de sécurité élevé.",
+          "minExplanation": "Score 1 (faible) : Antécédents de sécurité impeccables avec certifications de niveau militaire.",
+          "maxExplanation": "Score 7 (élevé) : mauvaise posture de sécurité, vulnérabilités connues ou violations graves antérieures."
+        },
+        "re4": {
+          "label": "Risque juridique/de conformité",
+          "description": "Risque juridique et de non-conformité.",
+          "minLabel": "Faible",
+          "maxLabel": "Risque plus élevé",
+          "explanation": "Le risque de poursuites, d'amendes ou de violation de la propriété intellectuelle résultant de l'utilisation de la technologie ou du fournisseur.",
+          "dimension": "Score d'exposition au risque (RES)",
+          "whyItMatters": "Pénalise l’externalisation incontrôlée. L’utilisation de modèles d’IA formés sur des données protégées par le droit d’auteur sans indemnisation comporte un risque juridique élevé.",
+          "example": "Un fournisseur refusant de signer un accord de traitement des données (DPA) introduit un risque énorme de non-conformité au RGPD.",
+          "minExplanation": "Score 1 (faible) : indemnisation légale à toute épreuve et certifications de conformité totale.",
+          "maxExplanation": "Score 7 (élevé) : Droits de propriété intellectuelle troubles, refus de signer des accords de conformité, risque élevé de litige."
+        },
+        "re5": {
+          "label": "Risque de dépendance",
+          "description": "Risque de dépendance excessive.",
+          "minLabel": "Faible",
+          "maxLabel": "Risque plus élevé",
+          "explanation": "Le danger de devenir tellement lié à l'écosystème d'un seul fournisseur que vous perdez tout levier de négociation.",
+          "dimension": "Score d'exposition au risque (RES)",
+          "whyItMatters": "Pénalise l'achat/la location. Une dépendance profonde entraîne des hausses massives de prix au moment du renouvellement, car le vendeur sait que vous ne pouvez pas partir.",
+          "example": "Construire l'intégralité de votre architecture d'application sur des services AWS propriétaires (comme DynamoDB et Lambda) crée un risque de dépendance élevé.",
+          "minExplanation": "Score 1 (faible) : Complètement agnostique ; peut échanger des vendeurs pendant le week-end.",
+          "maxExplanation": "Score 7 (élevé) : verrouillage complet du fournisseur ; quitter nécessiterait de réécrire tout le système."
+        },
+        "re6": {
+          "label": "Immaturité/risque bêta",
+          "description": "Risque lié à la nouveauté technologique.",
+          "minLabel": "Faible",
+          "maxLabel": "Risque plus élevé",
+          "explanation": "Le risque que la technologie soit trop récente, contienne des bugs cachés ou modifie fondamentalement son architecture et casse vos systèmes.",
+          "dimension": "Score d'exposition au risque (RES)",
+          "whyItMatters": "Pénalise les options immatures. S'appuyer sur un framework open source en phase alpha peut conduire à une refonte catastrophique.",
+          "example": "L'adoption d'un framework frontend publié il y a deux semaines présente un risque d'immaturité énorme.",
+          "minExplanation": "Score 1 (faible) : technologie testée au combat et utilisée en production depuis des décennies.",
+          "maxExplanation": "Score 7 (élevé) : technologie bêta de pointe sans historique de production."
+        }
+      }
+    },
+    "frs": {
+      "title": "Flexibilité et réversibilité",
+      "subtitle": "Déterminez la flexibilité et la facilité de sortie requises.",
+      "metrics": {
+        "fr1": {
+          "label": "Facilité de sortie",
+          "description": "Facilité de sortie de la solution.",
+          "minLabel": "Faible",
+          "maxLabel": "Meilleure réversibilité",
+          "explanation": "Dans quelle mesure est-il techniquement et opérationnellement réalisable d’abandonner la solution et de migrer vers une alternative sans interruption de l’activité ?",
+          "dimension": "Score de flexibilité et de réversibilité (FRS)",
+          "whyItMatters": "Favorise un Rent/Partenaire bien conçu. Si la sortie est facile, le risque d’externalisation diminue considérablement.",
+          "example": "Un CRM qui permet l'exportation en un clic de toutes les données vers un format CSV standard présente une grande facilité de sortie.",
+          "minExplanation": "Score 1 (faible) : quitter est presque impossible et garantit une perte massive de données ou d’exploitation.",
+          "maxExplanation": "Score 7 (élevé) : Trivial pour sortir ; des formats de données standardisés et des API ouvertes garantissent une migration fluide."
+        },
+        "fr2": {
+          "label": "Portabilité",
+          "description": "Portabilité technique/données/processus.",
+          "minLabel": "Faible",
+          "maxLabel": "Plus portable",
+          "explanation": "La possibilité de prendre la charge de travail ou les données et de les exécuter dans un environnement complètement différent (par exemple, passer d'AWS à Azure, ou du Cloud à On-Prem).",
+          "dimension": "Score de flexibilité et de réversibilité (FRS)",
+          "whyItMatters": "Réduit le verrouillage. Des solutions hautement portables vous permettent de tirer parti de la concurrence sur le marché pour réduire les coûts d'infrastructure.",
+          "example": "Une application sans état conditionnée dans un conteneur Docker standard est hautement portable. Une fonction cloud lambda propriétaire ne l'est pas.",
+          "minExplanation": "Score 1 (faible) : codé en dur dans un environnement ou un matériel propriétaire spécifique.",
+          "maxExplanation": "Score 7 (élevé) : indépendant du cloud et indépendant de l'environnement ; court n'importe où."
+        },
+        "fr3": {
+          "label": "Modularité",
+          "description": "Degré de modularité de la solution.",
+          "minLabel": "Faible",
+          "maxLabel": "Plus flexible",
+          "explanation": "Que la solution soit construite sous forme de monolithe (tout ou rien) ou sous forme de modules interchangeables (microservices, architecture composable).",
+          "dimension": "Score de flexibilité et de réversibilité (FRS)",
+          "whyItMatters": "Favorise Compose, Partner ou Modular Build. La modularité vous permet d'échanger les composants défaillants sans remplacer l'ensemble du système.",
+          "example": "Une configuration de commerce électronique sans tête où la passerelle de paiement peut être échangée indépendamment de la vitrine est hautement modulaire.",
+          "minExplanation": "Score 1 (faible) : Monolithe massif ; remplacer une pièce nécessite de tout remplacer.",
+          "maxExplanation": "Score 7 (élevé) : architecture composable et hautement découplée."
+        },
+        "fr4": {
+          "label": "Attractivité des coûts de changement",
+          "description": "Faible coût de changement.",
+          "minLabel": "Coût de changement élevé",
+          "maxLabel": "Faible coût de changement",
+          "explanation": "Le coût des efforts financiers, temporels et humains nécessaires pour passer de cette solution à un concurrent.",
+          "dimension": "Score de flexibilité et de réversibilité (FRS)",
+          "whyItMatters": "Favorise les options réversibles. Les coûts de changement élevés (un score faible ici) donnent au fournisseur un pouvoir de tarification sur vous.",
+          "example": "Changer d’outil de visioconférence (Zoom vers Teams) a un faible coût de changement. Changer d’ERP de base entraîne un coût de changement énorme.",
+          "minExplanation": "Score 1 (coût de changement élevé) : la migration coûterait des millions et perturberait l'activité pendant des années.",
+          "maxExplanation": "Score 7 (faible coût de changement) : les coûts de migration sont négligeables et peuvent être effectués sur un week-end."
+        },
+        "fr5": {
+          "label": "Évolutivité Élasticité",
+          "description": "Capacité d'élasticité.",
+          "minLabel": "Faible",
+          "maxLabel": "Meilleure flexibilité de chargement",
+          "explanation": "La capacité du système à évoluer automatiquement et instantanément pour gérer les pics de trafic, et à diminuer pour réduire les coûts.",
+          "dimension": "Score de flexibilité et de réversibilité (FRS)",
+          "whyItMatters": "Favorise la location (Cloud SaaS). La véritable élasticité est incroyablement difficile à créer et à maintenir sur site.",
+          "example": "Les bases de données sans serveur qui évoluent automatiquement de 0 à 100 000 requêtes par seconde ont une élasticité parfaite.",
+          "minExplanation": "Score 1 (faible) : capacité fixe ; la mise à l’échelle nécessite le stockage physique de nouveau matériel.",
+          "maxExplanation": "Score 7 (Élevé) : Élasticité infinie, instantanée et automatisée."
+        },
+        "fr6": {
+          "label": "Vitesse de mise à jour",
+          "description": "Possibilité de bénéficier rapidement des mises à jour.",
+          "minLabel": "Faible",
+          "maxLabel": "Innovation rapide",
+          "explanation": "La rapidité avec laquelle vous pouvez utiliser les nouvelles fonctionnalités, les correctifs de sécurité et les innovations appliqués à la technologie sous-jacente.",
+          "dimension": "Score de flexibilité et de réversibilité (FRS)",
+          "whyItMatters": "Favorise le loyer (SaaS). Dans un modèle SaaS pur, les mises à jour sont instantanées et invisibles. Dans Build ou On-Prem Buy, les mises à jour nécessitent des projets de mise à niveau manuelle coûteux.",
+          "example": "Les utilisateurs SaaS bénéficient d’une nouvelle fonctionnalité d’IA du jour au lendemain. Les utilisateurs sur site doivent attendre 12 mois pour la prochaine mise à niveau majeure.",
+          "minExplanation": "Score 1 (faible) : les mises à jour nécessitent des projets de migration manuelle massifs, risqués et lents.",
+          "maxExplanation": "Score 7 (élevé) : les mises à jour sont continues, instantanées et ne nécessitent aucun effort."
+        }
+      }
+    },
+    "ovs": {
+      "title": "Valeur des options",
+      "subtitle": "Évaluez l’incertitude et la valeur du pivotement.",
+      "metrics": {
+        "ov1": {
+          "label": "Incertitude technologique",
+          "description": "Incertitude concernant l'évolution technologique.",
+          "minLabel": "Faible",
+          "maxLabel": "Plus d'incertitude",
+          "explanation": "L’avenir de ce domaine technologique spécifique est incertain. Existe-t-il des normes concurrentes ? L’IA la rendra-t-elle obsolète l’année prochaine ?",
+          "dimension": "Score de valeur d'option (OVS)",
+          "whyItMatters": "Augmente la valeur de flexibilité. Si la technologie est très incertaine, s’engager dans une construction massive sur 3 ans est insensé ; La location vous permet de pivoter lorsque le marché se stabilise.",
+          "example": "Le paysage de l’IA générative est très incertain ; Il est aujourd’hui risqué de se lancer dans une construction personnalisée massive.",
+          "minExplanation": "Score 1 (Faible) : La technologie est entièrement stabilisée et ne changera pas fondamentalement avant une décennie.",
+          "maxExplanation": "Score 7 (Élevé) : Volatilité extrême ; le paysage change complètement tous les 6 mois."
+        },
+        "ov2": {
+          "label": "Incertitude de la demande",
+          "description": "Incertitude concernant le volume/utilisation futur.",
+          "minLabel": "Faible",
+          "maxLabel": "Plus d'incertitude",
+          "explanation": "Dans quelle mesure vous ne savez pas si les clients utiliseront réellement cette fonctionnalité ou combien de trafic elle recevra.",
+          "dimension": "Score de valeur d'option (OVS)",
+          "whyItMatters": "Favorise le loyer. Si la demande est incertaine, il est préférable de louer un SaaS avec paiement à l'utilisation pour tester le terrain plutôt que de construire une infrastructure coûteuse pour un produit que personne n'utilise.",
+          "example": "Le lancement d’un tout nouveau produit expérimental présente une forte incertitude quant à la demande.",
+          "minExplanation": "Score 1 (faible) : La demande est hautement prévisible, stable et garantie.",
+          "maxExplanation": "Score 7 (Élevé) : On ne sait absolument pas si cela aura 0 utilisateur ou 1 million d'utilisateurs demain."
+        },
+        "ov3": {
+          "label": "Vitesse d’innovation",
+          "description": "Vitesse d’évolution du marché/produit.",
+          "minLabel": "Faible",
+          "maxLabel": "Déplacement rapide",
+          "explanation": "Le rythme auquel les concurrents et le marché publient de nouvelles fonctionnalités et augmentent les attentes de base dans ce domaine.",
+          "dimension": "Score de valeur d'option (OVS)",
+          "whyItMatters": "Favorise le loyer. Si le marché évolue à la vitesse de la lumière, les équipes internes de Build ne peuvent généralement pas suivre le rythme des entreprises SaaS dédiées dont le seul travail est d'innover dans ce créneau.",
+          "example": "L'espace CRM innove très vite. Construire votre propre CRM signifie que vous aurez perpétuellement 5 ans de retard sur Salesforce.",
+          "minExplanation": "Score 1 (Faible) : Le marché stagne ; la définition d'un « bon » produit n'a pas changé depuis des années.",
+          "maxExplanation": "Score 7 (Élevé) : Marché hyper-compétitif où les fonctionnalités deviennent rapidement obsolètes."
+        },
+        "ov4": {
+          "label": "Quitter/Modifier la valeur",
+          "description": "Valeur stratégique de pivoter rapidement.",
+          "minLabel": "Faible",
+          "maxLabel": "Forte valeur d’option",
+          "explanation": "La valeur commerciale réelle de la préservation de la possibilité de changer d’avis, de changer de fournisseur ou d’arrêter complètement le projet sans coûts irrécupérables massifs.",
+          "dimension": "Score de valeur d'option (OVS)",
+          "whyItMatters": "Favorise le Loueur/Partenaire. La valeur élevée de l'option justifie mathématiquement de payer un supplément pour la flexibilité du SaaS par rapport aux coûts irrécupérables rigides de la construction.",
+          "example": "Dans un environnement de startup très volatil, la capacité de supprimer une gamme de produits défaillante sans aucune pénalité présente une immense valeur stratégique.",
+          "minExplanation": "Score 1 (faible) : Nous nous engageons à 100 % dans ce sens pour toujours ; le pivotement n’est pas une option.",
+          "maxExplanation": "Score 7 (Élevé) : L’agilité est primordiale ; Être capable de changer de cap instantanément constitue un énorme avantage concurrentiel."
+        }
+      }
+    },
+    "partner": {
+      "title": "Ajustement collaboratif",
+      "subtitle": "Évaluer le potentiel d’un partenariat solide et d’un co-développement.",
+      "metrics": {
+        "cf1": {
+          "label": "Volonté de co-développement",
+          "description": "Volonté de co-développement.",
+          "minLabel": "Faible",
+          "maxLabel": "Grande volonté",
+          "explanation": "L'appétit de votre organisation et du fournisseur externe de véritablement construire quelque chose ensemble, en partageant les risques et les ressources.",
+          "dimension": "Ajustement collaboratif",
+          "whyItMatters": "Crucial pour la stratégie « Partenaire ». Si le fournisseur souhaite simplement vendre des licences et refuse d'écrire du code personnalisé avec vous, un partenariat est impossible.",
+          "example": "Une agence d'IA boutique prête à placer ses ingénieurs au sein de vos équipes pour construire un produit commun fait preuve d'une grande volonté.",
+          "minExplanation": "Score 1 (faible) : Relation purement transactionnelle avec le fournisseur ; aucune envie de collaborer au-delà du contrat.",
+          "maxExplanation": "Score 7 (élevé) : Profond désir de co-investir, de partager des équipes et de construire une solution commune."
+        },
+        "cf2": {
+          "label": "Alignement stratégique des fournisseurs",
+          "description": "Alignement stratégique des fournisseurs.",
+          "minLabel": "Faible",
+          "maxLabel": "Très aligné",
+          "explanation": "Dans quelle mesure les objectifs commerciaux à long terme, la vision du marché et la culture du fournisseur s'alignent sur les vôtres.",
+          "dimension": "Ajustement collaboratif",
+          "whyItMatters": "Un score élevé rend le partenariat viable. Si un fournisseur considère votre secteur comme une activité secondaire alors que vous le considérez comme un élément central, le partenariat finira par échouer.",
+          "example": "Un partenariat avec une startup fintech qui partage votre vision exacte de l’open banking crée un alignement fort.",
+          "minExplanation": "Score 1 (faible) : Objectifs à long terme contradictoires ou cultures d'entreprise complètement mal alignées.",
+          "maxExplanation": "Score 7 (Élevé) : Synergie parfaite entre la vision, les marchés cibles et les valeurs culturelles."
+        },
+        "cf3": {
+          "label": "Gouvernance partagée",
+          "description": "Potentiel de gouvernance partagée.",
+          "minLabel": "Faible",
+          "maxLabel": "Fort potentiel",
+          "explanation": "La capacité d'établir des comités de pilotage conjoints, des backlogs partagés et des processus décisionnels équitables sur la feuille de route du produit.",
+          "dimension": "Ajustement collaboratif",
+          "whyItMatters": "Sans gouvernance partagée, un « partenariat » se transforme rapidement en une relation fournisseur-client standard et frustrante dans laquelle vous n'avez pas vraiment votre mot à dire.",
+          "example": "Une coentreprise dans laquelle les deux sociétés disposent de droits de vote égaux sur la feuille de route du produit indique une gouvernance fortement partagée.",
+          "minExplanation": "Score 1 (faible) : le fournisseur conserve un contrôle à 100 % sur la feuille de route ; votre contribution est traitée comme une simple suggestion.",
+          "maxExplanation": "Score 7 (élevé) : Véritable comité directeur conjoint avec un pouvoir égal sur les priorités d'ingénierie."
+        },
+        "cf4": {
+          "label": "Acceptabilité du partage IP",
+          "description": "Partage acceptable de la propriété intellectuelle.",
+          "minLabel": "Faible",
+          "maxLabel": "Très acceptable",
+          "explanation": "La volonté juridique et stratégique des deux parties de partager, de détenir en copropriété ou de concéder sous licence la propriété intellectuelle (PI) résultante créée au cours du partenariat.",
+          "dimension": "Ajustement collaboratif",
+          "whyItMatters": "Les partenariats meurent souvent en raison des droits de propriété intellectuelle. Si aucune des deux parties n’est disposée à partager la propriété intellectuelle, le co-développement est impossible.",
+          "example": "Accepter que le fournisseur possède la propriété intellectuelle de la plate-forme principale tandis que votre entreprise possède les modèles verticaux spécifiques à l'industrie est un accord de partage de propriété intellectuelle viable.",
+          "minExplanation": "Score 1 (faible) : refus absolu de partager une quelconque adresse IP ; doit posséder 100% de tout.",
+          "maxExplanation": "Score 7 (élevé) : À l'aise avec la propriété conjointe de la propriété intellectuelle ou des modèles de licence flexibles pour un bénéfice mutuel."
+        }
+      }
+    }
+  }
+}

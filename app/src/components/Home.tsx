@@ -4,18 +4,20 @@ import { DecisionDiagram } from './DecisionDiagram';
 import { computeDecision } from '../model/DecisionEngine';
 import { Play, Trash2, ArrowRight, LayoutDashboard, History } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { useTranslation, Trans } from 'react-i18next';
 
 interface HomeProps {
   onStartNew: () => void;
-  onViewResult: (inputs: any) => void;
+  onViewResult: (inputs: import('../model/DecisionEngine').InputVariables) => void;
 }
 
 export const Home: React.FC<HomeProps> = ({ onStartNew, onViewResult }) => {
   const { savedDecisions, deleteDecision, updateInput } = useDecisionStore();
+  const { t } = useTranslation();
 
-  const handleView = (decision: any) => {
+  const handleView = (decision: import('../store/useDecisionStore').SavedDecision) => {
     Object.entries(decision.inputs).forEach(([k, v]) => {
-      updateInput(k as any, v as any);
+      updateInput(k as keyof import('../model/DecisionEngine').InputVariables, v as never);
     });
     onViewResult(decision.inputs);
   };
@@ -47,7 +49,7 @@ export const Home: React.FC<HomeProps> = ({ onStartNew, onViewResult }) => {
             className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-indigo-300 text-sm font-medium mb-6 backdrop-blur-md"
           >
             <LayoutDashboard className="w-4 h-4" />
-            Decision Intelligence Platform
+            {t('home.badge')}
           </motion.div>
           
           <motion.h1 
@@ -56,7 +58,7 @@ export const Home: React.FC<HomeProps> = ({ onStartNew, onViewResult }) => {
             transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
             className="text-5xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-br from-white via-indigo-200 to-purple-400 mb-6 tracking-tight leading-tight"
           >
-            Strategic Tech Investment Engine
+            {t('home.title')}
           </motion.h1>
           
           <motion.p 
@@ -65,7 +67,9 @@ export const Home: React.FC<HomeProps> = ({ onStartNew, onViewResult }) => {
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
             className="text-gray-400 text-xl max-w-3xl mx-auto font-light leading-relaxed mb-10"
           >
-            Evaluate your technology capabilities across 40+ strategic metrics to arrive at a data-driven <strong className="text-gray-200 font-medium">Build vs Buy vs Rent vs Partner</strong> decision with institutional guardrails.
+            <Trans i18nKey="home.subtitle">
+              Evaluate your technology capabilities across 40+ strategic metrics to arrive at a data-driven <strong className="text-gray-200 font-medium">Build vs Buy vs Rent vs Partner</strong> decision with institutional guardrails.
+            </Trans>
           </motion.p>
           
           <motion.button
@@ -79,7 +83,7 @@ export const Home: React.FC<HomeProps> = ({ onStartNew, onViewResult }) => {
           >
             <div className="absolute inset-0 bg-gradient-to-r from-indigo-500 to-purple-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             <Play className="w-6 h-6 relative z-10 fill-current" />
-            <span className="relative z-10">Start New Evaluation</span>
+            <span className="relative z-10">{t('home.startBtn')}</span>
           </motion.button>
         </div>
 
@@ -91,7 +95,7 @@ export const Home: React.FC<HomeProps> = ({ onStartNew, onViewResult }) => {
           className="mb-32"
         >
           <div className="flex items-center justify-center gap-3 mb-10">
-            <h2 className="text-3xl font-bold text-white tracking-tight">Decision Architecture</h2>
+            <h2 className="text-3xl font-bold text-white tracking-tight">{t('home.architecture')}</h2>
           </div>
           <DecisionDiagram />
         </motion.div>
@@ -106,7 +110,7 @@ export const Home: React.FC<HomeProps> = ({ onStartNew, onViewResult }) => {
             <div className="p-2 bg-indigo-500/20 rounded-lg border border-indigo-500/30">
               <History className="w-5 h-5 text-indigo-400" />
             </div>
-            <h2 className="text-3xl font-bold text-white tracking-tight">Decision History</h2>
+            <h2 className="text-3xl font-bold text-white tracking-tight">{t('home.history')}</h2>
           </div>
           
           {savedDecisions.length === 0 ? (
@@ -114,9 +118,9 @@ export const Home: React.FC<HomeProps> = ({ onStartNew, onViewResult }) => {
               <div className="w-16 h-16 bg-white/5 rounded-2xl border border-white/10 flex items-center justify-center mx-auto mb-4">
                 <LayoutDashboard className="w-8 h-8 text-gray-500" />
               </div>
-              <h3 className="text-xl font-semibold text-gray-300 mb-2">No active projects</h3>
+              <h3 className="text-xl font-semibold text-gray-300 mb-2">{t('home.noProjects')}</h3>
               <p className="text-gray-500 max-w-md mx-auto">
-                Your evaluation history will appear here. Start a new evaluation to generate comprehensive project recommendations.
+                {t('home.noProjectsDesc')}
               </p>
             </div>
           ) : (
@@ -125,18 +129,16 @@ export const Home: React.FC<HomeProps> = ({ onStartNew, onViewResult }) => {
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="bg-white/5 border-b border-white/10 text-gray-400 text-xs uppercase tracking-wider font-semibold">
-                      <th className="p-5">Project Name</th>
-                      <th className="p-5">Evaluation Date</th>
-                      <th className="p-5">Recommendation</th>
-                      <th className="p-5">Confidence Score</th>
-                      <th className="p-5 text-right">Manage</th>
+                      <th className="p-5">{t('home.table.projectName')}</th>
+                      <th className="p-5">{t('home.table.date')}</th>
+                      <th className="p-5">{t('home.table.recommendation')}</th>
+                      <th className="p-5">{t('home.table.confidence')}</th>
+                      <th className="p-5 text-right">{t('home.table.manage')}</th>
                     </tr>
                   </thead>
                   <tbody className="text-gray-300 divide-y divide-white/5">
                     {savedDecisions.map((d) => {
-                      // Dynamically recompute the result to ensure legacy saved decisions use the latest engine logic
                       const currentResult = computeDecision(d.inputs);
-                      
                       return (
                         <tr key={d.id} className="group hover:bg-white/[0.03] transition-colors">
                           <td className="p-5 font-semibold text-white">{d.projectName}</td>
